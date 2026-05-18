@@ -78,11 +78,11 @@ export default async function ConfirmReschedulePage({
 
   const headline = isApprove
     ? (byCustomer ? "Verschiebungsantrag genehmigen" : "Terminverschiebung genehmigen")
-    : (byCustomer ? "Verschiebungsantrag ablehnen" : "Terminverschiebung ablehnen");
+    : (byCustomer ? "Verschiebungsantrag annehmen oder ablehnen" : "Terminverschiebung annehmen oder ablehnen");
 
   const subtext = isApprove
     ? (byCustomer ? `${payload.name} möchte den Termin verschieben. Genehmigst du?` : "moondesignz möchte den Termin verschieben. Genehmigst du?")
-    : (byCustomer ? `${payload.name} möchte den Termin verschieben. Lehnst du ab?` : "moondesignz möchte den Termin verschieben. Lehnst du ab?");
+    : (byCustomer ? `${payload.name} hat einen Termin vorgeschlagen. Du kannst zustimmen, ablehnen oder einen eigenen Alternativtermin vorschlagen.` : "moondesignz hat einen Termin vorgeschlagen. Du kannst zustimmen, ablehnen oder einen eigenen Alternativtermin vorschlagen.");
 
   return card(
     <>

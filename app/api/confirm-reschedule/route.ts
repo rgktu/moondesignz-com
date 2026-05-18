@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
-import { verifyApprovalToken, createToken, isWithin24h } from "../../lib/booking-token";
+import { verifyApprovalToken, createToken, createApprovalToken, isWithin24h } from "../../lib/booking-token";
 
 const OWNER = "termin@moondesignz.eu";
 const LOGO   = "cid:email-logo";
@@ -201,11 +201,70 @@ function declineConfirmEmail(name: string, oldDate: string, oldTime: string, dec
   ${footerHtml()}`);
 }
 
+/* ── Counter-proposal email templates ───────────── */
+
+function counterProposalRequestEmail(
+  name: string, email: string, oldDate: string, oldTime: string,
+  counterDate: string, counterTime: string, counterReason: string,
+  proposedByOwner: boolean, approveUrl: string, declineUrl: string
+): string {
+  const headline = proposedByOwner
+    ? "moondesignz schlägt einen neuen Termin vor"
+    : `${name} schlägt einen Alternativtermin vor`;
+  const subtext = proposedByOwner
+    ? "moondesignz hat deinen Vorschlag abgelehnt und einen Gegenvorschlag gemacht."
+    : "Dein Kunde hat deinen Vorschlag abgelehnt und einen Gegenvorschlag gemacht.";
+  return wrap(`
+  ${headerHtml("#6366f1", "🔄 Gegenvorschlag")}
+  <tr><td style="background:#fff;padding:36px 32px 32px;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0;">
+    <p style="margin:0 0 8px;font-size:24px;font-weight:800;color:#111;letter-spacing:-0.6px;">${headline}</p>
+    <p style="margin:0 0 28px;font-size:16px;color:#666;line-height:1.65;">${subtext} Stimmst du zu?</p>
+    ${!proposedByOwner ? detailGrid([["Name", name], ["E-Mail", email]]) : ""}
+    <p style="margin:0 0 10px;font-size:12px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1px;">Aktueller Termin</p>
+    ${detailGrid([["Datum", formatDate(oldDate)], ["Uhrzeit", `${oldTime} Uhr`]])}
+    <p style="margin:0 0 10px;font-size:12px;font-weight:700;color:#6366f1;text-transform:uppercase;letter-spacing:1px;">Gegenvorschlag</p>
+    ${detailGrid([["Datum", formatDate(counterDate)], ["Uhrzeit", `${counterTime} Uhr`]])}
+    ${reasonBox(counterReason)}
+    ${ctaButton(approveUrl, "✓ Gegenvorschlag genehmigen", "#22c55e")}
+    ${ctaButton(declineUrl, "✕ Ablehnen / Weiteren Vorschlag machen", "#fff", "#dc2626").replace("box-shadow:0 4px 20px rgba(0,0,0,0.12)", "border:1.5px solid #fecaca")}
+  </td></tr>
+  ${footerHtml()}`);
+}
+
+function counterProposalAwaitingEmail(
+  name: string, oldDate: string, oldTime: string,
+  counterDate: string, counterTime: string, counterReason: string,
+  proposedByOwner: boolean
+): string {
+  const otherParty = proposedByOwner ? name : "moondesignz";
+  return wrap(`
+  ${headerHtml("#f59e0b", "⏳ Gegenvorschlag gesendet")}
+  <tr><td style="background:#fff;padding:36px 32px 32px;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0;">
+    <p style="margin:0 0 8px;font-size:24px;font-weight:800;color:#111;letter-spacing:-0.6px;">Dein Gegenvorschlag wurde gesendet</p>
+    <p style="margin:0 0 28px;font-size:16px;color:#666;line-height:1.65;">${otherParty} wird per E-Mail benachrichtigt und kann deinen Vorschlag annehmen oder erneut einen Gegenvorschlag machen.</p>
+    <p style="margin:0 0 10px;font-size:12px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1px;">Aktueller Termin (bleibt bis Bestätigung)</p>
+    ${detailGrid([["Datum", formatDate(oldDate)], ["Uhrzeit", `${oldTime} Uhr`]])}
+    <p style="margin:0 0 10px;font-size:12px;font-weight:700;color:#6366f1;text-transform:uppercase;letter-spacing:1px;">Dein Gegenvorschlag</p>
+    ${detailGrid([["Datum", formatDate(counterDate)], ["Uhrzeit", `${counterTime} Uhr`]])}
+    ${reasonBox(counterReason)}
+    <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:16px 20px;">
+      <p style="margin:0;font-size:14px;color:#92400e;line-height:1.65;">⚠️ Dein bestehender Termin gilt weiterhin, bis die Gegenseite zustimmt.</p>
+    </div>
+  </td></tr>
+  ${footerHtml()}`);
+}
+
 /* ── POST handler ────────────────────────────────── */
 
 export async function POST(request: NextRequest) {
   try {
-    const { token } = await request.json() as { token: string };
+    const body = await request.json() as {
+      token: string;
+      counterDate?: string;
+      counterTime?: string;
+      counterReason?: string;
+    };
+    const { token, counterDate, counterTime, counterReason } = body;
 
     if (!token) {
       return NextResponse.json({ error: "Kein Token" }, { status: 400 });
@@ -261,13 +320,47 @@ export async function POST(request: NextRequest) {
       const customerManageUrl = `${appUrl}/manage-booking?token=${customerToken}`;
       const ownerManageUrl    = `${appUrl}/manage-booking?token=${ownerToken}`;
 
-      /* Notify requester: their request was declined */
+      /* ── Decline WITH counter-proposal ── */
+      if (counterDate && counterTime && counterReason?.trim()) {
+        /* The decliner becomes the new requestedBy for the counter-proposal */
+        const newRequestedBy: "customer" | "owner" = ownerApprovedOrDeclined ? "owner" : "customer";
+
+        const approveToken = createApprovalToken({
+          name, email, oldDate, oldTime,
+          newDate: counterDate, newTime: counterTime,
+          reason: counterReason, requestedBy: newRequestedBy, decision: "approve",
+        });
+        const newDeclineToken = createApprovalToken({
+          name, email, oldDate, oldTime,
+          newDate: counterDate, newTime: counterTime,
+          reason: counterReason, requestedBy: newRequestedBy, decision: "decline",
+        });
+
+        const approveUrl    = `${appUrl}/confirm-reschedule?token=${approveToken}`;
+        const newDeclineUrl = `${appUrl}/confirm-reschedule?token=${newDeclineToken}`;
+
+        /* Send counter-proposal to original requester (now the approver) */
+        await sendEmail(
+          requestedBy === "customer" ? email : OWNER,
+          `🔄 Gegenvorschlag: ${newRequestedBy === "owner" ? "moondesignz" : name} schlägt ${formatDate(counterDate)} um ${counterTime} Uhr vor`,
+          counterProposalRequestEmail(name, email, oldDate, oldTime, counterDate, counterTime, counterReason, ownerApprovedOrDeclined, approveUrl, newDeclineUrl)
+        );
+        /* Send awaiting confirmation to the counter-proposer */
+        await sendEmail(
+          newRequestedBy === "owner" ? OWNER : email,
+          `⏳ Gegenvorschlag gesendet – warte auf Bestätigung`,
+          counterProposalAwaitingEmail(name, oldDate, oldTime, counterDate, counterTime, counterReason, ownerApprovedOrDeclined)
+        );
+
+        return NextResponse.json({ success: true, decision: "counter-proposal" });
+      }
+
+      /* ── Plain decline (no counter) ── */
       await sendEmail(
         requestedBy === "customer" ? email : OWNER,
         `❌ Dein Verschiebungsantrag wurde abgelehnt`,
         declineNotifyEmail(name, oldDate, oldTime, newDate, newTime, ownerApprovedOrDeclined, requestedBy === "customer" ? customerManageUrl : ownerManageUrl)
       );
-      /* Confirm to decliner */
       await sendEmail(
         ownerApprovedOrDeclined ? OWNER : email,
         `❌ Verschiebung abgelehnt – bestehender Termin bleibt`,
