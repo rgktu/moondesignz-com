@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
+import { createToken } from "../../lib/booking-token";
 
 const LOGO   = "cid:email-logo";
 const BANNER = "cid:email-banner";
@@ -129,6 +130,24 @@ function detailRow(label: string, value: string, last = false) {
   </td></tr>`;
 }
 
+function detailCell(label: string, value: string) {
+  return `<td style="padding:14px 16px;vertical-align:top;width:50%;">
+    <p style="margin:0 0 3px;font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1.2px;">${label}</p>
+    <p style="margin:0;font-size:14px;font-weight:700;color:#111;">${value}</p>
+  </td>`;
+}
+
+function detailGrid2(pairs: [string, string][]) {
+  const rows: string[] = [];
+  for (let i = 0; i < pairs.length; i += 2) {
+    const right = pairs[i + 1]
+      ? detailCell(pairs[i + 1][0], pairs[i + 1][1])
+      : `<td style="width:50%;"></td>`;
+    rows.push(`<tr style="border-bottom:1px solid #f0f0f0;">${detailCell(pairs[i][0], pairs[i][1])}${right}</tr>`);
+  }
+  return `<table width="100%" cellpadding="0" cellspacing="0" style="background:#f9f9f9;border-radius:14px;overflow:hidden;margin-bottom:22px;">${rows.join("")}</table>`;
+}
+
 function ctaButton(href: string, label: string) {
   return `<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;">
     <tr><td align="center">
@@ -145,6 +164,23 @@ function ghostButton(href: string, label: string) {
   </table>`;
 }
 
+function manageButtons(manageUrl: string) {
+  return `<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;">
+    <tr><td>
+      <p style="margin:0 0 10px;font-size:11px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:1px;text-align:center;">Termin verwalten</p>
+      <table width="100%" cellpadding="0" cellspacing="0"><tr>
+        <td align="center" style="padding-right:5px;">
+          <a href="${manageUrl}" style="display:inline-block;background:#f5f5f5;color:#555;text-decoration:none;border:1.5px solid #e5e5e5;border-radius:100px;padding:11px 22px;font-size:12px;font-weight:700;">🔄 Verschieben</a>
+        </td>
+        <td align="center" style="padding-left:5px;">
+          <a href="${manageUrl}" style="display:inline-block;background:#fff5f5;color:#dc2626;text-decoration:none;border:1.5px solid #fecaca;border-radius:100px;padding:11px 22px;font-size:12px;font-weight:700;">✕ Stornieren</a>
+        </td>
+      </tr></table>
+      <p style="margin:8px 0 0;font-size:11px;color:#ddd;text-align:center;">Nur bis 24 Stunden vor dem Termin möglich</p>
+    </td></tr>
+  </table>`;
+}
+
 function wrap(content: string) {
   return `<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#f4f4f4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
@@ -155,30 +191,26 @@ function wrap(content: string) {
 }
 
 /* Customer: immediate confirmation (no Zoom link) */
-function customerConfirmEmail(name: string, date: string, time: string): string {
+function customerConfirmEmail(name: string, date: string, time: string, manageUrl: string): string {
   const fd = formatDate(date);
   return wrap(`
   ${headerHtml("#22c55e", "✓ Termin bestätigt")}
   <tr><td style="background:#fff;padding:36px 32px 32px;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0;">
     <p style="margin:0 0 8px;font-size:26px;font-weight:800;color:#111;letter-spacing:-0.8px;">Hey ${name}! 👋</p>
     <p style="margin:0 0 28px;font-size:15px;color:#666;line-height:1.65;">Dein Erstgespräch ist gebucht. Ich freue mich auf unser Gespräch!</p>
-    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9f9f9;border-radius:14px;overflow:hidden;margin-bottom:22px;">
-      ${detailRow("Datum", fd)}
-      ${detailRow("Uhrzeit", `${time} Uhr`)}
-      ${detailRow("Dauer", "20 Minuten")}
-      ${detailRow("Format", "Zoom Video-Call", true)}
-    </table>
-    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:16px 20px;margin-bottom:28px;">
+    ${detailGrid2([["Datum", fd], ["Uhrzeit", `${time} Uhr`], ["Dauer", "20 Minuten"], ["Format", "Zoom Video-Call"]])}
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:16px 20px;margin-bottom:24px;">
       <p style="margin:0;font-size:13px;color:#1d4ed8;line-height:1.6;">
         📩 Du erhältst den <strong>Zoom-Link</strong> automatisch <strong>1 Stunde vor dem Termin</strong> per E-Mail – und nochmal wenn der Call startet.
       </p>
     </div>
-    <div style="background:#f9f9f9;border-radius:14px;padding:18px 22px;">
+    <div style="background:#f9f9f9;border-radius:14px;padding:18px 22px;margin-bottom:24px;">
       <p style="margin:0 0 12px;font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1.2px;">Was wir besprechen</p>
       ${["Deine Ziele &amp; Marktposition", "Website-Analyse", "Nächste Schritte"].map(t =>
         `<p style="margin:7px 0;font-size:13px;color:#555;"><span style="color:#22c55e;font-weight:900;">✓</span>&nbsp; ${t}</p>`
       ).join("")}
     </div>
+    ${manageButtons(manageUrl)}
   </td></tr>
   ${footerHtml()}`);
 }
@@ -205,21 +237,18 @@ function customerReminderEmail(name: string, date: string, time: string, joinUrl
 }
 
 /* Owner: immediate booking notification */
-function ownerBookingEmail(name: string, email: string, date: string, time: string, startUrl: string, joinUrl: string): string {
+function ownerBookingEmail(name: string, email: string, date: string, time: string, startUrl: string, joinUrl: string, manageUrl: string): string {
   const fd = formatDate(date);
+  void joinUrl;
   return wrap(`
   ${headerHtml("#6366f1", "📅 Neue Buchung")}
   <tr><td style="background:#fff;padding:32px;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0;">
     <p style="margin:0 0 6px;font-size:22px;font-weight:800;color:#111;letter-spacing:-0.5px;">Neuer Termin eingegangen</p>
     <p style="margin:0 0 24px;font-size:14px;color:#888;">Jemand hat ein kostenloses Erstgespräch gebucht.</p>
-    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9f9f9;border-radius:14px;overflow:hidden;margin-bottom:22px;">
-      ${detailRow("Name", name)}
-      ${detailRow("E-Mail", email)}
-      ${detailRow("Datum", fd)}
-      ${detailRow("Uhrzeit", `${time} Uhr`, true)}
-    </table>
+    ${detailGrid2([["Name", name], ["E-Mail", email], ["Datum", fd], ["Uhrzeit", `${time} Uhr`]])}
     ${ctaButton(startUrl, "🎥 Meeting als Host starten →")}
     ${ghostButton(`mailto:${email}?subject=Re:%20Dein%20Termin%20bei%20moondesignz`, `✉️ Antworten an ${name}`)}
+    ${manageButtons(manageUrl)}
   </td></tr>
   ${footerHtml()}`);
 }
@@ -251,27 +280,33 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Alle Felder ausfüllen" }, { status: 400 });
     }
 
-    const token   = await getZoomToken();
-    const meeting = await createZoomMeeting(token, name, `${date}T${time}:00`);
+    const zoomToken = await getZoomToken();
+    const meeting   = await createZoomMeeting(zoomToken, name, `${date}T${time}:00`);
 
     if (!meeting.join_url) {
       return NextResponse.json({ error: "Zoom Meeting konnte nicht erstellt werden" }, { status: 500 });
     }
 
-    const at1h  = viennaToISO(date, time, -60); // 1 hour before
-    const atNow = viennaToISO(date, time, 0);   // at start
+    const appUrl = process.env.APP_URL ?? "https://moondesignz.eu";
+    const customerToken = createToken({ name, email, date, time, role: "customer" });
+    const ownerToken    = createToken({ name, email, date, time, role: "owner" });
+    const customerManageUrl = `${appUrl}/manage-booking?token=${customerToken}`;
+    const ownerManageUrl    = `${appUrl}/manage-booking?token=${ownerToken}`;
+
+    const at1h  = viennaToISO(date, time, -60);
+    const atNow = viennaToISO(date, time, 0);
 
     /* Immediate confirmations */
-    await sendEmail(email,   `✅ Termin bestätigt – ${time} Uhr, ${formatDate(date)}`, customerConfirmEmail(name, date, time));
-    await sendEmail(OWNER,   `📅 Neue Buchung: ${name} – ${formatDate(date)} um ${time} Uhr`, ownerBookingEmail(name, email, date, time, meeting.start_url, meeting.join_url));
+    await sendEmail(email, `✅ Termin bestätigt – ${time} Uhr, ${formatDate(date)}`,               customerConfirmEmail(name, date, time, customerManageUrl));
+    await sendEmail(OWNER, `📅 Neue Buchung: ${name} – ${formatDate(date)} um ${time} Uhr`,        ownerBookingEmail(name, email, date, time, meeting.start_url, meeting.join_url, ownerManageUrl));
 
     /* Scheduled reminders – 1 hour before */
-    await sendEmail(email,  `⏰ In 1 Stunde: Dein Gespräch mit moondesignz`, customerReminderEmail(name, date, time, meeting.join_url, "1h"), at1h);
-    await sendEmail(OWNER,  `⏰ Termin in 1 Stunde: ${name}`, ownerReminderEmail(name, email, date, time, meeting.start_url, "1h"), at1h);
+    await sendEmail(email, `⏰ In 1 Stunde: Dein Gespräch mit moondesignz`,                       customerReminderEmail(name, date, time, meeting.join_url, "1h"), at1h);
+    await sendEmail(OWNER, `⏰ Termin in 1 Stunde: ${name}`,                                      ownerReminderEmail(name, email, date, time, meeting.start_url, "1h"), at1h);
 
     /* Scheduled reminders – at start */
-    await sendEmail(email,  `🟢 Dein Zoom-Call startet jetzt!`, customerReminderEmail(name, date, time, meeting.join_url, "now"), atNow);
-    await sendEmail(OWNER,  `🟢 Call startet jetzt: ${name}`, ownerReminderEmail(name, email, date, time, meeting.start_url, "now"), atNow);
+    await sendEmail(email, `🟢 Dein Zoom-Call startet jetzt!`,                                    customerReminderEmail(name, date, time, meeting.join_url, "now"), atNow);
+    await sendEmail(OWNER, `🟢 Call startet jetzt: ${name}`,                                      ownerReminderEmail(name, email, date, time, meeting.start_url, "now"), atNow);
 
     return NextResponse.json({ success: true, joinUrl: meeting.join_url });
   } catch (err) {
