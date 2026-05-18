@@ -15,7 +15,7 @@ export default function ImpressumPage() {
           <h2 style={h2}>Kontakt</h2>
           <p style={p}>
             Telefon: <a style={link} href="tel:+4917621175016">0176 21175016</a><br />
-            E-Mail: <a style={link} href="mailto:goektu.sen@gmail.com">goektu.sen@gmail.com</a>
+            E-Mail: <a style={link} href="mailto:rechtliches@moondesignz.eu">rechtliches@moondesignz.eu</a>
           </p>
 
           <h2 style={h2}>Verantwortlich für den Inhalt</h2>

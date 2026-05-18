@@ -4,7 +4,7 @@ export default function DatenschutzPage() {
       <LegalShell eyebrow="Datenschutz" title="Datenschutzerklärung">
         <section style={card}>
           <p style={p}>
-            Diese Datenschutzerklärung informiert darüber, welche personenbezogenen Daten beim Besuch dieser Website und bei der Nutzung der Terminbuchung verarbeitet werden.
+            Diese Datenschutzerklärung informiert darüber, welche personenbezogenen Daten beim Besuch dieser Website sowie bei der Nutzung des Kontaktformulars und der Terminbuchung verarbeitet werden.
           </p>
 
           <h2 style={h2}>1. Verantwortlicher</h2>
@@ -14,7 +14,7 @@ export default function DatenschutzPage() {
             Lilo-Günzler-Straße 1<br />
             60529 Frankfurt am Main<br />
             Telefon: <a style={link} href="tel:+4917621175016">0176 21175016</a><br />
-            E-Mail: <a style={link} href="mailto:goektu.sen@gmail.com">goektu.sen@gmail.com</a>
+            E-Mail: <a style={link} href="mailto:rechtliches@moondesignz.eu">rechtliches@moondesignz.eu</a>
           </p>
 
           <h2 style={h2}>2. Hosting und Server-Logfiles</h2>
@@ -25,45 +25,53 @@ export default function DatenschutzPage() {
             Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt im sicheren und zuverlässigen Betrieb der Website.
           </p>
 
-          <h2 style={h2}>3. Kontakt und Terminbuchung</h2>
+          <h2 style={h2}>3. Kontaktformular</h2>
+          <p style={p}>
+            Wenn du das Kontaktformular auf dieser Website verwendest, werden die von dir eingegebenen Daten (Name, E-Mail-Adresse, Nachricht) verarbeitet, um deine Anfrage zu beantworten. Die Daten werden ausschließlich zur Bearbeitung deiner Kontaktanfrage genutzt und nicht an Dritte weitergegeben.
+          </p>
+          <p style={p}>
+            Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt in der Bearbeitung von Kundenanfragen. Soweit die Kontaktaufnahme auf den Abschluss eines Vertrages abzielt, ist zusätzlich Art. 6 Abs. 1 lit. b DSGVO Grundlage.
+          </p>
+
+          <h2 style={h2}>4. Terminbuchung</h2>
           <p style={p}>
             Wenn du über die Website ein kostenloses Erstgespräch buchst, werden die von dir eingegebenen Daten verarbeitet. Dazu gehören Name, E-Mail-Adresse, ausgewähltes Datum und Uhrzeit. Diese Daten werden verwendet, um den Termin zu planen, zu bestätigen und mit dir zu kommunizieren.
           </p>
           <p style={p}>
-            Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Verarbeitung zur Durchführung vorvertraglicher Maßnahmen erforderlich ist. Soweit darüber hinaus eine technische oder organisatorische Verarbeitung erfolgt, ist Art. 6 Abs. 1 lit. f DSGVO Grundlage.
+            Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Verarbeitung zur Durchführung vorvertraglicher Maßnahmen erforderlich ist.
           </p>
 
-          <h2 style={h2}>4. Zoom</h2>
+          <h2 style={h2}>5. Zoom</h2>
           <p style={p}>
-            Für gebuchte Erstgespräche wird ein Zoom-Meeting erstellt. Dabei können Termindaten und dein Name in den Systemen von Zoom verarbeitet werden. Beim Beitritt zum Meeting gelten zusätzlich die Datenschutzinformationen von Zoom.
+            Für gebuchte Erstgespräche wird ein Zoom-Meeting erstellt. Dabei können Termindaten und dein Name in den Systemen von Zoom verarbeitet werden. Beim Beitritt zum Meeting gelten zusätzlich die Datenschutzinformationen von Zoom (zoom.us/privacy).
           </p>
 
-          <h2 style={h2}>5. E-Mail-Versand über Resend</h2>
+          <h2 style={h2}>6. E-Mail-Versand über Resend</h2>
           <p style={p}>
-            Für die Terminbestätigung wird ein E-Mail-Dienstleister verwendet. Dabei werden deine E-Mail-Adresse sowie die für die Bestätigung notwendigen Termindaten verarbeitet, um dir die Buchungsbestätigung und den Meeting-Link zu senden.
+            Für Bestätigungs- und Erinnerungsmails wird der E-Mail-Dienstleister Resend verwendet. Dabei werden deine E-Mail-Adresse sowie die zur Bestätigung notwendigen Daten übermittelt. Resend verarbeitet diese Daten ausschließlich zur Zustellung der E-Mails.
           </p>
 
-          <h2 style={h2}>6. Cookies und Tracking</h2>
+          <h2 style={h2}>7. Cookies und Tracking</h2>
           <p style={p}>
-            Diese Website setzt nach aktuellem Stand keine Analyse-, Marketing- oder Tracking-Cookies ein. Ein Cookie-Banner ist deshalb derzeit nicht erforderlich. Technisch notwendige Speicherungen können nur erfolgen, wenn sie für den Betrieb der Website erforderlich sind.
+            Diese Website setzt nach aktuellem Stand keine Analyse-, Marketing- oder Tracking-Cookies ein. Ein Cookie-Einwilligungs-Banner ist deshalb derzeit nicht erforderlich. Technisch notwendige Speicherungen (z. B. für den sicheren Betrieb) erfolgen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.
           </p>
 
-          <h2 style={h2}>7. Speicherdauer</h2>
+          <h2 style={h2}>8. Speicherdauer</h2>
           <p style={p}>
-            Personenbezogene Daten werden nur so lange gespeichert, wie es für die genannten Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen. Termindaten werden gelöscht, sobald sie für die Abwicklung und Nachbereitung nicht mehr benötigt werden.
+            Personenbezogene Daten werden nur so lange gespeichert, wie es für die genannten Zwecke erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen. Kontakt- und Termindaten werden gelöscht, sobald sie für die Abwicklung nicht mehr benötigt werden.
           </p>
 
-          <h2 style={h2}>8. Deine Rechte</h2>
+          <h2 style={h2}>9. Deine Rechte</h2>
           <p style={p}>
-            Du hast nach der DSGVO insbesondere das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen bestimmte Verarbeitungen. Wenn eine Verarbeitung auf Einwilligung beruht, kannst du diese Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen.
+            Du hast nach der DSGVO insbesondere das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen bestimmte Verarbeitungen. Anfragen richte bitte an: <a style={link} href="mailto:rechtliches@moondesignz.eu">rechtliches@moondesignz.eu</a>
           </p>
 
-          <h2 style={h2}>9. Beschwerderecht</h2>
+          <h2 style={h2}>10. Beschwerderecht</h2>
           <p style={p}>
-            Du hast das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren, wenn du der Ansicht bist, dass die Verarbeitung personenbezogener Daten gegen Datenschutzrecht verstößt. Zuständig kann insbesondere die Aufsichtsbehörde deines Aufenthaltsorts oder des Sitzes des Verantwortlichen sein.
+            Du hast das Recht, dich bei einer Datenschutzaufsichtsbehörde zu beschweren. Zuständig kann insbesondere der Hessische Beauftragte für Datenschutz und Informationsfreiheit sein.
           </p>
 
-          <h2 style={h2}>10. Änderungen</h2>
+          <h2 style={h2}>11. Änderungen</h2>
           <p style={p}>
             Diese Datenschutzerklärung kann angepasst werden, wenn sich Funktionen der Website, technische Dienstleister oder rechtliche Anforderungen ändern.
           </p>
