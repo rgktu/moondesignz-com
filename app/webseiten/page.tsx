@@ -104,9 +104,9 @@ export default function WebseitenPage() {
                     <span style={{ color: "rgba(17,17,17,0.22)", fontSize: 62, fontWeight: 900, lineHeight: 0.9 }}>{project.mark}</span>
                   </div>
                   {"image" in project && project.image && (
-                    <img src={project.image} alt={`${project.title} Website Vorschau`} style={{ position: "absolute", inset: 22, width: "calc(100% - 44px)", height: "calc(100% - 44px)", objectFit: "cover", objectPosition: "center 42%", borderRadius: 18, boxShadow: "0 16px 42px rgba(0,0,0,0.12)", transform: "scale(1.18)" }} />
+                    <img className="resp-ws-preview-img" src={project.image} alt={`${project.title} Website Vorschau`} style={{ position: "absolute", inset: 22, width: "calc(100% - 44px)", height: "calc(100% - 44px)", objectFit: "cover", objectPosition: "center 42%", borderRadius: 18, boxShadow: "0 16px 42px rgba(0,0,0,0.12)", transform: "scale(1.18)" }} />
                   )}
-                  <div style={{ position: "relative", zIndex: 1, marginTop: "auto" }}>
+                  <div className="resp-ws-preview-title" style={{ position: "relative", zIndex: 1, marginTop: "auto", transform: "translateY(26px)" }}>
                     <p style={{ color: "rgba(17,17,17,0.45)", fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: 1.4, margin: "0 0 8px" }}>{project.industry}</p>
                     <h2 style={{ margin: 0, fontSize: "clamp(25px,3vw,38px)", letterSpacing: -1.1, lineHeight: 1, fontWeight: 900 }}>{project.title}</h2>
                   </div>

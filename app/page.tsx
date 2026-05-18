@@ -46,7 +46,21 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const els = document.querySelectorAll("[data-anim]");
+    const getEls = () => Array.from(document.querySelectorAll("[data-anim]"));
+    const syncVisible = () => {
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      getEls().forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const visible = rect.top < viewportHeight - 60 && rect.bottom > 0;
+        el.classList.toggle("anim-in", visible);
+      });
+    };
+    const revealRestoredPage = () => {
+      getEls().forEach((el) => el.classList.add("anim-in"));
+      requestAnimationFrame(syncVisible);
+      window.setTimeout(syncVisible, 80);
+      window.setTimeout(syncVisible, 260);
+    };
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) =>
@@ -54,8 +68,18 @@ export default function Home() {
         ),
       { threshold: 0.1, rootMargin: "0px 0px -60px 0px" }
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    getEls().forEach((el) => io.observe(el));
+    const frame = requestAnimationFrame(syncVisible);
+    window.addEventListener("pageshow", revealRestoredPage);
+    window.addEventListener("popstate", revealRestoredPage);
+    document.addEventListener("visibilitychange", revealRestoredPage);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pageshow", revealRestoredPage);
+      window.removeEventListener("popstate", revealRestoredPage);
+      document.removeEventListener("visibilitychange", revealRestoredPage);
+      io.disconnect();
+    };
   }, []);
 
   const scrollTo = (id: string) => {

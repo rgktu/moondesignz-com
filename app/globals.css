@@ -229,11 +229,18 @@ img, video, svg { max-width: 100%; }
   .resp-compare-grid { grid-template-columns: 1fr !important; }
 
   /* ── CTA strip → stack text above image ── */
-  .resp-cta-strip { grid-template-columns: 1fr !important; }
+  .resp-cta-strip {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto 180px !important;
+  }
   .resp-cta-divider { display: none !important; }
-  .resp-cta-image { height: 240px !important; min-height: 240px !important; }
-  .resp-cta-image img { object-position: 50% 10% !important; }
-  .resp-cta-text { padding: 32px 24px !important; }
+  .resp-cta-image { height: 180px !important; min-height: 180px !important; max-height: 180px !important; }
+  .resp-cta-image img { height: 180px !important; object-position: 50% 28% !important; }
+  .resp-cta-text { padding: 52px 24px 42px !important; }
+
+  .resp-ws-preview-title {
+    transform: translateY(28px) !important;
+  }
 
   /* ── Über mich CTA image: no float animation on mobile ── */
   .resp-um-cta-img img { animation: none !important; }
