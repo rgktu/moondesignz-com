@@ -79,7 +79,7 @@ export default function WebseitenPage() {
             <a href="/" style={{ color: "#666", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>Zurück zur Startseite</a>
           </nav>
 
-          <header style={{ display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: 32, alignItems: "end", marginBottom: 46 }}>
+          <header className="resp-ws-header" style={{ display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: 32, alignItems: "end", marginBottom: 46 }}>
             <div>
               <p style={{ display: "inline-flex", background: "#fff", borderRadius: 100, padding: "7px 16px", boxShadow: "0 2px 10px rgba(0,0,0,0.06)", fontSize: 13, fontWeight: 700, color: "#555", margin: "0 0 22px" }}>
                 Alle Webprojekte
@@ -93,7 +93,7 @@ export default function WebseitenPage() {
             </p>
           </header>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 20 }}>
+          <div className="resp-ws-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: 20 }}>
             {projects.map((project, i) => (
               <article key={project.title} style={{ background: "#fff", borderRadius: 24, overflow: "hidden", boxShadow: "0 12px 50px rgba(0,0,0,0.08)", border: "1px solid rgba(0,0,0,0.05)", animation: "portfolioCardIn 0.75s cubic-bezier(0.22,1,0.36,1) both", animationDelay: `${i * 0.08}s` }}>
                 <div style={{ background: project.accent, padding: 28, display: "flex", flexDirection: "column", justifyContent: "space-between", position: "relative", overflow: "hidden", aspectRatio: "1080 / 1027" }}>

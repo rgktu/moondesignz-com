@@ -225,6 +225,19 @@ img, video, svg { max-width: 100%; }
   /* ── Kundenstimmen 3-col → 1-col ── */
   .resp-reviews { grid-template-columns: 1fr !important; }
 
+  /* ── Comparison table inner grid → 1-col ── */
+  .resp-compare-grid { grid-template-columns: 1fr !important; }
+
+  /* ── CTA strip → text only, hide image ── */
+  .resp-cta-strip { grid-template-columns: 1fr !important; }
+  .resp-cta-divider { display: none !important; }
+  .resp-cta-image { display: none !important; }
+  .resp-cta-text { padding: 32px 24px !important; }
+
+  /* ── Webseiten page header + project grid ── */
+  .resp-ws-header { grid-template-columns: 1fr !important; gap: 16px !important; }
+  .resp-ws-grid { grid-template-columns: 1fr !important; }
+
   /* ── Booking 3-col → 1-col, hide sidebar ── */
   .resp-booking { grid-template-columns: 1fr !important; }
   .resp-booking-sidebar { display: none !important; }

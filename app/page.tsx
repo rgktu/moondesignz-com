@@ -538,7 +538,7 @@ export default function Home() {
             <div data-anim="flip" style={{ gridColumn: "2 / 4", gridRow: "2", transitionDelay: "0.15s" }}>
               <div style={{ background: "#fff", borderRadius: 20, padding: 28, boxShadow: cardShadow }}>
                 <p style={{ fontSize: 10, fontWeight: 700, color: "#bbb", letterSpacing: 1.5, textTransform: "uppercase", margin: "0 0 18px" }}>moondesignz vs. Standard-Agentur</p>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                <div className="resp-compare-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                   {[
                     { label: "Direkter Kontakt",  a: true,  b: false },
                     { label: "KI-beschleunigt",   a: true,  b: false },
@@ -566,8 +566,8 @@ export default function Home() {
             CTA STRIP
         ═══════════════════════════════════════ */}
         <section style={{ padding: "80px 24px 90px", maxWidth: 1100, margin: "0 auto" }}>
-          <div data-anim="zoom" style={{ background: "#111", borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr auto 390px", alignItems: "stretch", minHeight: 220 }}>
-            <div style={{ padding: "44px 48px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
+          <div data-anim="zoom" className="resp-cta-strip" style={{ background: "#111", borderRadius: 20, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr auto 390px", alignItems: "stretch", minHeight: 220 }}>
+            <div className="resp-cta-text" style={{ padding: "44px 48px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 12 }}>
               <p style={{ color: "#555", fontSize: 13, margin: 0, fontWeight: 600 }}>30+ erfolgreiche Projekte · Frankfurt & digital</p>
               <h2 style={{ color: "#fff", fontSize: "clamp(20px,2.8vw,34px)", fontWeight: 800, letterSpacing: -1, margin: 0, lineHeight: 1.1 }}>
                 Jetzt mit KI-gestützter<br />Webentwicklung durchstarten.
@@ -582,8 +582,8 @@ export default function Home() {
                 </button>
               </div>
             </div>
-            <div style={{ width: 1, background: "rgba(255,255,255,0.07)", margin: "32px 0" }} />
-            <div style={{ position: "relative", overflow: "hidden" }}>
+            <div className="resp-cta-divider" style={{ width: 1, background: "rgba(255,255,255,0.07)", margin: "32px 0" }} />
+            <div className="resp-cta-image" style={{ position: "relative", overflow: "hidden" }}>
               <img src="/Webseiten kaufen-Frankfurt am Main.jpg" alt="Webentwickler Frankfurt"
                 style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%", display: "block", filter: "brightness(0.85)" }} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(17,17,17,0.5) 0%, transparent 40%)" }} />
