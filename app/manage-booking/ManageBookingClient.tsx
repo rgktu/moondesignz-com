@@ -44,7 +44,7 @@ export default function ManageBookingClient({ token, name, date, time, role }: P
       } else {
         const msg = action === "cancel"
           ? "Termin erfolgreich storniert. Du erhältst gleich eine Bestätigungs-E-Mail."
-          : `Termin erfolgreich auf ${formatDate(newDate)} um ${newTime} Uhr verschoben. Du erhältst gleich eine Bestätigungs-E-Mail mit dem neuen Zoom-Link.`;
+          : `Dein Verschiebungsantrag wurde gesendet. Die andere Partei muss zustimmen – du erhältst eine E-Mail sobald eine Entscheidung getroffen wurde.`;
         setResult({ ok: true, message: msg });
       }
     } catch {
@@ -91,7 +91,7 @@ export default function ManageBookingClient({ token, name, date, time, role }: P
           {result.ok ? "✓" : "✕"}
         </div>
         <h2 style={{ margin: "0 0 12px", fontSize: 22, fontWeight: 800, color: "#111", letterSpacing: -0.5 }}>
-          {result.ok ? "Fertig!" : "Fehler"}
+          {result.ok ? (view === "cancel" ? "Storniert!" : "Antrag gesendet!") : "Fehler"}
         </h2>
         <p style={{ margin: "0 0 28px", color: "#666", fontSize: 15, lineHeight: 1.65 }}>{result.message}</p>
         {!result.ok && (

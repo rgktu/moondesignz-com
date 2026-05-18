@@ -98,42 +98,29 @@ function viennaToISO(date: string, time: string, offsetMinutes = 0): string {
 function headerHtml(badgeColor: string, badgeText: string) {
   return `
   <tr><td style="line-height:0;border-radius:20px 20px 0 0;overflow:hidden;">
-    <img src="${BANNER}" width="580" alt="" style="width:100%;display:block;border-radius:20px 20px 0 0;" />
+    <img src="${BANNER}" width="600" alt="" style="width:100%;display:block;border-radius:20px 20px 0 0;" />
   </td></tr>
-  <tr><td style="background:#ffffff;padding:18px 32px;border-bottom:1px solid #f0f0f0;">
+  <tr><td style="background:#ffffff;padding:20px 32px;border-bottom:1px solid #f0f0f0;">
     <table width="100%" cellpadding="0" cellspacing="0"><tr>
-      <td style="vertical-align:middle;">
-        <img src="${LOGO}" width="34" height="34" style="border-radius:8px;vertical-align:middle;margin-right:10px;display:inline-block;" />
-        <span style="color:#111;font-size:16px;font-weight:800;letter-spacing:-0.4px;vertical-align:middle;">moondesignz</span>
-      </td>
-      <td align="right">
-        <span style="background:${badgeColor};color:#fff;font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px;">${badgeText}</span>
-      </td>
+      <td><img src="${LOGO}" width="36" height="36" style="border-radius:8px;vertical-align:middle;margin-right:10px;display:inline-block;" /><span style="color:#111;font-size:17px;font-weight:800;letter-spacing:-0.4px;vertical-align:middle;">moondesignz</span></td>
+      <td align="right"><span style="background:${badgeColor};color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:100px;">${badgeText}</span></td>
     </tr></table>
   </td></tr>`;
 }
 
 function footerHtml() {
   return `
-  <tr><td style="background:#f9f9f9;border:1px solid #f0f0f0;border-top:none;border-radius:0 0 20px 20px;padding:18px 32px;text-align:center;">
-    <p style="margin:0 0 3px;font-size:12px;font-weight:800;color:#999;">moondesignz</p>
-    <p style="margin:0 0 10px;font-size:11px;color:#bbb;">Webdesign Frankfurt · KI-gestützte Websites</p>
-    <p style="margin:0;font-size:11px;color:#ccc;line-height:1.5;">Diese E-Mail wurde automatisch versendet – bitte nicht direkt antworten.<br>Bei Fragen schreib uns an <a href="mailto:support@moondesignz.eu" style="color:#aaa;text-decoration:none;">support@moondesignz.eu</a></p>
-  </td></tr>`;
-}
-
-function detailRow(label: string, value: string, last = false) {
-  const border = last ? "" : "border-bottom:1px solid #f0f0f0;";
-  return `<tr><td style="padding:14px 20px;${border}">
-    <p style="margin:0 0 3px;font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1.2px;">${label}</p>
-    <p style="margin:0;font-size:14px;font-weight:700;color:#111;">${value}</p>
+  <tr><td style="background:#f9f9f9;border:1px solid #f0f0f0;border-top:none;border-radius:0 0 20px 20px;padding:20px 32px;text-align:center;">
+    <p style="margin:0 0 4px;font-size:13px;font-weight:800;color:#999;">moondesignz</p>
+    <p style="margin:0 0 10px;font-size:12px;color:#bbb;">Webdesign Frankfurt · KI-gestützte Websites</p>
+    <p style="margin:0;font-size:12px;color:#ccc;line-height:1.6;">Diese E-Mail wurde automatisch versendet.<br>Bei Fragen: <a href="mailto:support@moondesignz.eu" style="color:#aaa;text-decoration:none;">support@moondesignz.eu</a></p>
   </td></tr>`;
 }
 
 function detailCell(label: string, value: string) {
-  return `<td style="padding:14px 16px;vertical-align:top;width:50%;">
-    <p style="margin:0 0 3px;font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1.2px;">${label}</p>
-    <p style="margin:0;font-size:14px;font-weight:700;color:#111;">${value}</p>
+  return `<td style="padding:16px 18px;vertical-align:top;width:50%;">
+    <p style="margin:0 0 4px;font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1.2px;">${label}</p>
+    <p style="margin:0;font-size:15px;font-weight:700;color:#111;">${value}</p>
   </td>`;
 }
 
@@ -145,13 +132,13 @@ function detailGrid2(pairs: [string, string][]) {
       : `<td style="width:50%;"></td>`;
     rows.push(`<tr style="border-bottom:1px solid #f0f0f0;">${detailCell(pairs[i][0], pairs[i][1])}${right}</tr>`);
   }
-  return `<table width="100%" cellpadding="0" cellspacing="0" style="background:#f9f9f9;border-radius:14px;overflow:hidden;margin-bottom:22px;">${rows.join("")}</table>`;
+  return `<table width="100%" cellpadding="0" cellspacing="0" style="background:#f9f9f9;border-radius:14px;overflow:hidden;margin-bottom:24px;">${rows.join("")}</table>`;
 }
 
 function ctaButton(href: string, label: string) {
   return `<table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:10px;">
     <tr><td align="center">
-      <a href="${href}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;border-radius:100px;padding:15px 38px;font-size:14px;font-weight:800;letter-spacing:-0.2px;box-shadow:0 4px 20px rgba(0,0,0,0.15);">${label}</a>
+      <a href="${href}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;border-radius:100px;padding:16px 40px;font-size:15px;font-weight:800;letter-spacing:-0.2px;box-shadow:0 4px 20px rgba(0,0,0,0.15);">${label}</a>
     </td></tr>
   </table>`;
 }
@@ -165,18 +152,18 @@ function ghostButton(href: string, label: string) {
 }
 
 function manageButtons(manageUrl: string) {
-  return `<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;">
+  return `<table width="100%" cellpadding="0" cellspacing="0" style="margin-top:24px;border-top:1px solid #f0f0f0;padding-top:20px;">
     <tr><td>
-      <p style="margin:0 0 10px;font-size:11px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:1px;text-align:center;">Termin verwalten</p>
+      <p style="margin:0 0 12px;font-size:12px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:1px;text-align:center;">Termin verwalten</p>
       <table width="100%" cellpadding="0" cellspacing="0"><tr>
-        <td align="center" style="padding-right:5px;">
-          <a href="${manageUrl}" style="display:inline-block;background:#f5f5f5;color:#555;text-decoration:none;border:1.5px solid #e5e5e5;border-radius:100px;padding:11px 22px;font-size:12px;font-weight:700;">🔄 Verschieben</a>
+        <td align="center" style="padding-right:6px;">
+          <a href="${manageUrl}" style="display:inline-block;background:#f5f5f5;color:#555;text-decoration:none;border:1.5px solid #e5e5e5;border-radius:100px;padding:13px 24px;font-size:13px;font-weight:700;">🔄 Verschieben</a>
         </td>
-        <td align="center" style="padding-left:5px;">
-          <a href="${manageUrl}" style="display:inline-block;background:#fff5f5;color:#dc2626;text-decoration:none;border:1.5px solid #fecaca;border-radius:100px;padding:11px 22px;font-size:12px;font-weight:700;">✕ Stornieren</a>
+        <td align="center" style="padding-left:6px;">
+          <a href="${manageUrl}" style="display:inline-block;background:#fff5f5;color:#dc2626;text-decoration:none;border:1.5px solid #fecaca;border-radius:100px;padding:13px 24px;font-size:13px;font-weight:700;">✕ Stornieren</a>
         </td>
       </tr></table>
-      <p style="margin:8px 0 0;font-size:11px;color:#ddd;text-align:center;">Nur bis 24 Stunden vor dem Termin möglich</p>
+      <p style="margin:10px 0 0;font-size:12px;color:#ddd;text-align:center;">Nur bis 24 Stunden vor dem Termin möglich</p>
     </td></tr>
   </table>`;
 }
@@ -184,8 +171,8 @@ function manageButtons(manageUrl: string) {
 function wrap(content: string) {
   return `<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#f4f4f4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:32px 20px 48px;"><tr><td align="center">
-<table width="580" cellpadding="0" cellspacing="0" style="max-width:580px;width:100%;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;padding:24px 8px 40px;"><tr><td align="center">
+<table cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
   ${content}
 </table></td></tr></table></body></html>`;
 }
@@ -196,18 +183,18 @@ function customerConfirmEmail(name: string, date: string, time: string, manageUr
   return wrap(`
   ${headerHtml("#22c55e", "✓ Termin bestätigt")}
   <tr><td style="background:#fff;padding:36px 32px 32px;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0;">
-    <p style="margin:0 0 8px;font-size:26px;font-weight:800;color:#111;letter-spacing:-0.8px;">Hey ${name}! 👋</p>
-    <p style="margin:0 0 28px;font-size:15px;color:#666;line-height:1.65;">Dein Erstgespräch ist gebucht. Ich freue mich auf unser Gespräch!</p>
+    <p style="margin:0 0 8px;font-size:28px;font-weight:800;color:#111;letter-spacing:-0.8px;">Hey ${name}! 👋</p>
+    <p style="margin:0 0 28px;font-size:16px;color:#666;line-height:1.65;">Dein Erstgespräch ist gebucht. Ich freue mich auf unser Gespräch!</p>
     ${detailGrid2([["Datum", fd], ["Uhrzeit", `${time} Uhr`], ["Dauer", "20 Minuten"], ["Format", "Zoom Video-Call"]])}
-    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:16px 20px;margin-bottom:24px;">
-      <p style="margin:0;font-size:13px;color:#1d4ed8;line-height:1.6;">
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:18px 22px;margin-bottom:24px;">
+      <p style="margin:0;font-size:15px;color:#1d4ed8;line-height:1.65;">
         📩 Du erhältst den <strong>Zoom-Link</strong> automatisch <strong>1 Stunde vor dem Termin</strong> per E-Mail – und nochmal wenn der Call startet.
       </p>
     </div>
-    <div style="background:#f9f9f9;border-radius:14px;padding:18px 22px;margin-bottom:24px;">
-      <p style="margin:0 0 12px;font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1.2px;">Was wir besprechen</p>
+    <div style="background:#f9f9f9;border-radius:14px;padding:20px 24px;margin-bottom:24px;">
+      <p style="margin:0 0 14px;font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:1.2px;">Was wir besprechen</p>
       ${["Deine Ziele &amp; Marktposition", "Website-Analyse", "Nächste Schritte"].map(t =>
-        `<p style="margin:7px 0;font-size:13px;color:#555;"><span style="color:#22c55e;font-weight:900;">✓</span>&nbsp; ${t}</p>`
+        `<p style="margin:8px 0;font-size:15px;color:#555;"><span style="color:#22c55e;font-weight:900;">✓</span>&nbsp; ${t}</p>`
       ).join("")}
     </div>
     ${manageButtons(manageUrl)}
@@ -222,12 +209,9 @@ function customerReminderEmail(name: string, date: string, time: string, joinUrl
   return wrap(`
   ${headerHtml(isNow ? "#22c55e" : "#f59e0b", isNow ? "🟢 Call startet jetzt" : "⏰ Erinnerung")}
   <tr><td style="background:#fff;padding:36px 32px 32px;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0;">
-    <p style="margin:0 0 8px;font-size:24px;font-weight:800;color:#111;letter-spacing:-0.7px;">${isNow ? "Dein Call startet jetzt! 🚀" : "Noch 1 Stunde bis zu deinem Call ⏰"}</p>
-    <p style="margin:0 0 28px;font-size:15px;color:#666;line-height:1.65;">${isNow ? "Dein Zoom-Meeting ist bereit. Klick unten um beizutreten." : `Um ${time} Uhr geht es los – hier ist dein Zoom-Link.`}</p>
-    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9f9f9;border-radius:14px;overflow:hidden;margin-bottom:28px;">
-      ${detailRow("Datum", fd)}
-      ${detailRow("Uhrzeit", `${time} Uhr`, true)}
-    </table>
+    <p style="margin:0 0 8px;font-size:26px;font-weight:800;color:#111;letter-spacing:-0.7px;">${isNow ? "Dein Call startet jetzt! 🚀" : "Noch 1 Stunde bis zu deinem Call ⏰"}</p>
+    <p style="margin:0 0 28px;font-size:16px;color:#666;line-height:1.65;">${isNow ? "Dein Zoom-Meeting ist bereit. Klick unten um beizutreten." : `Um ${time} Uhr geht es los – hier ist dein Zoom-Link.`}</p>
+    ${detailGrid2([["Datum", fd], ["Uhrzeit", `${time} Uhr`]])}
     ${ctaButton(joinUrl, "🎥 Zoom Meeting beitreten →")}
     <p style="margin:14px 0 0;text-align:center;font-size:12px;color:#bbb;">
       Link: <a href="${joinUrl}" style="color:#888;">${joinUrl}</a>
@@ -243,8 +227,8 @@ function ownerBookingEmail(name: string, email: string, date: string, time: stri
   return wrap(`
   ${headerHtml("#6366f1", "📅 Neue Buchung")}
   <tr><td style="background:#fff;padding:32px;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0;">
-    <p style="margin:0 0 6px;font-size:22px;font-weight:800;color:#111;letter-spacing:-0.5px;">Neuer Termin eingegangen</p>
-    <p style="margin:0 0 24px;font-size:14px;color:#888;">Jemand hat ein kostenloses Erstgespräch gebucht.</p>
+    <p style="margin:0 0 6px;font-size:24px;font-weight:800;color:#111;letter-spacing:-0.5px;">Neuer Termin eingegangen</p>
+    <p style="margin:0 0 24px;font-size:16px;color:#888;">Jemand hat ein kostenloses Erstgespräch gebucht.</p>
     ${detailGrid2([["Name", name], ["E-Mail", email], ["Datum", fd], ["Uhrzeit", `${time} Uhr`]])}
     ${ctaButton(startUrl, "🎥 Meeting als Host starten →")}
     ${ghostButton(`mailto:${email}?subject=Re:%20Dein%20Termin%20bei%20moondesignz`, `✉️ Antworten an ${name}`)}
@@ -260,12 +244,9 @@ function ownerReminderEmail(name: string, email: string, date: string, time: str
   return wrap(`
   ${headerHtml(isNow ? "#22c55e" : "#f59e0b", isNow ? "🟢 Jetzt" : "⏰ Erinnerung")}
   <tr><td style="background:#fff;padding:32px;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0;">
-    <p style="margin:0 0 6px;font-size:22px;font-weight:800;color:#111;letter-spacing:-0.5px;">${isNow ? "Dein Call startet jetzt! 🚀" : "Termin in 1 Stunde ⏰"}</p>
-    <p style="margin:0 0 22px;font-size:14px;color:#888;">Gespräch mit <strong style="color:#111;">${name}</strong> (${email})</p>
-    <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9f9f9;border-radius:14px;overflow:hidden;margin-bottom:22px;">
-      ${detailRow("Datum", fd)}
-      ${detailRow("Uhrzeit", `${time} Uhr`, true)}
-    </table>
+    <p style="margin:0 0 6px;font-size:24px;font-weight:800;color:#111;letter-spacing:-0.5px;">${isNow ? "Dein Call startet jetzt! 🚀" : "Termin in 1 Stunde ⏰"}</p>
+    <p style="margin:0 0 22px;font-size:16px;color:#888;">Gespräch mit <strong style="color:#111;">${name}</strong> (${email})</p>
+    ${detailGrid2([["Datum", fd], ["Uhrzeit", `${time} Uhr`]])}
     ${ctaButton(startUrl, "🎥 Als Host starten →")}
   </td></tr>
   ${footerHtml()}`);
