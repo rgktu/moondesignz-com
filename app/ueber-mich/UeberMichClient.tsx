@@ -67,7 +67,7 @@ export default function UeberMich() {
               Webentwickler<br />aus Frankfurt –<br />mit Fokus auf<br />Ergebnisse.
             </h1>
             <p data-anim="up" style={{ fontSize: 17, color: "#666", lineHeight: 1.7, maxWidth: 460, margin: "0 0 32px", transitionDelay: "0.16s" }}>
-              Ich bin Göktusen, Webentwickler und Designer aus Frankfurt am Main. Ich entwickle KI-gestützte Websites und digitale Lösungen, die nicht nur gut aussehen – sondern echten Umsatz bringen.
+              Ich bin Göktu Sen, Webentwickler und Designer aus Frankfurt am Main. Ich entwickle KI-gestützte Websites und digitale Lösungen, die nicht nur gut aussehen – sondern echten Umsatz bringen.
             </p>
             <div data-anim="up" style={{ display: "flex", gap: 12, flexWrap: "wrap", transitionDelay: "0.24s" }}>
               <Link href="/#termin" style={{ background: "#111", color: "#fff", borderRadius: 100, padding: "13px 26px", fontSize: 14, fontWeight: 600, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 7, boxShadow: "0 4px 18px rgba(0,0,0,0.18)" }}>
@@ -89,7 +89,7 @@ export default function UeberMich() {
             }}>
               <img
                 src="/Webseiten die Skalieren, mit Top SEO.jpg"
-                alt="Göktusen – Webentwickler Frankfurt"
+                alt="Göktu Sen – Webentwickler Frankfurt"
                 style={{
                   width: "100%", height: "100%",
                   objectFit: "cover", objectPosition: "8% 25%",

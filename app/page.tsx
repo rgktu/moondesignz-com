@@ -428,14 +428,14 @@ export default function Home() {
                     { step: "04", title: "Review & Feedback",       desc: "2 Revisions-Runden inklusive", color: "#22c55e" },
                     { step: "05", title: "Launch & Übergabe",       desc: "Live · Einweisung · Support", color: "#f59e0b" },
                   ].map((s, i, arr) => (
-                    <div key={s.step} style={{ display: "flex", gap: 16, position: "relative", paddingBottom: i < arr.length - 1 ? 20 : 0 }}>
+                    <div key={s.step} style={{ display: "flex", gap: 18, position: "relative", paddingBottom: i < arr.length - 1 ? 28 : 0 }}>
                       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 0 }}>
-                        <div style={{ width: 36, height: 36, borderRadius: "50%", background: s.color, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 11, fontWeight: 800, flexShrink: 0 }}>{s.step}</div>
-                        {i < arr.length - 1 && <div style={{ width: 2, flex: 1, background: "#f0f0f0", marginTop: 4 }} />}
+                        <div style={{ width: 44, height: 44, borderRadius: "50%", background: s.color, display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 13, fontWeight: 800, flexShrink: 0 }}>{s.step}</div>
+                        {i < arr.length - 1 && <div style={{ width: 2, flex: 1, background: "#f0f0f0", marginTop: 5 }} />}
                       </div>
-                      <div style={{ paddingTop: 6 }}>
-                        <p style={{ margin: "0 0 3px", fontWeight: 700, fontSize: 13, color: "#111" }}>{s.title}</p>
-                        <p style={{ margin: 0, fontSize: 12, color: "#aaa" }}>{s.desc}</p>
+                      <div style={{ paddingTop: 8 }}>
+                        <p style={{ margin: "0 0 4px", fontWeight: 700, fontSize: 15, color: "#111" }}>{s.title}</p>
+                        <p style={{ margin: 0, fontSize: 13, color: "#aaa" }}>{s.desc}</p>
                       </div>
                     </div>
                   ))}
@@ -580,27 +580,27 @@ export default function Home() {
                     </div>
                     <div style={{ flex: 1, background: "#fff", borderRadius: 6, padding: "4px 10px", fontSize: 9, color: "#aaa", marginLeft: 6 }}>deinbusiness.com</div>
                   </div>
-                  <div style={{ padding: "18px 16px", display: "flex", flexDirection: "column", gap: 8 }}>
-                    <div style={{ height: 14, background: "#ddd", borderRadius: 7, width: "65%" }} />
-                    <div style={{ height: 9, background: "#eaeaea", borderRadius: 7, width: "88%" }} />
-                    <div style={{ height: 9, background: "#eaeaea", borderRadius: 7, width: "52%" }} />
-                    <div style={{ display: "flex", gap: 8, marginTop: 6 }}>
-                      <div style={{ height: 28, background: "#111", borderRadius: 8, width: "44%", flexShrink: 0 }} />
-                      <div style={{ height: 28, background: "#e8e8e8", borderRadius: 8, flex: 1 }} />
+                  <div style={{ padding: "22px 18px", display: "flex", flexDirection: "column", gap: 10 }}>
+                    <div style={{ height: 18, background: "#ddd", borderRadius: 7, width: "65%" }} />
+                    <div style={{ height: 12, background: "#eaeaea", borderRadius: 7, width: "88%" }} />
+                    <div style={{ height: 12, background: "#eaeaea", borderRadius: 7, width: "52%" }} />
+                    <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+                      <div style={{ height: 36, background: "#111", borderRadius: 8, width: "44%", flexShrink: 0 }} />
+                      <div style={{ height: 36, background: "#e8e8e8", borderRadius: 8, flex: 1 }} />
                     </div>
-                    <div style={{ marginTop: 10, height: 60, background: "linear-gradient(135deg,#f0f4ff,#e8edff)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                      <div style={{ width: 36, height: 36, borderRadius: 10, background: "linear-gradient(135deg,#6366f1,#8b5cf6)" }} />
+                    <div style={{ marginTop: 12, height: 76, background: "linear-gradient(135deg,#f0f4ff,#e8edff)", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                      <div style={{ width: 44, height: 44, borderRadius: 12, background: "linear-gradient(135deg,#6366f1,#8b5cf6)" }} />
                     </div>
                   </div>
                 </div>
                 {/* Badge */}
-                <div style={{ background: "#ecedf0", border: "1px solid #e0e1e4", borderRadius: 12, padding: "11px 14px", display: "flex", gap: 10, alignItems: "center" }}>
-                  <div style={{ width: 30, height: 30, borderRadius: 9, background: "linear-gradient(135deg,#6366f1,#8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    <span style={{ fontSize: 14 }}>💬</span>
+                <div style={{ background: "#ecedf0", border: "1px solid #e0e1e4", borderRadius: 14, padding: "14px 16px", display: "flex", gap: 12, alignItems: "center" }}>
+                  <div style={{ width: 38, height: 38, borderRadius: 11, background: "linear-gradient(135deg,#6366f1,#8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    <span style={{ fontSize: 17 }}>💬</span>
                   </div>
                   <div>
-                    <p style={{ margin: 0, fontWeight: 700, color: "#111", fontSize: 13 }}>Blitzschnell live</p>
-                    <p style={{ margin: 0, color: "#999", fontSize: 11 }}>Gebaut für Ergebnisse</p>
+                    <p style={{ margin: 0, fontWeight: 700, color: "#111", fontSize: 15 }}>Blitzschnell live</p>
+                    <p style={{ margin: 0, color: "#999", fontSize: 13 }}>Gebaut für Ergebnisse</p>
                   </div>
                 </div>
               </div>
