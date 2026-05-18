@@ -179,9 +179,67 @@ body {
   }
 }
 
-@media (max-width: 760px) {
-  main header,
-  main [style*="repeat(2,minmax(0,1fr))"] {
-    grid-template-columns: 1fr !important;
+/* ═══════════════════════════════════════
+   RESPONSIVE – tablet & mobile
+════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  /* ── Nav: hide links, keep logo + CTA ── */
+  .mob-hide { display: none !important; }
+
+  /* ── Section padding ── */
+  .resp-section {
+    padding-top: 52px !important;
+    padding-bottom: 52px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
   }
+
+  /* ── 4-col problem cards → 2-col ── */
+  .resp-grid-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    padding: 14px !important;
+  }
+
+  /* ── Bento 5/4/4 → 1-col, reset all spanning ── */
+  .resp-bento { grid-template-columns: 1fr !important; }
+  .resp-bento > * { grid-column: 1 !important; grid-row: auto !important; }
+
+  /* ── Portfolio row → 1-col, hide preview image ── */
+  .resp-portfolio-row { grid-template-columns: 1fr !important; }
+  .resp-portfolio-preview { display: none !important; }
+  .resp-portfolio-row .portfolio-copy { padding: 24px !important; }
+
+  /* ── Kundenstimmen 3-col → 1-col ── */
+  .resp-reviews { grid-template-columns: 1fr !important; }
+
+  /* ── Booking 3-col → 1-col, hide sidebar ── */
+  .resp-booking { grid-template-columns: 1fr !important; }
+  .resp-booking-sidebar { display: none !important; }
+  .resp-booking-calendar {
+    border-right: none !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+  }
+
+  /* ── Kontakt 2-col → 1-col ── */
+  .resp-contact { grid-template-columns: 1fr !important; gap: 32px !important; }
+
+  /* ── Footer → stacked ── */
+  .resp-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+  }
+  .resp-footer-links { justify-content: flex-start !important; }
+
+  /* ── Booking header padding ── */
+  .resp-booking-header { padding: 16px 20px !important; }
+}
+
+@media (max-width: 520px) {
+  /* 4-col → 1-col on very small screens */
+  .resp-grid-4 { grid-template-columns: 1fr !important; }
+
+  /* Section horizontal padding */
+  section { padding-left: 14px !important; padding-right: 14px !important; }
 }

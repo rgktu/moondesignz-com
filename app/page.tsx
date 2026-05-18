@@ -224,7 +224,7 @@ export default function Home() {
               moondesignz
             </div>
 
-            <div style={{ display: "flex", gap: 32, alignItems: "center" }}>
+            <div className="mob-hide" style={{ display: "flex", gap: 32, alignItems: "center" }}>
               {[
                 { label: "Leistungen", id: "leistungen", href: undefined },
                 { label: "Referenzen", id: "portfolio", href: undefined },
@@ -302,7 +302,7 @@ export default function Home() {
           }}>
 
             {/* 4 equal-height cards */}
-            <div style={{ padding: 22, display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, alignItems: "stretch" }}>
+            <div className="resp-grid-4" style={{ padding: 22, display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16, alignItems: "stretch" }}>
 
               {[
                 {
@@ -414,7 +414,7 @@ export default function Home() {
             <h2 style={h2}>Von Erstgespräch bis Launch –<br />ein klarer Prozess</h2>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "5fr 4fr 4fr", gridTemplateRows: "auto auto", gap: 16 }}>
+          <div className="resp-bento" style={{ display: "grid", gridTemplateColumns: "5fr 4fr 4fr", gridTemplateRows: "auto auto", gap: 16 }}>
 
             {/* Card 1: Prozess-Timeline (tall, spans 2 rows) */}
             <div data-anim="left" style={{ gridColumn: "1", gridRow: "1 / 3" }}>
@@ -557,7 +557,7 @@ export default function Home() {
             <h2 style={h2}>KI-Technologie trifft Frankfurter Webentwicklung</h2>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "5fr 4fr 4fr", gridTemplateRows: "auto auto", gap: 16 }}>
+          <div className="resp-bento" style={{ display: "grid", gridTemplateColumns: "5fr 4fr 4fr", gridTemplateRows: "auto auto", gap: 16 }}>
 
             {/* ── Card 1: Pixel-genaues Design – browser mockup (spans 2 rows) ── */}
             <div data-anim="left" style={{ gridColumn: "1", gridRow: "1 / 3" }}>
@@ -752,7 +752,7 @@ export default function Home() {
               { tags: ["Kundenprojekt", "Business Website"], title: "MS-ONE GROUP", desc: "Eine serviceorientierte Website für Facility-, Objekt- und Handwerksleistungen mit klarer Leistungsstruktur, Vertrauenselementen, Prozessführung und Anfragefokus.", branch: "Facility Service", dauer: "6-7 Tage", status: "Kundenprojekt", accent: "#f0fdf4", emoji: "▦", url: "https://ms-onegroup.de/" },
               { tags: ["Kein Kundenprojekt", "Framer Website"], title: "moondesignz Project", desc: "Eine moderne Framer-Präsenz mit klarer visueller Führung und hochwertigem Motion-Gefühl. Dieses Projekt ist ein eigenes Design-/Showcase-Projekt und kein Kundenprojekt, deshalb auch kein SEO-Auftrag.", branch: "Design Portfolio", dauer: "5 Tage", status: "Kein Kundenprojekt · kein SEO-Auftrag", accent: "#f5f0ff", emoji: "◐", url: "https://moondesignz-project.framer.website/" },
             ].map((cs, i) => (
-              <div key={cs.title} data-anim="portfolio" style={{ background: "#fff", borderRadius: 20, boxShadow: cardShadow, display: "grid", gridTemplateColumns: "1fr 390px", alignItems: "center", overflow: "hidden", transitionDelay: `${i * 0.12}s` }}>
+              <div key={cs.title} data-anim="portfolio" className="resp-portfolio-row" style={{ background: "#fff", borderRadius: 20, boxShadow: cardShadow, display: "grid", gridTemplateColumns: "1fr 390px", alignItems: "center", overflow: "hidden", transitionDelay: `${i * 0.12}s` }}>
                 <div className="portfolio-copy" style={{ padding: "32px 36px" }}>
                   <div className="portfolio-tags" style={{ display: "flex", gap: 8, marginBottom: 18, flexWrap: "wrap" }}>
                     {cs.tags.map(t => <span className="portfolio-chip" key={t} style={{ background: "#f4f4f4", borderRadius: 100, padding: "5px 14px", fontSize: 12, fontWeight: 600, color: "#555" }}>{t}</span>)}
@@ -775,7 +775,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                <div className="portfolio-preview" style={{ background: cs.accent, position: "relative", overflow: "hidden", aspectRatio: "1080 / 1027", margin: 22, borderRadius: 18, boxShadow: "0 16px 42px rgba(0,0,0,0.12)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64, color: "#111", fontWeight: 900 }}>
+                <div className="portfolio-preview resp-portfolio-preview" style={{ background: cs.accent, position: "relative", overflow: "hidden", aspectRatio: "1080 / 1027", margin: 22, borderRadius: 18, boxShadow: "0 16px 42px rgba(0,0,0,0.12)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64, color: "#111", fontWeight: 900 }}>
                   {"image" in cs && cs.image ? (
                     <img src={cs.image} alt={`${cs.title} Website Vorschau`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 42%", display: "block", transform: "scale(1.18)" }} />
                   ) : (
@@ -802,7 +802,7 @@ export default function Home() {
             <p style={{ fontSize: 16, color: "#666", margin: "12px auto 0", maxWidth: 400 }}>Echte Ergebnisse. Echte Menschen.</p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20 }}>
+          <div className="resp-reviews" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 20 }}>
             <div data-anim="zoom" style={{ background: "#fff", borderRadius: 22, boxShadow: "0 8px 40px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.05)", overflow: "hidden", display: "flex", flexDirection: "column" }}>
               <div style={{ position: "relative", background: "#0a0a0a", aspectRatio: "16/9", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
                 <div style={{ width: 52, height: 52, borderRadius: "50%", background: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)", display: "flex", alignItems: "center", justifyContent: "center", border: "2px solid rgba(255,255,255,0.3)" }}>
@@ -868,15 +868,15 @@ export default function Home() {
           </div>
 
           <div data-anim="flip" style={{ background: "#fff", borderRadius: 24, boxShadow: "0 4px 40px rgba(0,0,0,0.08)", overflow: "hidden" }}>
-            <div style={{ borderBottom: "1px solid #f0f0f0", padding: "20px 32px", display: "flex", alignItems: "center", gap: 16 }}>
+            <div className="resp-booking-header" style={{ borderBottom: "1px solid #f0f0f0", padding: "20px 32px", display: "flex", alignItems: "center", gap: 16 }}>
               <img src="/Moondesignz.png" alt="moondesignz" style={{ width: 56, height: 56, borderRadius: 12, objectFit: "contain", display: "block" }} />
               <div>
                 <p style={{ margin: 0, fontWeight: 700, fontSize: 15 }}>Kostenloses Erstgespräch</p>
                 <p style={{ margin: 0, fontSize: 13, color: "#888", marginTop: 2 }}>mit moondesignz · 20 Min</p>
               </div>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "220px 1fr 200px" }}>
-              <div style={{ borderRight: "1px solid #f0f0f0", padding: "28px 24px" }}>
+            <div className="resp-booking" style={{ display: "grid", gridTemplateColumns: "220px 1fr 200px" }}>
+              <div className="resp-booking-sidebar" style={{ borderRight: "1px solid #f0f0f0", padding: "28px 24px" }}>
                 <p style={{ fontSize: 11, fontWeight: 700, color: "#bbb", textTransform: "uppercase", letterSpacing: 0.8, margin: "0 0 16px" }}>Details</p>
                 {[
                   { icon: "⏱", text: "20 Minuten" },
@@ -898,7 +898,7 @@ export default function Home() {
                   ))}
                 </div>
               </div>
-              <div style={{ padding: "28px 28px", borderRight: "1px solid #f0f0f0" }}>
+              <div className="resp-booking-calendar" style={{ padding: "28px 28px", borderRight: "1px solid #f0f0f0" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
                   <button style={{ background: "none", border: "none", cursor: "pointer", fontSize: 18, color: "#888", padding: 4 }}>‹</button>
                   <p style={{ margin: 0, fontWeight: 700, fontSize: 15 }}>Mai 2026</p>
@@ -1037,7 +1037,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }} data-anim="up">
+          <div className="resp-contact" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "start" }} data-anim="up">
 
             {/* Left info */}
             <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
@@ -1122,7 +1122,7 @@ export default function Home() {
             FOOTER
         ═══════════════════════════════════════ */}
         <footer style={{ borderTop: "1px solid rgba(0,0,0,0.06)", padding: "28px 24px", background: "#f4f4f4" }}>
-          <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+          <div className="resp-footer" style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
             <div>
               <span style={{ fontWeight: 800, color: "#111", fontSize: 15, display: "block" }}>moondesignz</span>
               <a href="mailto:rechtliches@moondesignz.eu" style={{ fontSize: 12, color: "#bbb", textDecoration: "none" }}>rechtliches@moondesignz.eu</a>
