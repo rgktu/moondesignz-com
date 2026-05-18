@@ -48,9 +48,9 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, "max-snippet": -1 },
   },
   icons: {
-    icon: "/moondesignz-tab-logo.png",
-    shortcut: "/moondesignz-tab-logo.png",
-    apple: "/moondesignz-tab-logo.png",
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/favicon.ico",
   },
 };
 
