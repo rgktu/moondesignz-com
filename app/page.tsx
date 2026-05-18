@@ -43,6 +43,7 @@ export default function Home() {
   const [contactMessage, setContactMessage] = useState("");
   const [contactState, setContactState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [contactError, setContactError] = useState("");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const els = document.querySelectorAll("[data-anim]");
@@ -218,12 +219,14 @@ export default function Home() {
           padding: "0 24px",
         }}>
           <div style={{ maxWidth: 1100, margin: "0 auto", height: 60, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            {/* Logo */}
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 18, letterSpacing: -0.5, cursor: "pointer" }}
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+              onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); setMobileMenuOpen(false); }}>
               <img src="/Moondesignz.png" alt="moondesignz" style={{ width: 44, height: 44, borderRadius: 8, objectFit: "contain", display: "block" }} />
               moondesignz
             </div>
 
+            {/* Desktop links */}
             <div className="mob-hide" style={{ display: "flex", gap: 32, alignItems: "center" }}>
               {[
                 { label: "Leistungen", id: "leistungen", href: undefined },
@@ -243,12 +246,52 @@ export default function Home() {
               ))}
             </div>
 
-            <button style={btnPrimary} onClick={() => scrollTo("termin")}
-              onMouseEnter={e => (e.currentTarget.style.opacity = "0.82")}
-              onMouseLeave={e => (e.currentTarget.style.opacity = "1")}>
-              <span>💬</span> Termin buchen
-            </button>
+            {/* Right side: Desktop CTA + Mobile hamburger */}
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <button className="mob-hide" style={btnPrimary} onClick={() => scrollTo("termin")}
+                onMouseEnter={e => (e.currentTarget.style.opacity = "0.82")}
+                onMouseLeave={e => (e.currentTarget.style.opacity = "1")}>
+                <span>💬</span> Termin buchen
+              </button>
+              {/* Hamburger button – mobile only */}
+              <button className="mob-hamburger" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                style={{ background: mobileMenuOpen ? "#111" : "#fff", border: "1.5px solid rgba(0,0,0,0.1)", borderRadius: 10, width: 42, height: 42, alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0, transition: "all .2s" }}>
+                <span style={{ fontSize: 18, color: mobileMenuOpen ? "#fff" : "#111", lineHeight: 1 }}>
+                  {mobileMenuOpen ? "✕" : "☰"}
+                </span>
+              </button>
+            </div>
           </div>
+
+          {/* Mobile dropdown menu */}
+          {mobileMenuOpen && (
+            <div style={{ borderTop: "1px solid rgba(0,0,0,0.07)", padding: "12px 16px 20px", display: "flex", flexDirection: "column", gap: 4 }}>
+              {[
+                { label: "Leistungen", id: "leistungen", href: undefined },
+                { label: "Referenzen", id: "portfolio", href: undefined },
+                { label: "Über mich", id: undefined, href: "/ueber-mich" },
+                { label: "Kontakt", id: "kontakt", href: undefined },
+                { label: "FAQ", id: "faq", href: undefined },
+              ].map((item) => (
+                <a key={item.label}
+                  href={item.href ?? `#${item.id}`}
+                  onClick={(e) => {
+                    setMobileMenuOpen(false);
+                    if (item.id) { e.preventDefault(); scrollTo(item.id!); }
+                  }}
+                  style={{ display: "block", padding: "13px 14px", fontSize: 16, fontWeight: 600, color: "#111", textDecoration: "none", borderRadius: 10, background: "transparent", transition: "background .15s" }}
+                  onMouseEnter={e => (e.currentTarget.style.background = "rgba(0,0,0,0.04)")}
+                  onMouseLeave={e => (e.currentTarget.style.background = "transparent")}>
+                  {item.label}
+                </a>
+              ))}
+              <div style={{ height: 1, background: "rgba(0,0,0,0.07)", margin: "8px 0" }} />
+              <button style={{ ...btnPrimary, justifyContent: "center", fontSize: 15, padding: "14px" }}
+                onClick={() => { setMobileMenuOpen(false); scrollTo("termin"); }}>
+                💬 Kostenloses Erstgespräch buchen
+              </button>
+            </div>
+          )}
         </nav>
 
         {/* ═══════════════════════════════════════
