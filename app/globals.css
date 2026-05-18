@@ -228,11 +228,15 @@ img, video, svg { max-width: 100%; }
   /* ── Comparison table inner grid → 1-col ── */
   .resp-compare-grid { grid-template-columns: 1fr !important; }
 
-  /* ── CTA strip → text only, hide image ── */
+  /* ── CTA strip → stack text above image ── */
   .resp-cta-strip { grid-template-columns: 1fr !important; }
   .resp-cta-divider { display: none !important; }
-  .resp-cta-image { display: none !important; }
+  .resp-cta-image { height: 240px !important; min-height: 240px !important; }
+  .resp-cta-image img { object-position: 50% 10% !important; }
   .resp-cta-text { padding: 32px 24px !important; }
+
+  /* ── Über mich CTA image: no float animation on mobile ── */
+  .resp-um-cta-img img { animation: none !important; }
 
   /* ── Webseiten page header + project grid ── */
   .resp-ws-header { grid-template-columns: 1fr !important; gap: 16px !important; }
