@@ -259,6 +259,45 @@ img, video, svg { max-width: 100%; }
 
   /* ── Booking header padding ── */
   .resp-booking-header { padding: 16px 20px !important; }
+
+  /* ── Über mich page ── */
+  .resp-um-hero {
+    grid-template-columns: 1fr !important;
+    gap: 36px !important;
+    padding-top: 44px !important;
+    padding-bottom: 32px !important;
+  }
+  /* Photo wraps to full width, reasonable height */
+  .resp-um-photo { width: 100% !important; height: 340px !important; }
+  /* Badge: keep inside photo bounds, no negative offsets */
+  .resp-um-badge { left: 14px !important; bottom: 14px !important; }
+  /* Stats: 2×2 */
+  .resp-um-stats {
+    grid-template-columns: repeat(2,1fr) !important;
+  }
+  .resp-um-stats > div {
+    border-right: none !important;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 14px 8px !important;
+  }
+  .resp-um-stats > div:nth-child(odd)  { border-right: 1px solid #f0f0f0 !important; }
+  .resp-um-stats > div:nth-last-child(-n+2) { border-bottom: none !important; }
+  /* Story: 1-col */
+  .resp-um-story {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    padding-bottom: 48px !important;
+  }
+  /* CTA: stack text then image */
+  .resp-um-cta {
+    grid-template-columns: 1fr !important;
+    max-height: none !important;
+  }
+  .resp-um-cta > div:first-child { padding: 36px 24px 28px !important; }
+  .resp-um-cta-img {
+    height: 220px !important;
+    min-height: 220px !important;
+  }
 }
 
 @media (max-width: 520px) {
