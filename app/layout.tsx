@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Webdesign Frankfurt – KI-gestützte Websites | moondesignz",
   description:
-    "moondesignz ist dein Webentwickler in Frankfurt mit KI-gestützten Lösungen. Wir entwickeln Websites, die konvertieren – strategisch, messbar und auf Wachstum ausgelegt.",
+    "Webdesign Frankfurt mit KI: moondesignz entwickelt Websites, die konvertieren und Umsatz bringen. Jetzt kostenloses Erstgespräch buchen.",
   keywords: [
     "Webdesign Frankfurt",
     "Webentwickler Frankfurt",

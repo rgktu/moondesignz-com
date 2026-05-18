@@ -229,6 +229,7 @@ export default function Home() {
                 { label: "Leistungen", id: "leistungen", href: undefined },
                 { label: "Referenzen", id: "portfolio", href: undefined },
                 { label: "Über mich", id: undefined, href: "/ueber-mich" },
+                { label: "Kontakt", id: "kontakt", href: undefined },
                 { label: "Erstgespräch", id: "termin", href: undefined },
               ].map((item) => (
                 <a key={item.label}
@@ -269,7 +270,7 @@ export default function Home() {
           </h1>
 
           <p data-anim="up" style={{ fontSize: 17, color: "#666", lineHeight: 1.65, maxWidth: 540, margin: "0 auto 44px", transitionDelay: "0.15s" }}>
-            Als Webentwickler in Frankfurt entwickle ich KI-gestützte Websites und digitale Lösungen für Unternehmen, die online wachsen wollen – strategisch, messbar und auf Conversion ausgelegt.
+            Als Webdesigner und Webentwickler in Frankfurt entwickle ich KI-gestützte Websites und digitale Lösungen für Unternehmen, die online mehr Umsatz erzielen wollen – strategisch, messbar und auf Conversion ausgelegt.
           </p>
 
           <div data-anim="up" style={{ display: "flex", gap: 14, justifyContent: "center", alignItems: "center", flexWrap: "wrap", transitionDelay: "0.3s" }}>
@@ -1127,8 +1128,10 @@ export default function Home() {
               <a href="mailto:rechtliches@moondesignz.eu" style={{ fontSize: 12, color: "#bbb", textDecoration: "none" }}>rechtliches@moondesignz.eu</a>
             </div>
             <span style={{ fontSize: 13, color: "#aaa" }}>© 2026 moondesignz. Alle Rechte vorbehalten.</span>
-            <div style={{ display: "flex", gap: 20 }}>
+            <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
               {[
+                { label: "Über mich", href: "/ueber-mich" },
+                { label: "Webseiten", href: "/webseiten" },
                 { label: "Impressum", href: "/impressum" },
                 { label: "Datenschutz", href: "/datenschutz" },
                 { label: "Cookies", href: "/cookies" },
