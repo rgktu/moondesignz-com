@@ -170,7 +170,8 @@ const jsonLd = {
       logo: "https://moondesignz.eu/Moondesignz.png",
       sameAs: [
         "https://www.instagram.com/moondesignz.eu",
-        "https://www.linkedin.com/company/moondesignz",
+        "https://www.tiktok.com/@moondesignz.eu",
+        "https://share.google/gDRjeVa6tVqEmp1YS",
       ],
       founder: { "@id": "https://moondesignz.eu/ueber-mich#person" },
     },
