@@ -187,6 +187,12 @@ img, video, svg { max-width: 100%; }
   }
 }
 
+@keyframes frankfurtFloat {
+  0%, 100% { transform: translate(-50%, -50%) scale(1)     rotate(-1.5deg); opacity: 1;    }
+  35%       { transform: translate(-50%, -54%) scale(1.032) rotate(0.6deg);  opacity: 0.75; }
+  70%       { transform: translate(-50%, -46%) scale(0.974) rotate(2.2deg);  opacity: 0.9;  }
+}
+
 /* ═══════════════════════════════════════
    RESPONSIVE – tablet & mobile
 ════════════════════════════════════════ */
