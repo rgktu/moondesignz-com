@@ -1,3 +1,5 @@
+import Image from "next/image";
+import Link from "next/link";
 import CookieNotice from "../CookieNotice";
 
 const projects = [
@@ -11,6 +13,7 @@ const projects = [
     accent: "#eef2ff",
     mark: "◈",
     image: "/stampedapp-moon (1).png",
+    imageAlt: "StampedApp Website Vorschau - moderne SaaS Website kaufen in Frankfurt fuer Gastronomie",
     summary:
       "Eine Website für eine digitale Stempel- und Kundenbindungs-App. Die Seite erklärt den Nutzen schnell, führt Gastronomie-Betriebe durch das Produkt und setzt auf klare Conversion-Elemente.",
     points: ["Kundenprojekt", "SaaS Landing Page", "Produkt-Kommunikation"],
@@ -24,6 +27,7 @@ const projects = [
     duration: "6-7 Tage",
     accent: "#f0fdf4",
     mark: "▦",
+    imageAlt: "MS-ONE GROUP Website Referenz - guenstige Unternehmenswebsite fuer Facility Service Frankfurt",
     summary:
       "Eine leistungsstarke Unternehmensseite für Allround Facility Service, Objektbetreuung, Reparaturen, Reinigung und Umzüge mit klarer Serviceführung und Anfragefokus.",
     points: ["Kundenprojekt", "Leistungsarchitektur", "Kontakt- und Anfrage-Funnel"],
@@ -37,6 +41,7 @@ const projects = [
     duration: "5 Tage",
     accent: "#f5f0ff",
     mark: "◐",
+    imageAlt: "moondesignz Project Website Showcase - modernes Webdesign und Webseiten kaufen Frankfurt",
     summary:
       "Eine kompakte Framer-Präsenz für modernes Webdesign. Dieses Projekt ist ein eigenes Design-/Showcase-Projekt und kein Kundenprojekt, deshalb auch kein SEO-Auftrag.",
     points: ["Kein Kundenprojekt", "Kein SEO-Auftrag", "Framer Showcase"],
@@ -50,6 +55,7 @@ const projects = [
     duration: "4 Tage",
     accent: "#fff7ed",
     mark: "◌",
+    imageAlt: "Asia Niederrad Onepager - guenstige Restaurant Website Frankfurt Niederrad",
     summary:
       "Ein lokaler Restaurant-Auftritt für Asia Imbiss Niederrad mit Bestellfokus, Speisekarte, Bewertungen, Öffnungszeiten und Standortinformationen. Kein Kundenprojekt und kein SEO-Auftrag.",
     points: ["Kein Kundenprojekt", "Kein SEO-Auftrag", "Restaurant Onepager"],
@@ -63,6 +69,7 @@ const projects = [
     duration: "Showcase",
     accent: "#fff1f2",
     mark: "✦",
+    imageAlt: "Charisma Salon Website - guenstige Webseite fuer Friseur und Beauty in Frankfurt",
     summary:
       "Eine Salonseite für Damen und Herren in Frankfurt-Niederrad mit Leistungen, Preisen, Team, Öffnungszeiten, Galerie und Terminorientierung. Kein Kundenprojekt und kein SEO-Auftrag.",
     points: ["Kein Kundenprojekt", "Kein SEO-Auftrag", "Salon Website"],
@@ -75,8 +82,8 @@ export default function WebseitenPage() {
       <section style={{ padding: "34px 24px 110px" }}>
         <div style={{ maxWidth: 1180, margin: "0 auto" }}>
           <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 72 }}>
-            <a href="/" style={{ color: "#111", textDecoration: "none", fontSize: 14, fontWeight: 800 }}>moondesignz</a>
-            <a href="/" style={{ color: "#666", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>Zurück zur Startseite</a>
+            <Link href="/" style={{ color: "#111", textDecoration: "none", fontSize: 14, fontWeight: 800 }}>moondesignz Webdesign Frankfurt</Link>
+            <Link href="/" style={{ color: "#666", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>Zurück zur moondesignz Startseite</Link>
           </nav>
 
           <header className="resp-ws-header" style={{ display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: 32, alignItems: "end", marginBottom: 46 }}>
@@ -104,7 +111,7 @@ export default function WebseitenPage() {
                     <span style={{ color: "rgba(17,17,17,0.22)", fontSize: 62, fontWeight: 900, lineHeight: 0.9 }}>{project.mark}</span>
                   </div>
                   {"image" in project && project.image && (
-                    <img className="resp-ws-preview-img" src={project.image} alt={`${project.title} Website Vorschau`} style={{ position: "absolute", inset: 22, width: "calc(100% - 44px)", height: "calc(100% - 44px)", objectFit: "cover", objectPosition: "center 42%", borderRadius: 18, boxShadow: "0 16px 42px rgba(0,0,0,0.12)", transform: "scale(1.18)" }} />
+                    <Image className="resp-ws-preview-img" src={project.image} alt={project.imageAlt} title={`${project.title} - Website Referenz Frankfurt`} width={1080} height={1027} sizes="(max-width: 900px) 100vw, 560px" loading={i === 0 ? "eager" : "lazy"} style={{ position: "absolute", inset: 22, width: "calc(100% - 44px)", height: "calc(100% - 44px)", objectFit: "cover", objectPosition: "center 42%", borderRadius: 18, boxShadow: "0 16px 42px rgba(0,0,0,0.12)", transform: "scale(1.18)" }} />
                   )}
                   <div className="resp-ws-preview-title" style={{ position: "relative", zIndex: 1, marginTop: "auto", transform: "translateY(26px)" }}>
                     <p style={{ color: "rgba(17,17,17,0.45)", fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: 1.4, margin: "0 0 8px" }}>{project.industry}</p>
@@ -122,7 +129,7 @@ export default function WebseitenPage() {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
                     <span style={{ color: "#aaa", fontSize: 12, fontWeight: 800, letterSpacing: 1.2, textTransform: "uppercase" }}>{project.duration} · {project.year}</span>
                     <a href={project.url} target="_blank" rel="noreferrer" style={{ background: "#111", color: "#fff", borderRadius: 100, padding: "12px 18px", textDecoration: "none", fontSize: 13, fontWeight: 800 }}>
-                      Live ansehen
+                      {project.title} live ansehen
                     </a>
                   </div>
                 </div>

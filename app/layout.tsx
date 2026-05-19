@@ -21,6 +21,9 @@ export const metadata: Metadata = {
     "Webentwickler Frankfurt",
     "KI-gestützte Websites",
     "Website erstellen Frankfurt",
+    "Webseiten kaufen Frankfurt",
+    "günstige Webseiten Frankfurt",
+    "günstige Website erstellen lassen",
     "Landing Page Frankfurt",
     "SEO Frankfurt",
     "moondesignz",
@@ -35,12 +38,21 @@ export const metadata: Metadata = {
     siteName: "moondesignz",
     locale: "de_DE",
     type: "website",
+    images: [
+      {
+        url: "/Frankfurt%20Webseiten%20kaufen.png",
+        width: 1200,
+        height: 630,
+        alt: "moondesignz Webdesign Frankfurt - Webseiten kaufen und guenstige Websites erstellen lassen",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Webdesign Frankfurt – KI-gestützte Websites | moondesignz",
     description:
       "KI-gestützte Webentwicklung in Frankfurt. Mehr Conversion, mehr Leads, mehr Umsatz.",
+    images: ["/Frankfurt%20Webseiten%20kaufen.png"],
   },
   robots: {
     index: true,
@@ -56,18 +68,34 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": ["LocalBusiness", "ProfessionalService"],
+  "@id": "https://moondesignz.com/#localbusiness",
   name: "moondesignz",
   description:
-    "Webdesign und KI-gestützte Webentwicklung in Frankfurt am Main",
+    "Webdesign, SEO und KI-gestützte Webentwicklung in Frankfurt am Main. moondesignz erstellt moderne, günstige Webseiten, Landing Pages und Conversion-starke Websites für lokale Unternehmen.",
   url: "https://moondesignz.com",
+  logo: "https://moondesignz.com/Moondesignz.png",
+  image: "https://moondesignz.com/Frankfurt%20Webseiten%20kaufen.png",
+  email: "goektu.sen@gmail.com",
+  telephone: "+4917621175016",
   address: {
     "@type": "PostalAddress",
+    streetAddress: "Lilo-Günzler-Straße 1",
+    postalCode: "60529",
     addressLocality: "Frankfurt am Main",
     addressRegion: "Hessen",
     addressCountry: "DE",
   },
-  areaServed: { "@type": "City", name: "Frankfurt am Main" },
+  founder: {
+    "@type": "Person",
+    name: "Göktu Sen",
+    jobTitle: "Webentwickler und Webdesigner",
+  },
+  areaServed: [
+    { "@type": "City", name: "Frankfurt am Main" },
+    { "@type": "AdministrativeArea", name: "Rhein-Main-Gebiet" },
+    { "@type": "Country", name: "Deutschland" },
+  ],
   serviceType: [
     "Webdesign",
     "Webentwicklung",
@@ -75,6 +103,32 @@ const jsonLd = {
     "SEO",
     "Landing Page",
     "Conversion Optimierung",
+    "Günstige Webseiten",
+    "Webseiten kaufen Frankfurt",
+  ],
+  knowsAbout: [
+    "Webdesign Frankfurt",
+    "Webseiten kaufen",
+    "günstige Webseiten",
+    "SEO Frankfurt",
+    "Next.js",
+    "Conversion Optimierung",
+  ],
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+4917621175016",
+    email: "goektu.sen@gmail.com",
+    contactType: "customer service",
+    areaServed: "DE",
+    availableLanguage: ["de"],
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
   ],
   priceRange: "€€",
 };

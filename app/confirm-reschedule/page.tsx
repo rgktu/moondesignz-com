@@ -12,7 +12,7 @@ function card(children: React.ReactNode) {
     <div style={{ minHeight: "100vh", background: "#f4f4f4", display: "flex", alignItems: "flex-start", justifyContent: "center", padding: "48px 20px 80px", fontFamily: "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" }}>
       <div style={{ width: "100%", maxWidth: 520 }}>
         <a href="/" style={{ display: "flex", alignItems: "center", gap: 8, textDecoration: "none", marginBottom: 36 }}>
-          <img src="/Moondesignz.png" alt="moondesignz" style={{ width: 36, height: 36, borderRadius: 8, objectFit: "contain" }} />
+          <img src="/Moondesignz.png" alt="moondesignz Logo - Webdesign Frankfurt und guenstige Webseiten kaufen" title="moondesignz - Webseiten kaufen Frankfurt" style={{ width: 36, height: 36, borderRadius: 8, objectFit: "contain" }} />
           <span style={{ fontWeight: 800, fontSize: 16, color: "#111", letterSpacing: -0.4 }}>moondesignz</span>
         </a>
         <div style={{ background: "#fff", borderRadius: 20, padding: "36px 32px", boxShadow: "0 8px 40px rgba(0,0,0,0.08)", border: "1px solid rgba(0,0,0,0.05)" }}>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import CookieNotice from "./CookieNotice";
 
@@ -246,7 +247,7 @@ export default function Home() {
             {/* Logo */}
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 18, letterSpacing: -0.5, cursor: "pointer" }}
               onClick={() => { window.scrollTo({ top: 0, behavior: "smooth" }); setMobileMenuOpen(false); }}>
-              <img src="/Moondesignz.png" alt="moondesignz" style={{ width: 44, height: 44, borderRadius: 8, objectFit: "contain", display: "block" }} />
+              <Image src="/Moondesignz.png" alt="moondesignz Logo - Webdesign Frankfurt und guenstige Webseiten kaufen" title="moondesignz - Webseiten kaufen in Frankfurt" width={44} height={44} priority sizes="44px" style={{ width: 44, height: 44, borderRadius: 8, objectFit: "contain", display: "block" }} />
               moondesignz
             </div>
 
@@ -291,10 +292,10 @@ export default function Home() {
           {mobileMenuOpen && (
             <div style={{ borderTop: "1px solid rgba(0,0,0,0.07)", padding: "12px 16px 20px", display: "flex", flexDirection: "column", gap: 4 }}>
               {[
-                { label: "Leistungen", id: "leistungen", href: undefined },
-                { label: "Referenzen", id: "portfolio", href: undefined },
-                { label: "Über mich", id: undefined, href: "/ueber-mich" },
-                { label: "Kontakt", id: "kontakt", href: undefined },
+                { label: "Leistungen ansehen", id: "leistungen", href: undefined },
+                { label: "Webdesign Referenzen", id: "portfolio", href: undefined },
+                { label: "Über Göktu Sen", id: undefined, href: "/ueber-mich" },
+                { label: "Kontakt aufnehmen", id: "kontakt", href: undefined },
                 { label: "FAQ", id: "faq", href: undefined },
               ].map((item) => (
                 <a key={item.label}
@@ -337,7 +338,7 @@ export default function Home() {
           </h1>
 
           <p data-anim="up" style={{ fontSize: 17, color: "#666", lineHeight: 1.65, maxWidth: 540, margin: "0 auto 44px", transitionDelay: "0.15s" }}>
-            Als Webdesigner und Webentwickler in Frankfurt entwickle ich KI-gestützte Websites und digitale Lösungen für Unternehmen, die online mehr Umsatz erzielen wollen – strategisch, messbar und auf Conversion ausgelegt.
+            Als Webdesigner und Webentwickler in Frankfurt entwickle ich KI-gestützte Websites und digitale Lösungen für Unternehmen, die online mehr Umsatz bringen sollen – strategisch, messbar und auf Conversion ausgelegt. Wenn du Webdesign Frankfurt suchst, eine Website erstellen lassen möchtest oder günstige Webseiten kaufen willst, bekommst du hier eine moderne Lösung mit klarem Fokus auf Ergebnisse.
           </p>
 
           <div data-anim="up" style={{ display: "flex", gap: 14, justifyContent: "center", alignItems: "center", flexWrap: "wrap", transitionDelay: "0.3s" }}>
@@ -608,8 +609,8 @@ export default function Home() {
             </div>
             <div className="resp-cta-divider" style={{ width: 1, background: "rgba(255,255,255,0.07)", margin: "32px 0" }} />
             <div className="resp-cta-image" style={{ position: "relative", overflow: "hidden" }}>
-              <img src="/Webseiten kaufen-Frankfurt am Main.jpg" alt="Webentwickler Frankfurt"
-                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 20%", display: "block", filter: "brightness(0.85)" }} />
+              <Image src="/Webseiten kaufen-Frankfurt am Main.jpg" alt="Webentwickler in Frankfurt am Main fuer moderne und guenstige Webseiten" title="Webseiten kaufen Frankfurt am Main - moderne Webentwicklung"
+                fill sizes="(max-width: 900px) 100vw, 390px" loading="lazy" style={{ objectFit: "cover", objectPosition: "50% 20%", display: "block", filter: "brightness(0.85)" }} />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(17,17,17,0.5) 0%, transparent 40%)" }} />
             </div>
           </div>
@@ -815,9 +816,9 @@ export default function Home() {
 
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             {[
-              { tags: ["Kundenprojekt", "SaaS Landing Page"], title: "StampedApp", desc: "Eine moderne Website für eine digitale Stempel- und Loyalty-App. Der Fokus liegt auf schnellem Produktverständnis, klarer Nutzenkommunikation und einer starken Conversion-Strecke für Gastronomie-Betriebe.", branch: "SaaS / Loyalty", dauer: "1,5 Wochen", status: "Kundenprojekt", accent: "#eef2ff", emoji: "◈", image: "/stampedapp-moon (1).png", url: "https://stampedapp.de/" },
-              { tags: ["Kundenprojekt", "Business Website"], title: "MS-ONE GROUP", desc: "Eine serviceorientierte Website für Facility-, Objekt- und Handwerksleistungen mit klarer Leistungsstruktur, Vertrauenselementen, Prozessführung und Anfragefokus.", branch: "Facility Service", dauer: "6-7 Tage", status: "Kundenprojekt", accent: "#f0fdf4", emoji: "▦", url: "https://ms-onegroup.de/" },
-              { tags: ["Kein Kundenprojekt", "Framer Website"], title: "moondesignz Project", desc: "Eine moderne Framer-Präsenz mit klarer visueller Führung und hochwertigem Motion-Gefühl. Dieses Projekt ist ein eigenes Design-/Showcase-Projekt und kein Kundenprojekt, deshalb auch kein SEO-Auftrag.", branch: "Design Portfolio", dauer: "5 Tage", status: "Kein Kundenprojekt · kein SEO-Auftrag", accent: "#f5f0ff", emoji: "◐", url: "https://moondesignz-project.framer.website/" },
+              { tags: ["Kundenprojekt", "SaaS Landing Page"], title: "StampedApp", desc: "Eine moderne Website für eine digitale Stempel- und Loyalty-App. Der Fokus liegt auf schnellem Produktverständnis, klarer Nutzenkommunikation und einer starken Conversion-Strecke für Gastronomie-Betriebe.", branch: "SaaS / Loyalty", dauer: "1,5 Wochen", status: "Kundenprojekt", accent: "#eef2ff", emoji: "◈", image: "/stampedapp-moon (1).png", imageAlt: "StampedApp Kundenprojekt - moderne SaaS Website kaufen in Frankfurt fuer Gastronomie und Kundenbindung", url: "https://stampedapp.de/" },
+              { tags: ["Kundenprojekt", "Business Website"], title: "MS-ONE GROUP", desc: "Eine serviceorientierte Website für Facility-, Objekt- und Handwerksleistungen mit klarer Leistungsstruktur, Vertrauenselementen, Prozessführung und Anfragefokus.", branch: "Facility Service", dauer: "6-7 Tage", status: "Kundenprojekt", accent: "#f0fdf4", emoji: "▦", imageAlt: "MS-ONE GROUP Kundenprojekt - guenstige Business Website fuer Dienstleister in Frankfurt", url: "https://ms-onegroup.de/" },
+              { tags: ["Kein Kundenprojekt", "Framer Website"], title: "moondesignz Project", desc: "Eine moderne Framer-Präsenz mit klarer visueller Führung und hochwertigem Motion-Gefühl. Dieses Projekt ist ein eigenes Design-/Showcase-Projekt und kein Kundenprojekt, deshalb auch kein SEO-Auftrag.", branch: "Design Portfolio", dauer: "5 Tage", status: "Kein Kundenprojekt · kein SEO-Auftrag", accent: "#f5f0ff", emoji: "◐", imageAlt: "moondesignz Project - Webdesign Showcase fuer moderne Webseiten in Frankfurt", url: "https://moondesignz-project.framer.website/" },
             ].map((cs, i) => (
               <div key={cs.title} data-anim="portfolio" className="resp-portfolio-row" style={{ background: "#fff", borderRadius: 20, boxShadow: cardShadow, display: "grid", gridTemplateColumns: "1fr 390px", alignItems: "center", overflow: "hidden", transitionDelay: `${i * 0.12}s` }}>
                 <div className="portfolio-copy" style={{ padding: "32px 36px" }}>
@@ -838,13 +839,13 @@ export default function Home() {
                     </div>
                     <div className="portfolio-meta-item">
                       <p style={{ fontSize: 10, color: "#bbb", margin: "0 0 3px", fontWeight: 700, textTransform: "uppercase", letterSpacing: 0.8 }}>Live</p>
-                      <a href={cs.url} target="_blank" rel="noreferrer" style={{ fontSize: 14, fontWeight: 700, margin: 0, color: "#111", textDecoration: "none" }}>Website ansehen</a>
+                      <a href={cs.url} target="_blank" rel="noreferrer" style={{ fontSize: 14, fontWeight: 700, margin: 0, color: "#111", textDecoration: "none" }}>{cs.title} live ansehen</a>
                     </div>
                   </div>
                 </div>
                 <div className="portfolio-preview resp-portfolio-preview" style={{ background: cs.accent, position: "relative", overflow: "hidden", aspectRatio: "1080 / 1027", margin: 22, borderRadius: 18, boxShadow: "0 16px 42px rgba(0,0,0,0.12)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 64, color: "#111", fontWeight: 900 }}>
                   {"image" in cs && cs.image ? (
-                    <img src={cs.image} alt={`${cs.title} Website Vorschau`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 42%", display: "block", transform: "scale(1.18)" }} />
+                    <Image src={cs.image} alt={cs.imageAlt} title={`${cs.title} - Webseiten Referenz Frankfurt`} width={1080} height={1027} sizes="(max-width: 900px) 0px, 390px" loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 42%", display: "block", transform: "scale(1.18)" }} />
                   ) : (
                     cs.emoji
                   )}
@@ -853,7 +854,7 @@ export default function Home() {
             ))}
             <div data-anim="portfolio" style={{ display: "flex", justifyContent: "center", paddingTop: 10, transitionDelay: "0.36s" }}>
               <a href="/webseiten" style={{ background: "#111", color: "#fff", borderRadius: 100, padding: "14px 26px", fontSize: 14, fontWeight: 800, textDecoration: "none", boxShadow: "0 8px 28px rgba(0,0,0,0.18)" }}>
-                Mehr anzeigen
+                Alle Webdesign Referenzen ansehen
               </a>
             </div>
           </div>
@@ -936,7 +937,7 @@ export default function Home() {
 
           <div data-anim="flip" style={{ background: "#fff", borderRadius: 24, boxShadow: "0 4px 40px rgba(0,0,0,0.08)", overflow: "hidden" }}>
             <div className="resp-booking-header" style={{ borderBottom: "1px solid #f0f0f0", padding: "20px 32px", display: "flex", alignItems: "center", gap: 16 }}>
-              <img src="/Moondesignz.png" alt="moondesignz" style={{ width: 56, height: 56, borderRadius: 12, objectFit: "contain", display: "block" }} />
+              <Image src="/Moondesignz.png" alt="moondesignz Logo - Erstgespraech fuer Webdesign Frankfurt und guenstige Webseiten" title="moondesignz Erstgespraech fuer Webseiten in Frankfurt" width={56} height={56} sizes="56px" loading="lazy" style={{ width: 56, height: 56, borderRadius: 12, objectFit: "contain", display: "block" }} />
               <div>
                 <p style={{ margin: 0, fontWeight: 700, fontSize: 15 }}>Kostenloses Erstgespräch</p>
                 <p style={{ margin: 0, fontSize: 13, color: "#888", marginTop: 2 }}>mit moondesignz · 20 Min</p>
@@ -1195,13 +1196,23 @@ export default function Home() {
               <a href="mailto:rechtliches@moondesignz.eu" style={{ fontSize: 12, color: "#bbb", textDecoration: "none" }}>rechtliches@moondesignz.eu</a>
             </div>
             <span style={{ fontSize: 13, color: "#aaa" }}>© 2026 moondesignz. Alle Rechte vorbehalten.</span>
+            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
+              <span style={{ color: "#aaa", fontSize: 13, fontWeight: 600 }}>Teilen:</span>
+              {[
+                { label: "LinkedIn", href: "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmoondesignz.com" },
+                { label: "WhatsApp", href: "https://wa.me/?text=Webdesign%20Frankfurt%20von%20moondesignz%3A%20https%3A%2F%2Fmoondesignz.com" },
+                { label: "E-Mail", href: "mailto:?subject=Webdesign%20Frankfurt%20-%20moondesignz&body=Hier%20ist%20moondesignz%20fuer%20Webdesign%20Frankfurt%3A%20https%3A%2F%2Fmoondesignz.com" },
+              ].map(l => (
+                <a key={l.label} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel={l.href.startsWith("http") ? "noreferrer" : undefined} style={{ color: "#aaa", textDecoration: "none", fontSize: 13, fontWeight: 500 }}>{l.label}</a>
+              ))}
+            </div>
             <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
               {[
-                { label: "Über mich", href: "/ueber-mich" },
-                { label: "Webseiten", href: "/webseiten" },
-                { label: "Impressum", href: "/impressum" },
-                { label: "Datenschutz", href: "/datenschutz" },
-                { label: "Cookies", href: "/cookies" },
+                { label: "Über Göktu Sen", href: "/ueber-mich" },
+                { label: "Alle Webprojekte", href: "/webseiten" },
+                { label: "Impressum moondesignz", href: "/impressum" },
+                { label: "Datenschutz Hinweise", href: "/datenschutz" },
+                { label: "Cookie Informationen", href: "/cookies" },
               ].map(l => (
                 <a key={l.label} href={l.href} style={{ color: "#aaa", textDecoration: "none", fontSize: 13, fontWeight: 500 }}>{l.label}</a>
               ))}
