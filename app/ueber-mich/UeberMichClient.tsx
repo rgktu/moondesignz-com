@@ -45,6 +45,7 @@ export default function UeberMich() {
             <Link href="/#portfolio" style={navLinkStyle}>Referenzen</Link>
             <Link href="/ueber-mich" style={{ ...navLinkStyle, color: "#111", fontWeight: 700 }}>Über mich</Link>
             <Link href="/#kontakt" style={navLinkStyle}>Kontakt</Link>
+            <Link href="/#termin" style={navLinkStyle}>Erstgespräch</Link>
           </div>
           <Link href="/#termin" className="mob-hide" style={{ background: "#111", color: "#fff", borderRadius: 100, padding: "12px 22px", fontSize: 14, fontWeight: 600, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 7, boxShadow: "0 4px 18px rgba(0,0,0,0.18)" }}>
             💬 Termin buchen
@@ -92,13 +93,13 @@ export default function UeberMich() {
               <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#22c55e", display: "inline-block", animation: "pulse-dot 2s ease infinite" }} />
               Verfügbar für neue Projekte
             </div>
-            <h1 data-anim="up" style={{ fontSize: "clamp(32px,5vw,54px)", fontWeight: 800, lineHeight: 1.08, letterSpacing: -2, margin: "0 0 20px", color: "#0a0a0a", transitionDelay: "0.08s" }}>
+            <h1 data-anim="up" style={{ fontSize: "clamp(32px,5vw,54px)", fontWeight: 800, lineHeight: 1.08, letterSpacing: -2, margin: "0 0 20px", color: "#0a0a0a" }}>
               Webentwickler<br />aus Frankfurt –<br />mit Fokus auf<br />Ergebnisse.
             </h1>
-            <p data-anim="up" style={{ fontSize: 16, color: "#666", lineHeight: 1.7, maxWidth: 460, margin: "0 0 32px", transitionDelay: "0.16s" }}>
+            <p data-anim="up" style={{ fontSize: 16, color: "#666", lineHeight: 1.7, maxWidth: 460, margin: "0 0 32px" }}>
               Ich bin Göktu Sen, Webentwickler und Designer aus Frankfurt am Main. Ich entwickle KI-gestützte Websites und digitale Lösungen, die nicht nur gut aussehen – sondern echten Umsatz bringen.
             </p>
-            <div data-anim="up" style={{ display: "flex", gap: 12, flexWrap: "wrap", transitionDelay: "0.24s" }}>
+            <div data-anim="up" style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Link href="/#termin" style={{ background: "#111", color: "#fff", borderRadius: 100, padding: "13px 26px", fontSize: 14, fontWeight: 600, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 7, boxShadow: "0 4px 18px rgba(0,0,0,0.18)" }}>
                 💬 Kostenloses Erstgespräch
               </Link>
