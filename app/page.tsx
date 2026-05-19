@@ -1199,11 +1199,11 @@ export default function Home() {
             <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
               <span style={{ color: "#aaa", fontSize: 13, fontWeight: 600 }}>Teilen:</span>
               {[
-                { label: "LinkedIn teilen", href: "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.moondesignz.com" },
-                { label: "Facebook teilen", href: "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.moondesignz.com" },
-                { label: "X teilen", href: "https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.moondesignz.com&text=Webdesign%20Frankfurt%20von%20moondesignz" },
-                { label: "WhatsApp teilen", href: "https://wa.me/?text=Webdesign%20Frankfurt%20von%20moondesignz%3A%20https%3A%2F%2Fwww.moondesignz.com" },
-                { label: "Per E-Mail teilen", href: "mailto:?subject=Webdesign%20Frankfurt%20-%20moondesignz&body=Hier%20ist%20moondesignz%20f%C3%BCr%20Webdesign%20Frankfurt%3A%20https%3A%2F%2Fwww.moondesignz.com" },
+                { label: "LinkedIn teilen", href: "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmoondesignz.eu" },
+                { label: "Facebook teilen", href: "https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmoondesignz.eu" },
+                { label: "X teilen", href: "https://twitter.com/intent/tweet?url=https%3A%2F%2Fmoondesignz.eu&text=Webdesign%20Frankfurt%20von%20moondesignz" },
+                { label: "WhatsApp teilen", href: "https://wa.me/?text=Webdesign%20Frankfurt%20von%20moondesignz%3A%20https%3A%2F%2Fmoondesignz.eu" },
+                { label: "Per E-Mail teilen", href: "mailto:?subject=Webdesign%20Frankfurt%20-%20moondesignz&body=Hier%20ist%20moondesignz%20f%C3%BCr%20Webdesign%20Frankfurt%3A%20https%3A%2F%2Fmoondesignz.eu" },
               ].map(l => (
                 <a key={l.label} href={l.href} target={l.href.startsWith("http") ? "_blank" : undefined} rel={l.href.startsWith("http") ? "noreferrer" : undefined} style={{ color: "#aaa", textDecoration: "none", fontSize: 13, fontWeight: 500 }}>{l.label}</a>
               ))}

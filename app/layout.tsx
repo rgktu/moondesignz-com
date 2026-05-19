@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     "SEO Frankfurt",
     "moondesignz",
   ],
-  metadataBase: new URL("https://www.moondesignz.com"),
+  metadataBase: new URL("https://moondesignz.eu"),
   alternates: { canonical: "/" },
   openGraph: {
     title: "Webdesign Frankfurt – KI-gestützte Websites | moondesignz",
     description:
       "KI-gestützte Webentwicklung in Frankfurt. Mehr Conversion, mehr Leads, mehr Umsatz.",
-    url: "https://www.moondesignz.com",
+    url: "https://moondesignz.eu",
     siteName: "moondesignz",
     locale: "de_DE",
     type: "website",
@@ -69,13 +69,13 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "ProfessionalService"],
-  "@id": "https://www.moondesignz.com/#localbusiness",
+  "@id": "https://moondesignz.eu/#localbusiness",
   name: "moondesignz",
   description:
     "Webdesign, SEO und KI-gestützte Webentwicklung in Frankfurt am Main. moondesignz erstellt moderne, günstige Webseiten, Landing Pages und Conversion-starke Websites für lokale Unternehmen.",
-  url: "https://www.moondesignz.com",
-  logo: "https://www.moondesignz.com/Moondesignz.png",
-  image: "https://www.moondesignz.com/Frankfurt%20Webseiten%20kaufen.png",
+  url: "https://moondesignz.eu",
+  logo: "https://moondesignz.eu/Moondesignz.png",
+  image: "https://moondesignz.eu/Frankfurt%20Webseiten%20kaufen.png",
   email: "goektu.sen@gmail.com",
   telephone: "+4917621175016",
   address: {
