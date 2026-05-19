@@ -35,7 +35,7 @@ export default function UeberMich() {
       <nav style={{ position: "sticky", top: 0, zIndex: 50, background: "rgba(244,244,244,0.88)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", borderBottom: "1px solid rgba(0,0,0,0.06)" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto", height: 60, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 20px" }}>
           <Link href="/" style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 17, letterSpacing: -0.5, textDecoration: "none", color: "#111" }}>
-            <Image src="/Moondesignz.png" alt="moondesignz Logo - Webentwickler Frankfurt fuer guenstige Webseiten" title="moondesignz - Webdesign Frankfurt" width={40} height={40} priority sizes="40px" style={{ width: 40, height: 40, borderRadius: 8, objectFit: "contain", display: "block" }} />
+            <Image src="/Moondesignz.png" alt="moondesignz Logo - Webentwickler Frankfurt für günstige Webseiten" title="moondesignz - Webdesign Frankfurt" width={40} height={40} priority sizes="40px" style={{ width: 40, height: 40, borderRadius: 8, objectFit: "contain", display: "block" }} />
             <span>moondesignz</span>
           </Link>
 
@@ -110,7 +110,7 @@ export default function UeberMich() {
             <div className="resp-um-photo" style={{ position: "relative", borderRadius: 24, overflow: "hidden", width: 400, height: 500, boxShadow: "0 24px 80px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06)" }}>
               <Image
                 src="/Webseiten die Skalieren, mit Top SEO.jpg"
-                alt="Goektu Sen - Webentwickler in Frankfurt fuer Webseiten kaufen, SEO und guenstige Websites"
+                alt="Göktu Sen - Webentwickler in Frankfurt für Webseiten kaufen, SEO und günstige Websites"
                 title="Webentwickler Frankfurt - Webseiten kaufen mit SEO"
                 fill
                 priority
@@ -206,8 +206,8 @@ export default function UeberMich() {
             <div className="resp-um-cta-img" style={{ position: "relative", overflow: "hidden", display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
               <Image
                 src="/Frankfurt Webseiten kaufen.png"
-                alt="Goektu Sen im Anzug - Webseiten kaufen Frankfurt, guenstige Website erstellen lassen"
-                title="Webseiten kaufen Frankfurt - guenstige Website erstellen lassen"
+                alt="Göktu Sen im Anzug - Webseiten kaufen Frankfurt, günstige Website erstellen lassen"
+                title="Webseiten kaufen Frankfurt - günstige Website erstellen lassen"
                 width={433}
                 height={577}
                 sizes="(max-width: 900px) 100vw, 380px"

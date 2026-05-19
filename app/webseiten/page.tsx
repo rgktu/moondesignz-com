@@ -13,7 +13,7 @@ const projects = [
     accent: "#eef2ff",
     mark: "◈",
     image: "/stampedapp-moon (1).png",
-    imageAlt: "StampedApp Website Vorschau - moderne SaaS Website kaufen in Frankfurt fuer Gastronomie",
+    imageAlt: "StampedApp Website Vorschau - moderne SaaS Website kaufen in Frankfurt für Gastronomie",
     summary:
       "Eine Website für eine digitale Stempel- und Kundenbindungs-App. Die Seite erklärt den Nutzen schnell, führt Gastronomie-Betriebe durch das Produkt und setzt auf klare Conversion-Elemente.",
     points: ["Kundenprojekt", "SaaS Landing Page", "Produkt-Kommunikation"],
@@ -27,7 +27,7 @@ const projects = [
     duration: "6-7 Tage",
     accent: "#f0fdf4",
     mark: "▦",
-    imageAlt: "MS-ONE GROUP Website Referenz - guenstige Unternehmenswebsite fuer Facility Service Frankfurt",
+    imageAlt: "MS-ONE GROUP Website Referenz - günstige Unternehmenswebsite für Facility Service Frankfurt",
     summary:
       "Eine leistungsstarke Unternehmensseite für Allround Facility Service, Objektbetreuung, Reparaturen, Reinigung und Umzüge mit klarer Serviceführung und Anfragefokus.",
     points: ["Kundenprojekt", "Leistungsarchitektur", "Kontakt- und Anfrage-Funnel"],
@@ -55,7 +55,7 @@ const projects = [
     duration: "4 Tage",
     accent: "#fff7ed",
     mark: "◌",
-    imageAlt: "Asia Niederrad Onepager - guenstige Restaurant Website Frankfurt Niederrad",
+    imageAlt: "Asia Niederrad Onepager - günstige Restaurant Website Frankfurt Niederrad",
     summary:
       "Ein lokaler Restaurant-Auftritt für Asia Imbiss Niederrad mit Bestellfokus, Speisekarte, Bewertungen, Öffnungszeiten und Standortinformationen. Kein Kundenprojekt und kein SEO-Auftrag.",
     points: ["Kein Kundenprojekt", "Kein SEO-Auftrag", "Restaurant Onepager"],
@@ -69,7 +69,7 @@ const projects = [
     duration: "Showcase",
     accent: "#fff1f2",
     mark: "✦",
-    imageAlt: "Charisma Salon Website - guenstige Webseite fuer Friseur und Beauty in Frankfurt",
+    imageAlt: "Charisma Salon Website - günstige Webseite für Friseur und Beauty in Frankfurt",
     summary:
       "Eine Salonseite für Damen und Herren in Frankfurt-Niederrad mit Leistungen, Preisen, Team, Öffnungszeiten, Galerie und Terminorientierung. Kein Kundenprojekt und kein SEO-Auftrag.",
     points: ["Kein Kundenprojekt", "Kein SEO-Auftrag", "Salon Website"],

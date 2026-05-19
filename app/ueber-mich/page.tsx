@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     title: "Über mich – Webentwickler Frankfurt | moondesignz",
     description:
       "Ich bin Webentwickler aus Frankfurt und helfe Unternehmen mit KI-gestützten Websites.",
-    url: "https://moondesignz.com/ueber-mich",
+    url: "https://www.moondesignz.com/ueber-mich",
     locale: "de_DE",
     type: "website",
   },

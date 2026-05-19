@@ -28,13 +28,13 @@ export const metadata: Metadata = {
     "SEO Frankfurt",
     "moondesignz",
   ],
-  metadataBase: new URL("https://moondesignz.com"),
+  metadataBase: new URL("https://www.moondesignz.com"),
   alternates: { canonical: "/" },
   openGraph: {
     title: "Webdesign Frankfurt – KI-gestützte Websites | moondesignz",
     description:
       "KI-gestützte Webentwicklung in Frankfurt. Mehr Conversion, mehr Leads, mehr Umsatz.",
-    url: "https://moondesignz.com",
+    url: "https://www.moondesignz.com",
     siteName: "moondesignz",
     locale: "de_DE",
     type: "website",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
         url: "/Frankfurt%20Webseiten%20kaufen.png",
         width: 1200,
         height: 630,
-        alt: "moondesignz Webdesign Frankfurt - Webseiten kaufen und guenstige Websites erstellen lassen",
+        alt: "moondesignz Webdesign Frankfurt - Webseiten kaufen und günstige Websites erstellen lassen",
       },
     ],
   },
@@ -69,13 +69,13 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "ProfessionalService"],
-  "@id": "https://moondesignz.com/#localbusiness",
+  "@id": "https://www.moondesignz.com/#localbusiness",
   name: "moondesignz",
   description:
     "Webdesign, SEO und KI-gestützte Webentwicklung in Frankfurt am Main. moondesignz erstellt moderne, günstige Webseiten, Landing Pages und Conversion-starke Websites für lokale Unternehmen.",
-  url: "https://moondesignz.com",
-  logo: "https://moondesignz.com/Moondesignz.png",
-  image: "https://moondesignz.com/Frankfurt%20Webseiten%20kaufen.png",
+  url: "https://www.moondesignz.com",
+  logo: "https://www.moondesignz.com/Moondesignz.png",
+  image: "https://www.moondesignz.com/Frankfurt%20Webseiten%20kaufen.png",
   email: "goektu.sen@gmail.com",
   telephone: "+4917621175016",
   address: {
