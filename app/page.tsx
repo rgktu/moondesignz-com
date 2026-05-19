@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import SiteFooter from "./components/SiteFooter";
 import CookieNotice from "./CookieNotice";
 
 /* ─────────────────────────────────────────────

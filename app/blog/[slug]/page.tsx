@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articles, getArticle, getRelated, type ContentBlock } from "../data";
 import SiteNav from "../../components/SiteNav";
+import SiteFooter from "../../components/SiteFooter";
 import CookieNotice from "../../CookieNotice";
 
 export function generateStaticParams() {
@@ -206,6 +207,21 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           )}
         </article>
 
+        {/* ── Author Box ── */}
+        <section style={{ padding: "0 24px 40px", maxWidth: 760, margin: "0 auto" }}>
+          <div style={{ background: "#fff", borderRadius: 16, padding: "24px 28px", display: "flex", alignItems: "center", gap: 20, boxShadow: "0 2px 12px rgba(0,0,0,0.05)", flexWrap: "wrap" }}>
+            <div style={{ width: 56, height: 56, borderRadius: "50%", background: "#111", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 22, fontWeight: 900, color: "#fff" }}>G</div>
+            <div style={{ flex: 1, minWidth: 200 }}>
+              <p style={{ margin: "0 0 2px", fontWeight: 700, fontSize: 15, color: "#111" }}>Göktu Sen</p>
+              <p style={{ margin: "0 0 8px", fontSize: 13, color: "#888" }}>Webentwickler & SEO-Experte · Frankfurt am Main</p>
+              <p style={{ margin: 0, fontSize: 13, color: "#666", lineHeight: 1.65 }}>
+                Ich entwickle KI-gestützte Websites mit Next.js für Unternehmen in Frankfurt und der Rhein-Main-Region.{" "}
+                <Link href="/ueber-mich" style={{ color: "#111", fontWeight: 600, textDecoration: "underline" }}>Mehr über mich →</Link>
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* ── Related articles ── */}
         {related.length > 0 && (
           <section style={{ padding: "0 24px 60px", maxWidth: 760, margin: "0 auto" }}>
@@ -238,17 +254,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           </div>
         </section>
       </main>
-
-      <footer style={{ borderTop: "1px solid rgba(0,0,0,0.07)", padding: "32px 24px", background: "#f4f4f4" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
-          <p style={{ margin: 0, fontSize: 13, color: "#888" }}>© 2026 moondesignz</p>
-          <div style={{ display: "flex", gap: 20 }}>
-            {[["Blog", "/blog"], ["Leistungen", "/leistungen"], ["Kontakt", "/kontakt"], ["Impressum", "/impressum"]].map(([l, h]) => (
-              <Link key={l} href={h} style={{ fontSize: 13, color: "#888", textDecoration: "none" }}>{l}</Link>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
       <CookieNotice />
     </div>
   );

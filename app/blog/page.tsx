@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { articles } from "./data";
 import SiteNav from "../components/SiteNav";
+import SiteFooter from "../components/SiteFooter";
 import CookieNotice from "../CookieNotice";
 import ArticleCard from "./ArticleCard";
 
@@ -57,17 +58,7 @@ export default function BlogPage() {
           </div>
         </section>
       </main>
-
-      <footer style={{ borderTop: "1px solid rgba(0,0,0,0.07)", padding: "32px 24px", background: "#f4f4f4" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
-          <p style={{ margin: 0, fontSize: 13, color: "#888" }}>© 2026 moondesignz – Webdesign Frankfurt</p>
-          <div style={{ display: "flex", gap: 20 }}>
-            {[["Leistungen", "/leistungen"], ["SEO", "/seo"], ["Kontakt", "/kontakt"], ["Impressum", "/impressum"]].map(([l, h]) => (
-              <Link key={l} href={h} style={{ fontSize: 13, color: "#888", textDecoration: "none" }}>{l}</Link>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
       <CookieNotice />
     </div>
   );

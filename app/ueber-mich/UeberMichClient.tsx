@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import SiteFooter from "../components/SiteFooter";
 import CookieNotice from "../CookieNotice";
 
 const cardShadow = "0 4px 20px rgba(0,0,0,0.06)";
@@ -225,22 +226,7 @@ export default function UeberMich() {
 
       </div>
 
-      {/* ── FOOTER ── */}
-      <footer style={{ borderTop: "1px solid rgba(0,0,0,0.06)", padding: "24px 20px", background: "#f4f4f4" }}>
-        <div className="resp-footer" style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-          <span style={{ fontWeight: 800, color: "#111", fontSize: 15 }}>moondesignz</span>
-          <span style={{ fontSize: 13, color: "#aaa" }}>© 2026 moondesignz. Alle Rechte vorbehalten.</span>
-          <div className="resp-footer-links" style={{ display: "flex", gap: 18 }}>
-            {[
-              { label: "Impressum für moondesignz",  href: "/impressum" },
-              { label: "Datenschutz auf Über mich", href: "/datenschutz" },
-              { label: "Cookie Hinweise Über mich",    href: "/cookies" },
-            ].map(l => (
-              <a key={l.label} href={l.href} style={{ color: "#aaa", textDecoration: "none", fontSize: 13, fontWeight: 500 }}>{l.label}</a>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <CookieNotice />
     </div>

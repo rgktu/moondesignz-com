@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteNav from "../components/SiteNav";
+import SiteFooter from "../components/SiteFooter";
 import CookieNotice from "../CookieNotice";
 
 export const metadata: Metadata = {
@@ -14,8 +15,9 @@ export const metadata: Metadata = {
     url: "https://moondesignz.eu/referenzen",
     locale: "de_DE",
     type: "website",
-    images: [{ url: "/Frankfurt%20Webseiten%20kaufen.png", width: 1200, height: 630, alt: "Webdesign Referenzen moondesignz Frankfurt" }],
+    images: [{ url: "https://moondesignz.eu/og?title=Referenzen&sub=Webdesign+Projekte+%26+Kundenprojekte&tag=Portfolio", width: 1200, height: 630, alt: "Webdesign Referenzen moondesignz Frankfurt" }],
   },
+  twitter: { card: "summary_large_image", title: "Webdesign Referenzen | moondesignz", images: ["https://moondesignz.eu/og?title=Referenzen&sub=Webdesign+Projekte+%26+Kundenprojekte&tag=Portfolio"] },
 };
 
 const jsonLd = {
@@ -125,17 +127,7 @@ export default function ReferenzenPage() {
           </div>
         </section>
       </main>
-
-      <footer style={{ borderTop: "1px solid rgba(0,0,0,0.07)", padding: "32px 24px", background: "#f4f4f4" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
-          <p style={{ margin: 0, fontSize: 13, color: "#888" }}>© 2026 moondesignz – Webdesign Frankfurt</p>
-          <div style={{ display: "flex", gap: 20 }}>
-            {[["Leistungen", "/leistungen"], ["Kontakt", "/kontakt"], ["Impressum", "/impressum"]].map(([l, h]) => (
-              <Link key={l} href={h} style={{ fontSize: 13, color: "#888", textDecoration: "none" }}>{l}</Link>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
       <CookieNotice />
     </div>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteNav from "../components/SiteNav";
+import SiteFooter from "../components/SiteFooter";
 import CookieNotice from "../CookieNotice";
 
 export const metadata: Metadata = {
@@ -131,6 +132,28 @@ export default function SeoPage() {
           </div>
         </section>
 
+        {/* ── Blog-Tipps zu SEO ── */}
+        <section style={{ padding: "0 24px 72px", maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
+            <h2 style={{ fontSize: "clamp(20px,3vw,28px)", fontWeight: 800, letterSpacing: -0.8, margin: 0, color: "#0a0a0a" }}>SEO-Wissen aus dem Blog</h2>
+            <Link href="/blog" style={{ fontSize: 14, fontWeight: 700, color: "#111", textDecoration: "none" }}>Alle Artikel →</Link>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+            {[
+              { title: "SEO vs. Google Ads – Was lohnt sich mehr?", slug: "seo-vs-google-ads", tag: "SEO vs. Ads" },
+              { title: "Warum langsame Websites Kunden verlieren", slug: "warum-langsame-websites-kunden-verlieren", tag: "Performance" },
+              { title: "Webdesign-Trends 2026: Was wirklich zählt", slug: "webdesign-trends-2026", tag: "Trends" },
+            ].map((a) => (
+              <Link key={a.slug} href={`/blog/${a.slug}`} style={{ textDecoration: "none" }}>
+                <div style={{ background: "#fff", borderRadius: 14, padding: "22px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.05)" }}>
+                  <span style={{ background: "#f4f4f4", borderRadius: 100, padding: "3px 10px", fontSize: 11, fontWeight: 700, color: "#666" }}>{a.tag}</span>
+                  <p style={{ margin: "12px 0 0", fontSize: 15, fontWeight: 700, color: "#0a0a0a", lineHeight: 1.4 }}>{a.title}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         <section style={{ padding: "0 24px 100px", maxWidth: 680, margin: "0 auto", textAlign: "center" }}>
           <div style={{ background: "#111", borderRadius: 24, padding: "52px 44px" }}>
             <h2 style={{ color: "#fff", fontSize: "clamp(22px,3vw,34px)", fontWeight: 800, letterSpacing: -1, margin: "0 0 14px" }}>SEO Frankfurt – jetzt starten</h2>
@@ -141,17 +164,7 @@ export default function SeoPage() {
           </div>
         </section>
       </main>
-
-      <footer style={{ borderTop: "1px solid rgba(0,0,0,0.07)", padding: "32px 24px", background: "#f4f4f4" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
-          <p style={{ margin: 0, fontSize: 13, color: "#888" }}>© 2026 moondesignz – SEO & Webdesign Frankfurt</p>
-          <div style={{ display: "flex", gap: 20 }}>
-            {[["Leistungen", "/leistungen"], ["Webdesign Frankfurt", "/webdesign-frankfurt"], ["Impressum", "/impressum"]].map(([l, h]) => (
-              <Link key={l} href={h} style={{ fontSize: 13, color: "#888", textDecoration: "none" }}>{l}</Link>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
       <CookieNotice />
     </div>
   );

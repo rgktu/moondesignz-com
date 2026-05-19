@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteNav from "../components/SiteNav";
+import SiteFooter from "../components/SiteFooter";
 import CookieNotice from "../CookieNotice";
 
 export const metadata: Metadata = {
@@ -162,6 +163,22 @@ export default function WebdesignFrankfurtPage() {
           </div>
         </section>
 
+        {/* ── Weitere Standorte ── */}
+        <section style={{ padding: "0 24px 72px", maxWidth: 860, margin: "0 auto" }}>
+          <h2 style={{ fontSize: "clamp(18px,2.5vw,24px)", fontWeight: 800, letterSpacing: -0.5, margin: "0 0 20px", color: "#0a0a0a" }}>Webdesign auch in deiner Stadt</h2>
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+            {[
+              { label: "Webdesign Offenbach", href: "/webdesign-offenbach" },
+              { label: "Webdesign Darmstadt", href: "/webdesign-darmstadt" },
+              { label: "Webdesign Mainz",     href: "/webdesign-mainz" },
+              { label: "Alle Leistungen",     href: "/leistungen" },
+              { label: "Blog: Webdesign-Tipps", href: "/blog" },
+            ].map((l) => (
+              <Link key={l.href} href={l.href} style={{ background: "#fff", borderRadius: 100, padding: "10px 18px", fontSize: 13, fontWeight: 600, color: "#333", boxShadow: "0 2px 10px rgba(0,0,0,0.06)", textDecoration: "none" }}>{l.label} →</Link>
+            ))}
+          </div>
+        </section>
+
         {/* ── CTA ── */}
         <section style={{ padding: "0 24px 100px", maxWidth: 680, margin: "0 auto", textAlign: "center" }}>
           <div style={{ background: "#111", borderRadius: 24, padding: "52px 44px" }}>
@@ -173,17 +190,7 @@ export default function WebdesignFrankfurtPage() {
           </div>
         </section>
       </main>
-
-      <footer style={{ borderTop: "1px solid rgba(0,0,0,0.07)", padding: "32px 24px", background: "#f4f4f4" }}>
-        <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
-          <p style={{ margin: 0, fontSize: 13, color: "#888" }}>© 2026 moondesignz – Webdesign Frankfurt am Main</p>
-          <div style={{ display: "flex", gap: 20 }}>
-            {[["Leistungen", "/leistungen"], ["SEO Frankfurt", "/seo"], ["Referenzen", "/referenzen"], ["Impressum", "/impressum"]].map(([l, h]) => (
-              <Link key={l} href={h} style={{ fontSize: 13, color: "#888", textDecoration: "none" }}>{l}</Link>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
       <CookieNotice />
     </div>
   );
