@@ -44,6 +44,7 @@ export default function UeberMich() {
             <Link href="/#leistungen" style={navLinkStyle}>Leistungen</Link>
             <Link href="/#portfolio" style={navLinkStyle}>Referenzen</Link>
             <Link href="/ueber-mich" style={{ ...navLinkStyle, color: "#111", fontWeight: 700 }}>Über mich</Link>
+            <Link href="/#kontakt" style={navLinkStyle}>Kontakt</Link>
           </div>
           <Link href="/#termin" className="mob-hide" style={{ background: "#111", color: "#fff", borderRadius: 100, padding: "12px 22px", fontSize: 14, fontWeight: 600, textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 7, boxShadow: "0 4px 18px rgba(0,0,0,0.18)" }}>
             💬 Termin buchen
@@ -63,9 +64,11 @@ export default function UeberMich() {
         {menuOpen && (
           <div style={{ borderTop: "1px solid rgba(0,0,0,0.07)", padding: "10px 14px 16px", display: "flex", flexDirection: "column", gap: 2, background: "rgba(244,244,244,0.97)" }}>
             {[
-              { label: "Leistungen ansehen", href: "/#leistungen" },
-              { label: "Referenzen ansehen", href: "/#portfolio" },
-              { label: "Über Göktu Sen", href: "/ueber-mich" },
+              { label: "Leistungen", href: "/#leistungen" },
+              { label: "Referenzen", href: "/#portfolio" },
+              { label: "Über mich", href: "/ueber-mich" },
+              { label: "Kontakt", href: "/#kontakt" },
+              { label: "FAQ", href: "/#faq" },
             ].map((item) => (
               <Link key={item.label} href={item.href} style={mobileNavLinkStyle} onClick={() => setMenuOpen(false)}>
                 {item.label}
