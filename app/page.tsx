@@ -335,33 +335,34 @@ export default function Home() {
             Verfügbar für Projekte
           </div>
 
-          <div style={{ position: "relative" }}>
-            {/* Frankfurt 069 ghost watermark */}
-            <span
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                left: "50%", top: "50%",
-                fontSize: "clamp(88px, 17vw, 188px)",
-                fontWeight: 900,
-                color: "rgba(155, 45, 0, 0.062)",
-                WebkitTextStroke: "1.5px rgba(155, 45, 0, 0.12)",
-                letterSpacing: -6,
-                whiteSpace: "nowrap",
-                pointerEvents: "none",
-                userSelect: "none",
-                lineHeight: 1,
-                zIndex: 0,
-                animationName: "frankfurtFloat",
-                animationDuration: "8.5s",
-                animationTimingFunction: "ease-in-out",
-                animationIterationCount: "infinite",
-              }}
-            >069</span>
-            <h1 data-anim="up" style={{ position: "relative", zIndex: 1, fontSize: "clamp(38px,6vw,72px)", fontWeight: 800, lineHeight: 1.06, letterSpacing: -2.5, margin: "0 0 24px", color: "#0a0a0a" }}>
-              Webdesign Frankfurt –<br />KI-gestützte Websites,<br />die Umsatz bringen
-            </h1>
-          </div>
+          <h1 data-anim="up" style={{ fontSize: "clamp(38px,6vw,72px)", fontWeight: 800, lineHeight: 1.06, letterSpacing: -2.5, margin: "0 0 24px", color: "#0a0a0a" }}>
+            Webdesign{" "}
+            <span style={{ position: "relative", display: "inline-block" }}>
+              <span
+                aria-hidden="true"
+                style={{
+                  position: "absolute",
+                  left: "50%", top: "50%",
+                  fontSize: "2em",
+                  fontWeight: 900,
+                  color: "rgba(30, 64, 175, 0.08)",
+                  WebkitTextStroke: "1.5px rgba(30, 64, 175, 0.26)",
+                  letterSpacing: -5,
+                  whiteSpace: "nowrap",
+                  pointerEvents: "none",
+                  userSelect: "none",
+                  lineHeight: 1,
+                  zIndex: 0,
+                  animationName: "frankfurtFloat",
+                  animationDuration: "7s",
+                  animationTimingFunction: "ease-in-out",
+                  animationIterationCount: "infinite",
+                }}
+              >069</span>
+              <span style={{ position: "relative", zIndex: 1 }}>Frankfurt</span>
+            </span>
+            {" –"}<br />KI-gestützte Websites,<br />die Umsatz bringen
+          </h1>
 
           <p data-anim="up" style={{ fontSize: 17, color: "#666", lineHeight: 1.65, maxWidth: 540, margin: "0 auto 44px", transitionDelay: "0.15s" }}>
             Als Webdesigner und Webentwickler in Frankfurt entwickle ich KI-gestützte Websites und digitale Lösungen für Unternehmen, die online mehr Umsatz bringen sollen – strategisch, messbar und auf Conversion ausgelegt. Wenn du Webdesign Frankfurt suchst, eine Website erstellen lassen möchtest oder günstige Webseiten kaufen willst, bekommst du hier eine moderne Lösung mit klarem Fokus auf Ergebnisse.
