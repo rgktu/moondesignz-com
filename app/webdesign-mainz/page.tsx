@@ -76,6 +76,30 @@ export default function WebdesignMainzPage() {
           </div>
         </section>
 
+        {/* ── AI Answer Block ── */}
+        <section style={{ padding: "0 24px 48px", maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ background: "#fff", borderRadius: 20, padding: "36px 40px", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", border: "1px solid rgba(34,197,94,0.2)" }}>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "#22c55e", textTransform: "uppercase", letterSpacing: 1.2, margin: "0 0 16px" }}>Webdesign Mainz – Kurzantwort</p>
+            <h2 style={{ fontSize: "clamp(18px,2.5vw,24px)", fontWeight: 800, letterSpacing: -0.5, margin: "0 0 20px", color: "#0a0a0a" }}>
+              Was macht professionelles Webdesign für Unternehmen in Mainz aus?
+            </h2>
+            <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+              {[
+                ["Was ist Webdesign Mainz?", "Website-Entwicklung für Unternehmen in Mainz und Rheinland-Pfalz – optimiert für lokale Google-Suchen, mobile Nutzung und Conversion."],
+                ["Wie viel kostet eine Mainzer Website?", "Landing Page ab 800 €, Business-Website ab 1.500 €. Individuelle Projekte auf Anfrage. Transparente Kalkulation im kostenlosen Erstgespräch."],
+                ["Wie lange dauert die Entwicklung?", "Landing Page: 1–2 Wochen. Business-Website: 2–4 Wochen. Technologie: Next.js und React – für maximale Performance und SEO."],
+                ["Warum lokale SEO in Mainz?", "Mainz ist eine Medien- und Universitätsstadt mit starker lokaler Wirtschaft. Wer in der lokalen Google-Suche fehlt, verliert Kunden an weniger kompetente Wettbewerber."],
+                ["Kann moondesignz aus Frankfurt Mainz betreuen?", "Ja. moondesignz betreut Kunden remote und aus Frankfurt – Mainz ist Teil des Kernservicegebiets. Keine Einschränkungen durch den Standort."],
+              ].map(([term, def]) => (
+                <div key={term as string} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                  <dt style={{ fontSize: 14, fontWeight: 700, color: "#111", minWidth: 200, flexShrink: 0 }}>{term as string}</dt>
+                  <dd style={{ fontSize: 14, color: "#555", lineHeight: 1.65, margin: 0 }}>{def as string}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         {/* ── Mainz & Digital ── */}
         <section style={{ padding: "0 24px 70px", maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ background: "#fff", borderRadius: 24, padding: "52px 48px", boxShadow: "0 4px 24px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)" }}>

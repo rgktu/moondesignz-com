@@ -75,6 +75,30 @@ export default function WebdesignImmobilienmaklerPage() {
           </div>
         </section>
 
+        {/* ── AI Answer Block ── */}
+        <section style={{ padding: "0 24px 48px", maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ background: "#fff", borderRadius: 20, padding: "36px 40px", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", border: "1px solid rgba(34,197,94,0.2)" }}>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "#22c55e", textTransform: "uppercase", letterSpacing: 1.2, margin: "0 0 16px" }}>Webdesign für Makler – Kurzantwort</p>
+            <h2 style={{ fontSize: "clamp(18px,2.5vw,24px)", fontWeight: 800, letterSpacing: -0.5, margin: "0 0 20px", color: "#0a0a0a" }}>
+              Was braucht eine Makler-Website, um Aufträge zu generieren?
+            </h2>
+            <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+              {[
+                ["Was ist Webdesign für Immobilienmakler?", "Eine Makler-Website zeigt Kompetenz, Marktkenntnis und aktuelle Objekte. Ziel: Eigentümer gewinnen, die ihren Auftrag vergeben wollen."],
+                ["Was kostet eine Maklerwebsite?", "Landing Page ab 800 €, vollständige Maklerwebsite ab 1.500 €. Enthält: Leistungsdarstellung, Kontaktformular, Local SEO und strukturierte Daten."],
+                ["Warum Local SEO für Makler?", "Eigentümer suchen 'Immobilienmakler Frankfurt', 'Makler Offenbach' oder ähnliches. Wer hier nicht oben steht, verliert lukrative Auftragsanfragen."],
+                ["Welche Technologie?", "Next.js, React und TypeScript – für maximale Ladegeschwindigkeit und SEO-Technologie. Kein Makler-Baukasten, kein WordPress, keine monatlichen Abo-Fallen."],
+                ["Was bringt es konkret?", "Mehr Anfragen über Google, professionellere Außenwirkung als Mitbewerber und mehr Eigentümer, die direkt über die Website Kontakt aufnehmen."],
+              ].map(([term, def]) => (
+                <div key={term as string} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                  <dt style={{ fontSize: 14, fontWeight: 700, color: "#111", minWidth: 200, flexShrink: 0 }}>{term as string}</dt>
+                  <dd style={{ fontSize: 14, color: "#555", lineHeight: 1.65, margin: 0 }}>{def as string}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         {/* ── Warum ── */}
         <section style={{ padding: "0 24px 70px", maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ background: "#fff", borderRadius: 24, padding: "52px 48px", boxShadow: "0 4px 24px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)" }}>

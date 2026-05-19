@@ -75,6 +75,30 @@ export default function WebdesignCoachPage() {
           </div>
         </section>
 
+        {/* ── AI Answer Block ── */}
+        <section style={{ padding: "0 24px 48px", maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ background: "#fff", borderRadius: 20, padding: "36px 40px", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", border: "1px solid rgba(34,197,94,0.2)" }}>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "#22c55e", textTransform: "uppercase", letterSpacing: 1.2, margin: "0 0 16px" }}>Webdesign für Coaches – Kurzantwort</p>
+            <h2 style={{ fontSize: "clamp(18px,2.5vw,24px)", fontWeight: 800, letterSpacing: -0.5, margin: "0 0 20px", color: "#0a0a0a" }}>
+              Was braucht eine Coach-Website, um Klienten zu gewinnen?
+            </h2>
+            <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+              {[
+                ["Was ist Webdesign für Coaches?", "Eine Coach-Website zeigt deine Methode, deine Persönlichkeit und deinen Mehrwert. Sie muss Vertrauen aufbauen, SEO-sichtbar sein und Erstgespräche generieren."],
+                ["Was kostet eine Coach-Website?", "Landing Page ab 800 €, vollständige Coach-Website ab 1.500 €. Enthält: Leistungsseite, Über-mich-Seite, Erstgespräch-Booking und technisches SEO."],
+                ["Welche Elemente sind entscheidend?", "Persönliche Außendarstellung, klares Angebot, messbarer Mehrwert für den Klienten, Testimonials, und ein einfacher Weg zur Erstbuchung."],
+                ["Wie schnell sind Ergebnisse sichtbar?", "Technisches SEO zeigt erste Ergebnisse in 4–8 Wochen. Local SEO (für Coaches mit Standortfokus) oft noch schneller."],
+                ["Wie unterscheidet sich moondesignz?", "Kein WordPress-Template. Individuelle Entwicklung mit Next.js – schnell, SEO-stark und auf Conversion ausgelegt. Direktkontakt, kein Mittelmann."],
+              ].map(([term, def]) => (
+                <div key={term as string} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                  <dt style={{ fontSize: 14, fontWeight: 700, color: "#111", minWidth: 200, flexShrink: 0 }}>{term as string}</dt>
+                  <dd style={{ fontSize: 14, color: "#555", lineHeight: 1.65, margin: 0 }}>{def as string}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         {/* ── Was eine Coach-Website braucht ── */}
         <section style={{ padding: "0 24px 70px", maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ background: "#fff", borderRadius: 24, padding: "52px 48px", boxShadow: "0 4px 24px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)" }}>

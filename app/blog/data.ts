@@ -550,6 +550,74 @@ export const articles: Article[] = [
       { q: "Was ist eine gute Conversion-Rate für eine Unternehmenswebsite?", a: "Das hängt von der Branche und dem Angebot ab. Als grobe Orientierung: 1–3% Conversion (Besucher zu Anfragen) ist für viele lokale Dienstleister ein realistisches und gutes Ziel." },
     ],
   },
+  {
+    slug: "responsive-design-pflicht",
+    title: "Warum responsives Webdesign heute Pflicht ist – nicht Option",
+    description:
+      "Über 65% aller Webseitenbesuche kommen vom Smartphone. Warum responsives Design kein Nice-to-have mehr ist, was es bedeutet, und welche Konsequenzen eine nicht-mobile Website hat.",
+    publishDate: "2026-05-19",
+    readingTime: 5,
+    tags: ["Webdesign", "Mobile", "Responsive", "Core Web Vitals"],
+    relatedSlugs: ["warum-langsame-websites-kunden-verlieren", "webdesign-trends-2026", "fehler-unternehmenswebsites"],
+    intro:
+      "\"Unsere Website sieht auf dem Desktop gut aus.\" Das höre ich regelmäßig von Unternehmern, wenn ich ihre Seite aufmache – und auf dem Smartphone ein Layout sehe, das kaum benutzbar ist. 2026 ist das keine Kleinigkeit mehr.",
+    blocks: [
+      {
+        type: "callout",
+        variant: "info",
+        text: "Kurzantwort: Responsives Design bedeutet, dass sich eine Website automatisch an verschiedene Bildschirmgrößen anpasst – Smartphone, Tablet, Desktop. Google indexiert seit 2021 ausschließlich die mobile Version einer Website. Eine nicht-mobile Website ist ein SEO-Problem.",
+      },
+      { type: "h2", text: "Was ist responsives Webdesign?" },
+      { type: "p", text: "Responsive Design bedeutet: Eine Website passt sich automatisch an die Bildschirmgröße des Geräts an. Auf dem Smartphone wird die Schrift größer, Navigation klappt sich ein, Inhalte stapeln sich vertikal – statt nebeneinander. Das passiert durch CSS-Technologien wie Flexbox, Grid und Media Queries." },
+      { type: "p", text: "Das Gegenteil: Eine feste Breite, die auf dem Desktop gut aussieht, auf dem Smartphone aber klein oder abgeschnitten erscheint – mit horizontalem Scrollen und unlesbarem Text." },
+      { type: "h2", text: "Warum Mobile-First kein Trend ist, sondern Standard" },
+      { type: "p", text: "Google hat 2021 auf Mobile-First Indexierung umgestellt. Das bedeutet: Google bewertet und indexiert primär die mobile Version deiner Website. Wenn die mobile Version fehlerhaft oder minderwertig ist, leidet das gesamte Ranking – nicht nur auf Mobilgeräten." },
+      {
+        type: "table",
+        headers: ["Gerät", "Anteil der Webbesuche", "Relevanz"],
+        rows: [
+          ["Smartphone", "65–70%", "Primäres Gerät für die meisten Nutzer"],
+          ["Desktop", "25–30%", "Hauptsächlich Büro, B2B-Recherche"],
+          ["Tablet", "5–7%", "Sekundär, aber relevant"],
+        ],
+      },
+      { type: "h2", text: "Was passiert, wenn deine Website nicht responsive ist?" },
+      {
+        type: "ul",
+        items: [
+          "Schlechtere Google-Rankings – Mobile-First Indexierung bestraft nicht-mobile Seiten",
+          "Höhere Absprungraten – Besucher, die nichts lesen können, gehen sofort",
+          "Schlechtere Core Web Vitals – CLS und LCP leiden unter nicht-mobilem Layout",
+          "Weniger Anfragen – Formulare und CTAs auf dem Smartphone kaum nutzbar",
+          "Schlechtere Google Ads Qualität – Non-responsive Seiten bekommen niedrigere Quality Scores",
+        ],
+      },
+      { type: "h2", text: "Responsive Design vs. separates Mobile-Layout" },
+      { type: "p", text: "Früher gab es oft separate mobile Versionen (m.website.de). Das ist heute keine gute Idee mehr. Zwei verschiedene Domains bedeuten zwei verschiedene SEO-Entitäten, Duplicate Content-Risiko und doppelten Pflegeaufwand. Responsives Design in einer einzigen Codebase ist die moderne, wartbare Lösung." },
+      { type: "h2", text: "Wie teste ich, ob meine Website responsiv ist?" },
+      {
+        type: "ul",
+        items: [
+          "Google Search Console → Mobile Usability Report",
+          "Chrome DevTools → Responsive Design Modus (F12 → Toggle Device)",
+          "Google PageSpeed Insights → zeigt mobile und desktop Score getrennt",
+          "Einfach das Smartphone nehmen und die eigene Website öffnen",
+        ],
+      },
+      { type: "p", text: "Bei moondesignz ist Mobile-First kein Extra. Es ist der Ausgangspunkt jedes Projekts. Wir entwickeln mobile zuerst – und skalieren dann nach oben." },
+      {
+        type: "cta",
+        text: "Mobile-Tauglichkeit meiner Website prüfen lassen",
+        href: "/#termin",
+        label: "💬 Kostenloses Website-Audit buchen",
+      },
+    ],
+    faq: [
+      { q: "Was ist der Unterschied zwischen responsivem und adaptivem Design?", a: "Responsives Design passt sich fließend an jede Bildschirmgröße an (mit CSS). Adaptives Design hat vordefinierte Breakpoints und verschiedene feste Layouts. Responsiv ist heute Standard und wartungsärmer." },
+      { q: "Macht WordPress automatisch responsive Websites?", a: "Das hängt vom Theme ab. Moderne WordPress-Themes sind responsiv – ältere nicht. Selbst mit responsivem Theme können schlechte Plugins und Inhaltselemente das Layout auf Mobilgeräten brechen." },
+      { q: "Ist meine Website automatisch responsiv, wenn ich einen Baukasten nutze?", a: "Baukästen wie Wix oder Squarespace liefern responsive Templates – aber die Kontrolle über mobile Darstellung und Performance ist eingeschränkt. Custom-Entwicklung mit Next.js gibt volle Kontrolle." },
+    ],
+  },
 ];
 
 export function getArticle(slug: string): Article | undefined {

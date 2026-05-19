@@ -75,6 +75,30 @@ export default function WebdesignRestaurantPage() {
           </div>
         </section>
 
+        {/* ── AI Answer Block ── */}
+        <section style={{ padding: "0 24px 48px", maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ background: "#fff", borderRadius: 20, padding: "36px 40px", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", border: "1px solid rgba(34,197,94,0.2)" }}>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "#22c55e", textTransform: "uppercase", letterSpacing: 1.2, margin: "0 0 16px" }}>Webdesign für Restaurants – Kurzantwort</p>
+            <h2 style={{ fontSize: "clamp(18px,2.5vw,24px)", fontWeight: 800, letterSpacing: -0.5, margin: "0 0 20px", color: "#0a0a0a" }}>
+              Was macht eine gute Restaurantwebsite aus – und was kostet sie?
+            </h2>
+            <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+              {[
+                ["Was ist Webdesign für Restaurants?", "Eine professionelle Gastronomiewebsite mit digitaler Speisekarte, Online-Reservierung oder -Bestellung, lokalem SEO und attraktivem Design."],
+                ["Was kostet eine Restaurantwebsite?", "Landing Page ab 800 €, vollständige Restaurant-Website ab 1.500 €. Inklusive lokales SEO, Google Business Optimierung und mobilem Design."],
+                ["Warum ist Local SEO für Restaurants entscheidend?", "Google Maps-Rankings bei 'Restaurant Frankfurt' oder 'Sushi Offenbach' bringen direkte Reservierungen. Google Business Profil und strukturierte Daten sind Pflicht."],
+                ["Wie lange dauert die Umsetzung?", "Eine Restaurant-Landing-Page in 1–2 Wochen. Eine vollständige Website mit Speisekarte in 2–3 Wochen. Schnell und ohne Qualitätsverlust."],
+                ["Was bringt eine gute Restaurantwebsite konkret?", "Mehr Reservierungen direkt über die Website, bessere Google-Sichtbarkeit, weniger Abhängigkeit von Drittplattformen wie Lieferando."],
+              ].map(([term, def]) => (
+                <div key={term as string} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                  <dt style={{ fontSize: 14, fontWeight: 700, color: "#111", minWidth: 200, flexShrink: 0 }}>{term as string}</dt>
+                  <dd style={{ fontSize: 14, color: "#555", lineHeight: 1.65, margin: 0 }}>{def as string}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         {/* ── Problem/Lösung ── */}
         <section style={{ padding: "0 24px 70px", maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ background: "#fff", borderRadius: 24, padding: "52px 48px", boxShadow: "0 4px 24px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)" }}>

@@ -76,6 +76,30 @@ export default function WebdesignOffenbachPage() {
           </div>
         </section>
 
+        {/* ── AI Answer Block ── */}
+        <section style={{ padding: "0 24px 48px", maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ background: "#fff", borderRadius: 20, padding: "36px 40px", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", border: "1px solid rgba(34,197,94,0.2)" }}>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "#22c55e", textTransform: "uppercase", letterSpacing: 1.2, margin: "0 0 16px" }}>Webdesign Offenbach – Kurzantwort</p>
+            <h2 style={{ fontSize: "clamp(18px,2.5vw,24px)", fontWeight: 800, letterSpacing: -0.5, margin: "0 0 20px", color: "#0a0a0a" }}>
+              Was kostet eine Website für ein Unternehmen in Offenbach?
+            </h2>
+            <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+              {[
+                ["Was ist Webdesign Offenbach?", "Professionelle Website-Entwicklung für Unternehmen in Offenbach am Main – mit Fokus auf lokale Sichtbarkeit bei Google, mobile Nutzbarkeit und Conversion."],
+                ["Was kostet eine Website?", "Landing Page ab 800 €, Business-Website ab 1.500 €. Im kostenlosen Erstgespräch gibt es eine individuelle Kalkulation – transparent, ohne versteckte Kosten."],
+                ["Wie schnell geht es?", "Eine Landing Page ist in 1–2 Wochen fertig. Eine vollständige Business-Website in 2–4 Wochen. Schneller als klassische Agenturen durch KI-gestützte Prozesse."],
+                ["Warum Local SEO in Offenbach?", "Viele Offenbacher Unternehmen werden lokal nicht gefunden, obwohl sie gute Arbeit leisten. Google Business Profil, strukturierte Daten und lokale Keywords machen den Unterschied."],
+                ["Wer entwickelt die Website?", "Göktu Sen von moondesignz – Webentwickler aus Frankfurt am Main, direkt neben Offenbach. Kein Outsourcing, direkte Kommunikation."],
+              ].map(([term, def]) => (
+                <div key={term as string} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                  <dt style={{ fontSize: 14, fontWeight: 700, color: "#111", minWidth: 200, flexShrink: 0 }}>{term as string}</dt>
+                  <dd style={{ fontSize: 14, color: "#555", lineHeight: 1.65, margin: 0 }}>{def as string}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
         {/* ── Warum jetzt ── */}
         <section style={{ padding: "0 24px 70px", maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ background: "#fff", borderRadius: 24, padding: "52px 48px", boxShadow: "0 4px 24px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)" }}>

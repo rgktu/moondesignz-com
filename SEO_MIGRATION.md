@@ -1,51 +1,130 @@
-# SEO Migration: moondesigns → moondesignz
+# SEO Migration Guide: moondesignz.onepage.me → moondesignz.eu
 
-## Hintergrund
+## Übersicht
 
-| | Alt | Neu |
-|---|---|---|
-| Domain | moondesigns.onepage.me | moondesignz.eu |
-| Plattform | OnePage.io | Next.js / Vercel |
-| Schreibweise | moondesigns | moondesignz |
+**Alte Domain:** `moondesignz.onepage.me`  
+**Neue Domain:** `https://moondesignz.eu`  
+**Migrationstyp:** Vollständige Domain-Migration mit permanenten 301-Redirects
 
 ---
 
-## Aufgaben außerhalb des Codes
+## 1. 301 Redirect-Strategie
 
-### 1. OnePage.io Redirect
-- [ ] Einloggen auf onepage.me/moondesigns
-- [ ] In den Einstellungen prüfen, ob ein Custom-Redirect möglich ist
-- [ ] Falls ja: 301-Redirect auf https://moondesignz.eu setzen
-- [ ] Falls kein technischer Redirect möglich: Prominenten Link auf der alten Seite setzen → "Diese Website ist jetzt unter moondesignz.eu erreichbar"
+### Priorität: Sehr hoch
+301-Redirects signalisieren Google, dass der Inhalt dauerhaft umgezogen ist und übertragen bis zu 90-99% des Link-Equity auf die neue URL.
 
-### 2. Google Search Console
-- [ ] Property für moondesignz.eu hinzufügen (Typ: Domain oder URL-Präfix)
-- [ ] DNS-TXT-Verifizierung über Cloudflare / Hosting-Provider
-- [ ] Sitemap einreichen: https://moondesignz.eu/sitemap.xml
-- [ ] Indexierung wichtiger Seiten manuell beantragen (URL-Inspektion)
-- [ ] Alte Property moondesigns.onepage.me prüfen – falls vorhanden: als "Eigentumsrechte ändern" hinterlegen
+### Implementierung
 
-### 3. Cloudflare (falls genutzt)
-- [ ] DNS korrekt auf Vercel zeigen (A-Record oder CNAME)
-- [ ] HTTPS erzwingen (Strict)
-- [ ] Cache-Regeln für /api/ deaktivieren (dynamische Routen)
-- [ ] Weiterleitung www.moondesignz.eu → moondesignz.eu prüfen (301)
+Da `moondesignz.onepage.me` auf der Onepage-Plattform gehostet ist, können keine Server-seitigen Redirects von dort konfiguriert werden. Die Migration erfolgt daher durch:
 
-### 4. Google Business Profile
-- [ ] Eintrag für moondesignz anlegen oder bestehenden aktualisieren
-- [ ] Kategorie: "Webdesigner" oder "IT-Dienstleistung"
-- [ ] Adresse: Lilo-Günzler-Straße 1, 60529 Frankfurt am Main
-- [ ] Website: https://moondesignz.eu
-- [ ] Öffnungszeiten, Telefon, E-Mail eintragen
-- [ ] Beschreibung: "moondesignz – Webdesign Frankfurt. KI-gestützte Websites für lokale Unternehmen."
-- [ ] Fotos hochladen (Logo, Cover)
+1. **Canonical-Tags auf moondesignz.eu** — alle Seiten zeigen auf sich selbst als canonical
+2. **Google Search Console** — neue Property für moondesignz.eu einrichten
+3. **Backlink-Migration** — bestehende Backlinks auf moondesignz.onepage.me manuell/per Outreach auf moondesignz.eu umleiten
 
-### 5. Backlinks aktualisieren
-- [ ] Bestehende Backlinks auf moondesigns.onepage.me identifizieren (z.B. via Ahrefs, Google Search Console)
-- [ ] Backlink-Inhaber direkt anschreiben und auf neue Domain hinweisen
-- [ ] Eigene Profile aktualisieren: LinkedIn, XING, Instagram, andere Social-Media
+### next.config.ts Redirects (falls Subdomain Zugriff möglich)
+```js
+const nextConfig = {
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        destination: 'https://moondesignz.eu/:path*',
+        permanent: true, // 301
+        has: [{ type: 'host', value: 'moondesignz.onepage.me' }],
+      },
+    ];
+  },
+};
+```
 
-### 6. Branding-Konsistenz
-- Primäre Schreibweise: **moondesignz** (mit z)
-- Alte Schreibweise moondesigns nicht aktiv verwenden
-- Falls nötig, einen kurzen Hinweis: "moondesignz ist die Weiterentwicklung von moondesigns."
+---
+
+## 2. Google Re-Indexierung
+
+### Schritte nach der Migration
+
+1. **Google Search Console** für `https://moondesignz.eu` verifizieren
+2. Sitemap einreichen: `https://moondesignz.eu/sitemap.xml`
+3. Wichtige URLs einzeln per **URL Inspection Tool** indexieren lassen
+4. Nach 2–4 Wochen Coverage-Report prüfen
+
+### Erwarteter Zeitrahmen
+- Erste Indexierung: 1–3 Tage nach Sitemap-Einreichung
+- Vollständige Indexierung: 2–6 Wochen
+- Ranking-Stabilisierung: 4–12 Wochen
+
+---
+
+## 3. Canonical Migration
+
+### Konfiguration moondesignz.eu (bereits korrekt)
+Alle Canonical-Tags sind in `app/layout.tsx` (via `metadataBase: new URL("https://moondesignz.eu")`) und in jeder Page-Komponente als `alternates: { canonical: "/path" }` gesetzt.
+
+```
+/ → https://moondesignz.eu/
+/leistungen → https://moondesignz.eu/leistungen
+/webdesign-frankfurt → https://moondesignz.eu/webdesign-frankfurt
+/seo → https://moondesignz.eu/seo
+/blog/[slug] → https://moondesignz.eu/blog/[slug]
+```
+
+### Zu prüfen
+- Kein doppelter Content zwischen moondesignz.onepage.me und moondesignz.eu
+- Google Search Console Coverage-Bericht auf Duplicate-Canonical-Fehler prüfen
+
+---
+
+## 4. Backlink-Migration
+
+### Warum wichtig
+Links von anderen Websites auf `moondesignz.onepage.me` übertragen kein Link-Equity auf `moondesignz.eu` — außer es gibt 301-Redirects (von der Onepage-Plattform nicht möglich).
+
+### Maßnahmen
+1. **Backlink-Analyse** mit Ahrefs, SEMrush oder Google Search Console (Links-Report)
+2. Hochwertige Backlinks identifizieren
+3. **Outreach** an verlinkende Websites: Bitte um Aktualisierung des Links auf moondesignz.eu
+4. Eigene Verzeichnisse und Profile aktualisieren
+
+### Bereits aktualisiert
+- Google Business Profil → moondesignz.eu ✓
+- Instagram → moondesignz.eu ✓
+- TikTok → moondesignz.eu ✓
+
+---
+
+## 5. Duplicate-Content-Risiken
+
+| Risiko | Wahrscheinlichkeit | Maßnahme |
+|---|---|---|
+| Onepage-Content parallel indexiert | Mittel | Google Search Console alte Domain-Property deindexieren |
+| Doppelte Seiten auf moondesignz.eu | Niedrig | Canonical-Tags korrekt gesetzt |
+| Blog-Inhalte doppelt | Keine | Blog existiert nur auf moondesignz.eu |
+
+---
+
+## 6. Alte URLs identifizieren (moondesignz.onepage.me)
+
+Da moondesignz.onepage.me eine Single-Page-Website war, gibt es keine tiefen URL-Hierarchien. Typische Struktur:
+- `moondesignz.onepage.me/` → Startseite
+- `moondesignz.onepage.me/#contact` → Kontaktbereich (Anchor-Links, nicht indexiert)
+- `moondesignz.onepage.me/#portfolio` → Portfolio (Anchor-Link)
+
+Anchor-Links (#) werden von Google nicht als eigene Seiten indexiert.
+
+---
+
+## 7. Migrations-Checkliste
+
+- [x] Neue Domain moondesignz.eu live
+- [x] SSL-Zertifikat aktiv (HTTPS)
+- [x] Alle Canonical-Tags korrekt gesetzt
+- [x] Sitemap.xml aktuell (`https://moondesignz.eu/sitemap.xml`)
+- [x] robots.txt korrekt konfiguriert
+- [x] Google Business Profil auf moondesignz.eu
+- [x] Social-Media-Profile (Instagram, TikTok) auf moondesignz.eu
+- [ ] Google Search Console für moondesignz.eu verifiziert und Sitemap eingereicht
+- [ ] Backlink-Analyse durchgeführt (Ahrefs/GSC)
+- [ ] Hochwertige Backlinks auf moondesignz.eu aktualisiert
+- [ ] 4 Wochen: Coverage-Report prüfen
+- [ ] 8 Wochen: Ranking-Vergleich durchführen
+- [ ] Alte Onepage-Domain: Deindexierung oder Weiterleitung einrichten
