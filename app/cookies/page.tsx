@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Cookie-Hinweise | moondesignz",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "/cookies" },
+};
+
 export default function CookiesPage() {
   return (
     <main style={page}>

@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Datenschutzerklärung | moondesignz",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "/datenschutz" },
+};
+
 export default function DatenschutzPage() {
   return (
     <main style={page}>

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Disallow: /api/
+Disallow: /manage-booking
+Disallow: /confirm-reschedule
+
+Sitemap: https://moondesignz.eu/sitemap.xml

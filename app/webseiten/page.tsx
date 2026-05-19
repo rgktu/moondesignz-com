@@ -1,6 +1,21 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CookieNotice from "../CookieNotice";
+
+export const metadata: Metadata = {
+  title: "Webprojekte & Referenzen – Webdesign Frankfurt | moondesignz",
+  description: "Alle Webprojekte von moondesignz: Kundenprojekte und Showcase-Websites für Gastronomie, SaaS, Facility-Services und mehr. Webdesign Frankfurt mit nachweisbaren Ergebnissen.",
+  alternates: { canonical: "/webseiten" },
+  openGraph: {
+    title: "Webprojekte – moondesignz Webdesign Frankfurt",
+    description: "Projekte von moondesignz: StampedApp, MS-ONE GROUP und weitere – moderne Websites aus Frankfurt.",
+    url: "https://moondesignz.eu/webseiten",
+    locale: "de_DE",
+    type: "website",
+    images: [{ url: "/Frankfurt%20Webseiten%20kaufen.png", width: 1200, height: 630, alt: "Webprojekte moondesignz Frankfurt" }],
+  },
+};
 
 const projects = [
   {

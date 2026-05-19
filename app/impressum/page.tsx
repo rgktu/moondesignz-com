@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Impressum | moondesignz",
+  robots: { index: false, follow: false },
+  alternates: { canonical: "/impressum" },
+};
+
 export default function ImpressumPage() {
   return (
     <main style={page}>

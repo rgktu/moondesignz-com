@@ -66,6 +66,37 @@ export const metadata: Metadata = {
   },
 };
 
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://moondesignz.eu/#website",
+  url: "https://moondesignz.eu",
+  name: "moondesignz",
+  description: "Webdesign Frankfurt – KI-gestützte Websites, die Umsatz bringen.",
+  publisher: { "@type": "Organization", name: "moondesignz", url: "https://moondesignz.eu" },
+  potentialAction: {
+    "@type": "SearchAction",
+    target: { "@type": "EntryPoint", urlTemplate: "https://moondesignz.eu/?q={search_term_string}" },
+    "query-input": "required name=search_term_string",
+  },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://moondesignz.eu/#faq",
+  mainEntity: [
+    { "@type": "Question", name: "Was kostet eine professionelle Website in Frankfurt?", acceptedAnswer: { "@type": "Answer", text: "Die Kosten hängen vom Umfang ab. Eine Landing Page startet ab 800 €, eine komplette Business-Website ab 1.500 €. Im kostenlosen Erstgespräch erhältst du eine transparente Kalkulation – ohne versteckte Kosten." } },
+    { "@type": "Question", name: "Wie lange dauert die Entwicklung meiner Website?", acceptedAnswer: { "@type": "Answer", text: "Eine Landing Page ist in 1–2 Wochen fertig, eine komplexe Website in 3–4 Wochen. KI-gestützte Prozesse machen die Entwicklung deutlich schneller als bei klassischen Agenturen." } },
+    { "@type": "Question", name: "Was bedeutet KI-gestütztes Webdesign?", acceptedAnswer: { "@type": "Answer", text: "KI-Tools werden im Design- und Entwicklungsprozess eingesetzt, um schneller, präziser und kreativer zu arbeiten. Das senkt Kosten und Entwicklungszeit – ohne Abstriche bei Qualität oder Individualität." } },
+    { "@type": "Question", name: "Bietet moondesignz SEO an?", acceptedAnswer: { "@type": "Answer", text: "Ja. Technisches SEO ist in jedes Projekt integriert: Canonical-Tags, Sitemap, robots.txt, strukturierte Daten (JSON-LD), Core Web Vitals, saubere H1-Struktur und interne Verlinkung – standardmäßig in jeder Website." } },
+    { "@type": "Question", name: "Erstellt moondesignz auch Landing Pages?", acceptedAnswer: { "@type": "Answer", text: "Ja. Landing Pages gehören zu den häufigsten Projekten. Sie starten ab 800 € und sind in 1–2 Wochen fertig." } },
+    { "@type": "Question", name: "Kann eine bestehende Website optimiert werden?", acceptedAnswer: { "@type": "Answer", text: "Absolut. moondesignz bietet SEO-Audits, Performance-Optimierungen und UX-Verbesserungen für bestehende Websites an." } },
+    { "@type": "Question", name: "Arbeitet moondesignz nur in Frankfurt?", acceptedAnswer: { "@type": "Answer", text: "Nein. moondesignz ist in Frankfurt am Main ansässig, betreut aber Kunden aus der gesamten Rhein-Main-Region und deutschlandweit digital." } },
+    { "@type": "Question", name: "Gibt es Support nach dem Launch?", acceptedAnswer: { "@type": "Answer", text: "Ja. Jedes Projekt beinhaltet 30 Tage Support nach Launch. Darüber hinaus gibt es monatliche Betreuungspakete auf Wunsch." } },
+  ],
+};
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "ProfessionalService"],
@@ -144,10 +175,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
