@@ -302,12 +302,18 @@ img, video, svg { max-width: 100%; }
   /* CTA: stack text then image */
   .resp-um-cta {
     grid-template-columns: 1fr !important;
+    height: auto !important;
     max-height: none !important;
   }
   .resp-um-cta > div:first-child { padding: 36px 24px 28px !important; }
   .resp-um-cta-img {
     height: 220px !important;
     min-height: 220px !important;
+  }
+  .resp-um-cta-img img {
+    width: 160% !important;
+    height: 122% !important;
+    object-position: center bottom !important;
   }
 }
 

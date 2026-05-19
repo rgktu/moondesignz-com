@@ -185,10 +185,10 @@ export default function UeberMich() {
 
         {/* ── CTA ── */}
         <section style={{ padding: "0 0 96px" }}>
-          <div data-anim="zoom" className="resp-um-cta" style={{ background: "#111", borderRadius: 24, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 320px" }}>
-            <div data-anim="left" style={{ padding: "48px 44px 40px 56px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 10 }}>
-              <p style={{ color: "#555", fontSize: 13, fontWeight: 600, margin: 0 }}>Lass uns reden</p>
-              <h2 style={{ color: "#fff", fontSize: "clamp(20px,3vw,36px)", fontWeight: 800, letterSpacing: -1, margin: 0, lineHeight: 1.15 }}>
+          <div data-anim="zoom" className="resp-um-cta" style={{ background: "#111", borderRadius: 24, overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 320px", height: 310 }}>
+            <div data-anim="left" style={{ padding: "36px 44px 34px 72px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 10 }}>
+              <p style={{ color: "#555", fontSize: 14, fontWeight: 600, margin: 0 }}>Lass uns reden</p>
+              <h2 style={{ color: "#fff", fontSize: "clamp(28px,3.7vw,44px)", fontWeight: 800, letterSpacing: -1.2, margin: 0, lineHeight: 1.08 }}>
                 Bereit für eine Website,<br />die wirklich funktioniert?
               </h2>
               <p style={{ color: "#666", fontSize: 14, margin: 0 }}>20 Minuten Erstgespräch · kostenlos · unverbindlich</p>
@@ -198,11 +198,11 @@ export default function UeberMich() {
                 </Link>
               </div>
             </div>
-            <div data-anim="right" className="resp-um-cta-img" style={{ position: "relative", overflow: "hidden", transitionDelay: "0.1s", display: "flex", alignItems: "flex-start", justifyContent: "center" }}>
+            <div className="resp-um-cta-img" style={{ position: "relative", overflow: "hidden", display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
               <img
                 src="/Frankfurt Webseiten kaufen.png"
                 alt="Website kaufen Frankfurt"
-                style={{ position: "relative", width: "110%", height: "140%", objectFit: "contain", objectPosition: "center -60px", display: "block", filter: "drop-shadow(0 22px 34px rgba(255,255,255,0.28)) drop-shadow(0 18px 34px rgba(0,0,0,0.22))", animationName: "ctaImageFloat", animationDuration: "5.5s", animationTimingFunction: "ease-in-out", animationIterationCount: "infinite" }}
+                style={{ position: "relative", width: "118%", height: "120%", objectFit: "contain", objectPosition: "center bottom", display: "block", filter: "drop-shadow(0 18px 30px rgba(255,255,255,0.22)) drop-shadow(0 18px 34px rgba(0,0,0,0.22))", animation: "none" }}
               />
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(17,17,17,0.55) 0%, transparent 55%)" }} />
             </div>
