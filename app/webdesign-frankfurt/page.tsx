@@ -148,6 +148,38 @@ export default function WebdesignFrankfurtPage() {
           </div>
         </section>
 
+        {/* ── Expert Insight ── */}
+        <section style={{ padding: "0 24px 70px", maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ background: "#fff", borderRadius: 24, padding: "44px 40px", boxShadow: "0 4px 24px rgba(0,0,0,0.06)", border: "1px solid rgba(0,0,0,0.05)" }}>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "#888", textTransform: "uppercase", letterSpacing: 1.2, margin: "0 0 16px" }}>Praxiserfahrung aus Frankfurt</p>
+            <h2 style={{ fontSize: "clamp(22px,3vw,34px)", fontWeight: 800, letterSpacing: -0.8, margin: "0 0 16px", color: "#0a0a0a" }}>
+              Was viele Unternehmenswebsites falsch machen
+            </h2>
+            <p style={{ fontSize: 16, color: "#555", lineHeight: 1.75, margin: "0 0 24px" }}>
+              Nach vielen Gesprächen mit lokalen Unternehmern erkenne ich dieselben Muster: Die Website sieht gut aus, aber die Anfragen bleiben aus. Fast immer liegt es an denselben beheb­baren Problemen.
+            </p>
+            <div style={{ display: "flex", flexDirection: "column", gap: 14, marginBottom: 28 }}>
+              {[
+                ["Keine klare Botschaft", "In den ersten 3 Sekunden muss klar sein: Was biete ich an, für wen, und was soll der Besucher als nächstes tun?"],
+                ["Nicht bei Google gefunden", "Eine schöne Website ohne SEO ist wie ein Laden ohne Schild. Local SEO und technische Optimierung sorgen für Sichtbarkeit."],
+                ["Zu langsam auf dem Smartphone", "65%+ der Besuche kommen mobil. Eine Website, die auf dem Smartphone schlecht funktioniert, verliert die Mehrheit ihrer Besucher."],
+                ["Kein Vertrauen aufgebaut", "Keine Referenzen, kein echtes Gesicht hinter dem Unternehmen, keine Bewertungen – und der Besucher geht zur Konkurrenz."],
+              ].map(([title, desc]) => (
+                <div key={title as string} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
+                  <span style={{ color: "#22c55e", fontWeight: 800, fontSize: 16, flexShrink: 0, marginTop: 2 }}>✓</span>
+                  <div>
+                    <p style={{ margin: "0 0 4px", fontSize: 15, fontWeight: 700, color: "#111" }}>{title as string}</p>
+                    <p style={{ margin: 0, fontSize: 14, color: "#666", lineHeight: 1.65 }}>{desc as string}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <Link href="/blog/fehler-unternehmenswebsites" style={{ fontSize: 14, fontWeight: 700, color: "#111", textDecoration: "none" }}>
+              Die 7 häufigsten Website-Fehler im Detail →
+            </Link>
+          </div>
+        </section>
+
         {/* ── Servicegebiet ── */}
         <section style={{ padding: "0 24px 70px", maxWidth: 860, margin: "0 auto", textAlign: "center" }}>
           <h2 style={{ fontSize: "clamp(22px,3vw,36px)", fontWeight: 800, letterSpacing: -1, margin: "0 0 16px", color: "#0a0a0a" }}>
@@ -175,6 +207,28 @@ export default function WebdesignFrankfurtPage() {
               { label: "Blog: Webdesign-Tipps", href: "/blog" },
             ].map((l) => (
               <Link key={l.href} href={l.href} style={{ background: "#fff", borderRadius: 100, padding: "10px 18px", fontSize: 13, fontWeight: 600, color: "#333", boxShadow: "0 2px 10px rgba(0,0,0,0.06)", textDecoration: "none" }}>{l.label} →</Link>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Blog-Tipps ── */}
+        <section style={{ padding: "0 24px 72px", maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
+            <h2 style={{ fontSize: "clamp(20px,3vw,28px)", fontWeight: 800, letterSpacing: -0.8, margin: 0, color: "#0a0a0a" }}>Wissen aus dem Blog</h2>
+            <Link href="/blog" style={{ fontSize: 14, fontWeight: 700, color: "#111", textDecoration: "none" }}>Alle Artikel →</Link>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+            {[
+              { title: "Warum viele Websites keine Kunden bringen", slug: "warum-websites-keine-kunden-bringen", tag: "Conversion" },
+              { title: "Wie moderne Websites Vertrauen aufbauen", slug: "vertrauen-moderne-websites", tag: "Vertrauen" },
+              { title: "Was kostet eine professionelle Website?", slug: "was-kostet-eine-website", tag: "Preise" },
+            ].map((a) => (
+              <Link key={a.slug} href={`/blog/${a.slug}`} style={{ textDecoration: "none" }}>
+                <div style={{ background: "#fff", borderRadius: 14, padding: "22px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.05)" }}>
+                  <span style={{ background: "#f4f4f4", borderRadius: 100, padding: "3px 10px", fontSize: 11, fontWeight: 700, color: "#666" }}>{a.tag}</span>
+                  <p style={{ margin: "12px 0 0", fontSize: 15, fontWeight: 700, color: "#0a0a0a", lineHeight: 1.4 }}>{a.title}</p>
+                </div>
+              </Link>
             ))}
           </div>
         </section>

@@ -140,9 +140,9 @@ export default function SeoPage() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
             {[
+              { title: "Local SEO Frankfurt: So wirst du bei Google gefunden", slug: "local-seo-frankfurt", tag: "Local SEO" },
               { title: "SEO vs. Google Ads – Was lohnt sich mehr?", slug: "seo-vs-google-ads", tag: "SEO vs. Ads" },
               { title: "Warum langsame Websites Kunden verlieren", slug: "warum-langsame-websites-kunden-verlieren", tag: "Performance" },
-              { title: "Webdesign-Trends 2026: Was wirklich zählt", slug: "webdesign-trends-2026", tag: "Trends" },
             ].map((a) => (
               <Link key={a.slug} href={`/blog/${a.slug}`} style={{ textDecoration: "none" }}>
                 <div style={{ background: "#fff", borderRadius: 14, padding: "22px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.05)" }}>

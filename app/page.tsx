@@ -366,7 +366,7 @@ export default function Home() {
           </h1>
 
           <p data-anim="up" style={{ fontSize: 17, color: "#666", lineHeight: 1.65, maxWidth: 540, margin: "0 auto 44px", transitionDelay: "0.15s" }}>
-            Als Webdesigner und Webentwickler in Frankfurt entwickle ich KI-gestützte Websites und digitale Lösungen für Unternehmen, die online mehr Umsatz bringen sollen – strategisch, messbar und auf Conversion ausgelegt. Wenn du Webdesign Frankfurt suchst, eine Website erstellen lassen möchtest oder günstige Webseiten kaufen willst, bekommst du hier eine moderne Lösung mit klarem Fokus auf Ergebnisse.
+            Ich bin Göktu Sen, Webentwickler aus Frankfurt am Main. Ich baue Websites mit Next.js, die gefunden werden und konvertieren – für lokale Unternehmen, die online mehr erreichen wollen.
           </p>
 
           <div data-anim="up" style={{ display: "flex", gap: 14, justifyContent: "center", alignItems: "center", flexWrap: "wrap", transitionDelay: "0.3s" }}>
@@ -1211,6 +1211,34 @@ export default function Home() {
                 </div>
               )}
             </div>
+          </div>
+        </section>
+
+        {/* ═══════════════════════════════════════
+            BLOG
+        ═══════════════════════════════════════ */}
+        <section style={{ padding: "80px 24px", maxWidth: 1100, margin: "0 auto" }}>
+          <div data-anim="up" style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 40, flexWrap: "wrap", gap: 12 }}>
+            <div>
+              <Pill>Blog</Pill>
+              <h2 style={{ ...h2, marginTop: 14 }}>Wissen, das hilft</h2>
+            </div>
+            <a href="/blog" style={{ fontSize: 14, fontWeight: 700, color: "#111", textDecoration: "none" }}>Alle Artikel →</a>
+          </div>
+          <div className="resp-grid-3" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
+            {[
+              { title: "Warum viele Websites keine Kunden bringen", slug: "warum-websites-keine-kunden-bringen", tag: "Conversion", desc: "Eine schöne Website reicht nicht. Was wirklich entscheidet." },
+              { title: "Die 7 häufigsten Fehler bei Unternehmenswebsites", slug: "fehler-unternehmenswebsites", tag: "Webdesign", desc: "Nach Dutzenden Projekten erkenne ich dieselben Muster." },
+              { title: "Local SEO Frankfurt: Wie du bei Google gefunden wirst", slug: "local-seo-frankfurt", tag: "Local SEO", desc: "Google Business, NAP-Konsistenz und lokale Keywords erklärt." },
+            ].map((a) => (
+              <a key={a.slug} href={`/blog/${a.slug}`} style={{ textDecoration: "none" }}>
+                <div style={{ background: "#fff", borderRadius: 20, padding: "24px", boxShadow: cardShadow, border: "1px solid rgba(0,0,0,0.05)", height: "100%", display: "flex", flexDirection: "column" }}>
+                  <span style={{ background: "#f4f4f4", borderRadius: 100, padding: "4px 12px", fontSize: 11, fontWeight: 700, color: "#666", display: "inline-block", marginBottom: 14 }}>{a.tag}</span>
+                  <p style={{ margin: "0 0 10px", fontSize: 16, fontWeight: 700, color: "#0a0a0a", lineHeight: 1.35 }}>{a.title}</p>
+                  <p style={{ margin: "0 0 0", fontSize: 13, color: "#888", lineHeight: 1.6, flex: 1 }}>{a.desc}</p>
+                </div>
+              </a>
+            ))}
           </div>
         </section>
 

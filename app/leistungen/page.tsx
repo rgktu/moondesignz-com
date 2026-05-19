@@ -205,9 +205,9 @@ export default function LeistungenPage() {
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
             {[
+              { title: "Warum viele Websites keine Kunden bringen", slug: "warum-websites-keine-kunden-bringen", tag: "Conversion" },
+              { title: "Die 7 häufigsten Fehler bei Unternehmenswebsites", slug: "fehler-unternehmenswebsites", tag: "Webdesign" },
               { title: "Was kostet eine professionelle Website?", slug: "was-kostet-eine-website", tag: "Preise" },
-              { title: "SEO vs. Google Ads – Was lohnt sich mehr?", slug: "seo-vs-google-ads", tag: "SEO" },
-              { title: "Warum KI-Webdesign die Branche verändert", slug: "ki-webdesign", tag: "KI" },
             ].map((a) => (
               <Link key={a.slug} href={`/blog/${a.slug}`} style={{ textDecoration: "none" }}>
                 <div style={{ background: "#fff", borderRadius: 14, padding: "22px 24px", boxShadow: "0 2px 12px rgba(0,0,0,0.05)", border: "1px solid rgba(0,0,0,0.05)", height: "100%" }}>
