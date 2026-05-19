@@ -103,7 +103,7 @@ function headerHtml(badgeColor: string, badgeText: string) {
   <tr><td style="background:#ffffff;padding:20px 32px;border-bottom:1px solid #f0f0f0;">
     <table width="100%" cellpadding="0" cellspacing="0"><tr>
       <td><img src="${LOGO}" width="36" height="36" style="border-radius:8px;vertical-align:middle;margin-right:10px;display:inline-block;" /><span style="color:#111;font-size:17px;font-weight:800;letter-spacing:-0.4px;vertical-align:middle;">moondesignz</span></td>
-      <td align="right"><span style="background:${badgeColor};color:#fff;font-size:12px;font-weight:700;padding:6px 16px;border-radius:100px;">${badgeText}</span></td>
+      <td align="right" style="white-space:nowrap;"><span style="background:${badgeColor};color:#fff;font-size:11px;font-weight:700;padding:6px 14px;border-radius:100px;white-space:nowrap;display:inline-block;">${badgeText}</span></td>
     </tr></table>
   </td></tr>`;
 }
