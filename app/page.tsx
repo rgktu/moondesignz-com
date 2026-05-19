@@ -342,7 +342,7 @@ export default function Home() {
                 aria-hidden="true"
                 style={{
                   position: "absolute",
-                  left: "50%", top: "50%",
+                  left: "75%", top: 0,
                   fontSize: "1em",
                   fontWeight: 900,
                   color: "rgba(29, 78, 216, 0.1)",
@@ -354,7 +354,7 @@ export default function Home() {
                   lineHeight: 1,
                   zIndex: 0,
                   animationName: "frankfurtFloat",
-                  animationDuration: "3.5s",
+                  animationDuration: "7s",
                   animationTimingFunction: "ease-in-out",
                   animationIterationCount: "infinite",
                 }}
