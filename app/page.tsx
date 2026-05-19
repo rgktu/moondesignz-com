@@ -294,10 +294,10 @@ export default function Home() {
           {mobileMenuOpen && (
             <div style={{ borderTop: "1px solid rgba(0,0,0,0.07)", padding: "12px 16px 20px", display: "flex", flexDirection: "column", gap: 4 }}>
               {[
-                { label: "Leistungen ansehen", id: "leistungen", href: undefined },
-                { label: "Webdesign Referenzen", id: "portfolio", href: undefined },
-                { label: "Über Göktu Sen", id: undefined, href: "/ueber-mich" },
-                { label: "Kontakt aufnehmen", id: "kontakt", href: undefined },
+                { label: "Leistungen", id: "leistungen", href: undefined },
+                { label: "Referenzen", id: "portfolio", href: undefined },
+                { label: "Über mich", id: undefined, href: "/ueber-mich" },
+                { label: "Kontakt", id: "kontakt", href: undefined },
                 { label: "FAQ", id: "faq", href: undefined },
               ].map((item) => (
                 <a key={item.label}
