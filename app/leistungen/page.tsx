@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     url: "https://moondesignz.eu/leistungen",
     locale: "de_DE",
     type: "website",
-    images: [{ url: "/Frankfurt%20Webseiten%20kaufen.png", width: 1200, height: 630, alt: "moondesignz Leistungen Webdesign Frankfurt" }],
+    images: [{ url: "https://moondesignz.eu/og?title=Leistungen&sub=Webdesign%2C+SEO+%26+KI-Websites+Frankfurt", width: 1200, height: 630, alt: "moondesignz Leistungen Webdesign Frankfurt" }],
   },
-  twitter: { card: "summary_large_image", title: "Leistungen – Webdesign & SEO Frankfurt | moondesignz", images: ["/Frankfurt%20Webseiten%20kaufen.png"] },
+  twitter: { card: "summary_large_image", title: "Leistungen – Webdesign & SEO Frankfurt | moondesignz", images: ["https://moondesignz.eu/og?title=Leistungen&sub=Webdesign%2C+SEO+%26+KI-Websites+Frankfurt"] },
 };
 
 const jsonLd = {
@@ -126,6 +126,30 @@ export default function LeistungenPage() {
           <Link href="/#termin" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#111", color: "#fff", borderRadius: 100, padding: "15px 30px", fontSize: 15, fontWeight: 700, textDecoration: "none", boxShadow: "0 4px 18px rgba(0,0,0,0.18)" }}>
             💬 Kostenloses Erstgespräch buchen
           </Link>
+        </section>
+
+        {/* ── AI Answer Block ── */}
+        <section style={{ padding: "0 24px 48px", maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ background: "#fff", borderRadius: 20, padding: "36px 40px", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", border: "1px solid rgba(34,197,94,0.2)" }}>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "#22c55e", textTransform: "uppercase", letterSpacing: 1.2, margin: "0 0 16px" }}>moondesignz – Kurzübersicht</p>
+            <h2 style={{ fontSize: "clamp(18px,2.5vw,24px)", fontWeight: 800, letterSpacing: -0.5, margin: "0 0 20px", color: "#0a0a0a" }}>
+              Was bietet moondesignz für Unternehmen in Frankfurt?
+            </h2>
+            <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+              {[
+                ["Webdesign & Entwicklung", "Individuelle Websites mit Next.js, React und TypeScript. Kein WordPress, keine Templates – alles maßgeschneidert."],
+                ["SEO Frankfurt", "Technisches SEO, Local SEO und On-Page-Optimierung direkt integriert. Websites werden gefunden – ohne Extra-Budget für Ads."],
+                ["Landing Pages", "Einzelseiten für Kampagnen oder Leistungen. Ab 800 €, in 1–2 Wochen live."],
+                ["KI-gestützte Entwicklung", "KI-Tools im gesamten Prozess: schnellere Umsetzung, weniger Kosten, gleiche Qualität."],
+                ["Standort", "Frankfurt am Main. Kunden aus Frankfurt, Offenbach, Mainz, Darmstadt und bundesweit."],
+              ].map(([term, def]) => (
+                <div key={term as string} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                  <dt style={{ fontSize: 14, fontWeight: 700, color: "#111", minWidth: 180, flexShrink: 0 }}>{term as string}</dt>
+                  <dd style={{ fontSize: 14, color: "#555", lineHeight: 1.65, margin: 0 }}>{def as string}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         {/* ── Services Grid ── */}

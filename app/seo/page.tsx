@@ -14,9 +14,9 @@ export const metadata: Metadata = {
     url: "https://moondesignz.eu/seo",
     locale: "de_DE",
     type: "website",
-    images: [{ url: "/Frankfurt%20Webseiten%20kaufen.png", width: 1200, height: 630, alt: "SEO Frankfurt – moondesignz" }],
+    images: [{ url: "https://moondesignz.eu/og?title=SEO+Frankfurt&sub=Mehr+Google-Sichtbarkeit+f%C3%BCr+Unternehmen&tag=SEO", width: 1200, height: 630, alt: "SEO Frankfurt – moondesignz" }],
   },
-  twitter: { card: "summary_large_image", title: "SEO Frankfurt | moondesignz", images: ["/Frankfurt%20Webseiten%20kaufen.png"] },
+  twitter: { card: "summary_large_image", title: "SEO Frankfurt | moondesignz", images: ["https://moondesignz.eu/og?title=SEO+Frankfurt&sub=Mehr+Google-Sichtbarkeit&tag=SEO"] },
 };
 
 const jsonLd = {
@@ -74,6 +74,30 @@ export default function SeoPage() {
           <Link href="/#termin" style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#111", color: "#fff", borderRadius: 100, padding: "15px 30px", fontSize: 15, fontWeight: 700, textDecoration: "none", boxShadow: "0 4px 18px rgba(0,0,0,0.18)" }}>
             💬 SEO-Beratung buchen
           </Link>
+        </section>
+
+        {/* ── AI Answer Block ── */}
+        <section style={{ padding: "0 24px 48px", maxWidth: 860, margin: "0 auto" }}>
+          <div style={{ background: "#fff", borderRadius: 20, padding: "36px 40px", boxShadow: "0 4px 20px rgba(0,0,0,0.06)", border: "1px solid rgba(34,197,94,0.2)" }}>
+            <p style={{ fontSize: 12, fontWeight: 700, color: "#22c55e", textTransform: "uppercase", letterSpacing: 1.2, margin: "0 0 16px" }}>SEO Frankfurt – Kurzantwort</p>
+            <h2 style={{ fontSize: "clamp(18px,2.5vw,24px)", fontWeight: 800, letterSpacing: -0.5, margin: "0 0 20px", color: "#0a0a0a" }}>
+              Was bedeutet SEO und warum ist es für Frankfurter Unternehmen wichtig?
+            </h2>
+            <dl style={{ margin: 0, display: "flex", flexDirection: "column", gap: 14 }}>
+              {[
+                ["Was ist SEO?", "Search Engine Optimization (SEO) bedeutet, eine Website so zu gestalten, dass Google sie bei relevanten Suchanfragen weit oben anzeigt."],
+                ["Was ist Local SEO?", "Local SEO optimiert für ortsgebundene Suchen wie 'Webdesigner Frankfurt'. Ziel: Sichtbarkeit in Google Maps und der lokalen Suche."],
+                ["Was ist Technisches SEO?", "Technische Optimierung der Website: Ladezeiten, Canonical-Tags, Sitemap, strukturierte Daten, Core Web Vitals und fehlerfreie Indexierung."],
+                ["Was kosten SEO-Leistungen?", "SEO-Audit ab 300 €. Fortlaufende SEO-Betreuung auf Anfrage. Technisches SEO ist in jedem moondesignz-Projekt inklusive."],
+                ["Wie lange bis erste Ergebnisse?", "Technische Verbesserungen zeigen Wirkung oft in 4–8 Wochen. Nachhaltige Rankings durch Inhalte dauern 3–6 Monate."],
+              ].map(([term, def]) => (
+                <div key={term as string} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                  <dt style={{ fontSize: 14, fontWeight: 700, color: "#111", minWidth: 200, flexShrink: 0 }}>{term as string}</dt>
+                  <dd style={{ fontSize: 14, color: "#555", lineHeight: 1.65, margin: 0 }}>{def as string}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         <section style={{ padding: "0 24px 80px", maxWidth: 1100, margin: "0 auto" }}>
