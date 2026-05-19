@@ -13,10 +13,12 @@ const WORDS = [
   { icon: "🔍", w: "SEO",        color: "#00dc3c", x: 5,  delay: 0,  dur: 80, sz: 11, xDur: 55, yDur: 80, radar: true },
   { icon: "🎯", w: "Conversion", color: "#6366f1", x: 16, delay: 27, dur: 76, sz: 10, xDur: 80, yDur: 58 },
   { icon: "🎨", w: "Branding",   color: "#f43f5e", x: 26, delay: 54, dur: 83, sz: 10, xDur: 88, yDur: 63 },
+  { icon: "⚡", w: "Speed",      color: "#0ea5e9", x: 35, delay: 18, dur: 79, sz: 10, xDur: 74, yDur: 66 },
   /* right */
   { icon: "👥", w: "Leads",       color: "#ec4899", x: 70, delay: 14, dur: 78, sz: 11, xDur: 58, yDur: 78 },
   { icon: "🚀", w: "Traffic",     color: "#8b5cf6", x: 81, delay: 41, dur: 81, sz: 10, xDur: 62, yDur: 86 },
   { icon: "🏆", w: "Performance", color: "#10b981", x: 90, delay: 67, dur: 77, sz: 10, xDur: 78, yDur: 56 },
+  { icon: "📈", w: "Umsatz",      color: "#f59e0b", x: 62, delay: 52, dur: 82, sz: 10, xDur: 68, yDur: 76 },
 ];
 
 /* Simple calendar data for May 2026 (May 1 = Friday) */
