@@ -337,7 +337,7 @@ export default function Home() {
           </div>
 
           <h1 data-anim="up" style={{ fontSize: "clamp(38px,6vw,72px)", fontWeight: 800, lineHeight: 1.06, letterSpacing: -2.5, margin: "0 0 24px", color: "#0a0a0a" }}>
-            Webdesign{" "}
+            <span style={{ whiteSpace: "nowrap" }}>Webdesign{" "}
             <span style={{ position: "relative", display: "inline-block" }}>
               <span
                 aria-hidden="true"
@@ -362,7 +362,7 @@ export default function Home() {
               >069</span>
               <span style={{ position: "relative", zIndex: 1 }}>Frankfurt</span>
             </span>
-            {" –"}<br />KI-gestützte Websites,<br />die Umsatz bringen
+            {" –"}</span><br />KI-gestützte Websites,<br />die Umsatz bringen
           </h1>
 
           <p data-anim="up" style={{ fontSize: 17, color: "#666", lineHeight: 1.65, maxWidth: 540, margin: "0 auto 44px", transitionDelay: "0.15s" }}>
