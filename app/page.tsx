@@ -939,7 +939,7 @@ export default function Home() {
                 </div>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 24 }}>
-                <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#1a73e8", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 800, fontSize: 14, flexShrink: 0 }}>A</div>
+                <div style={{ width: 36, height: 36, borderRadius: "50%", background: "#2d6a4f", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 800, fontSize: 14, flexShrink: 0 }}>A</div>
                 <div>
                   <p style={{ margin: 0, fontWeight: 700, fontSize: 13, color: "#111" }}>Alex Petrov</p>
                   <p style={{ margin: 0, fontSize: 11, color: "#aaa" }}>2 Rezensionen · vor 9 Monaten</p>
