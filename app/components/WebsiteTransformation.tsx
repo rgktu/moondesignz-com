@@ -1327,6 +1327,7 @@ const cardShadow = "0 4px 20px rgba(0,0,0,0.06)";
 const h2style: React.CSSProperties = {
   fontSize: "clamp(26px,4vw,48px)", fontWeight: 800, letterSpacing: -1.5, margin: 0, color: "#0a0a0a",
 };
+const TRANSFORMATION_DISABLED = true;
 
 export default function WebsiteTransformation() {
   const [phase, setPhase] = useState<Phase>("idle");
@@ -1372,6 +1373,7 @@ export default function WebsiteTransformation() {
   const domain = url ? extractDomain(url) : "";
 
   const startAnalysis = useCallback(async () => {
+    if (TRANSFORMATION_DISABLED) return;
     if (!isValidUrl(inputUrl)) {
       setUrlError("Bitte eine gültige URL eingeben – z.B. beispiel.de");
       return;
@@ -1476,7 +1478,7 @@ export default function WebsiteTransformation() {
           </h2>
           {phase === "idle" && (
             <p style={{ fontSize: 17, color: "#666", lineHeight: 1.65, maxWidth: 480, margin: "16px auto 0" }}>
-              Gib deine URL ein – wir analysieren deine Website, erkennen die Branche und zeigen dir ein individuelles Redesign auf Basis deiner echten Inhalte.
+              Dieses Tool wird gerade überarbeitet. Bald kannst du hier deine URL eingeben und ein individuelles Redesign-Mockup auf Basis deiner echten Website sehen.
             </p>
           )}
         </div>
@@ -1496,25 +1498,27 @@ export default function WebsiteTransformation() {
               <span style={{ color: "#bbb", fontSize: 16, flexShrink: 0 }}>🌐</span>
               <input
                 type="url"
-                placeholder="z.B. deinebusiness.de oder https://example.com"
+                placeholder="Website-Transformation ist bald verfügbar"
                 value={inputUrl}
                 onChange={e => { setInputUrl(e.target.value); setUrlError(""); }}
                 onKeyDown={e => e.key === "Enter" && startAnalysis()}
+                disabled={TRANSFORMATION_DISABLED}
                 style={{ flex: 1, background: "transparent", border: "none", outline: "none", color: "#111", fontSize: 15, fontFamily: "inherit", padding: "11px 0" }}
                 autoComplete="url"
               />
               <button
                 onClick={startAnalysis}
-                style={btnPrimary}
+                disabled={TRANSFORMATION_DISABLED}
+                style={{ ...btnPrimary, opacity: TRANSFORMATION_DISABLED ? 0.55 : 1, cursor: TRANSFORMATION_DISABLED ? "not-allowed" : "pointer" }}
                 onMouseEnter={e => e.currentTarget.style.opacity = "0.82"}
-                onMouseLeave={e => e.currentTarget.style.opacity = "1"}
+                onMouseLeave={e => e.currentTarget.style.opacity = TRANSFORMATION_DISABLED ? "0.55" : "1"}
               >
-                Analysieren →
+                In Bearbeitung
               </button>
             </div>
             {urlError && <p style={{ color: "#ef4444", fontSize: 13, margin: 0, paddingLeft: 4 }}>{urlError}</p>}
-            <p style={{ color: "#bbb", fontSize: 12, textAlign: "center", margin: 0 }}>
-              100 % kostenlos · Keine Anmeldung · Echte Inhalte, individuelles Design
+            <p style={{ color: "#888", fontSize: 12, textAlign: "center", margin: 0 }}>
+              In Bearbeitung · Diese Funktion ist aktuell deaktiviert
             </p>
           </div>
         )}
