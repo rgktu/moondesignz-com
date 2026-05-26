@@ -355,6 +355,23 @@ a:focus-visible, button:focus-visible {
   }
 }
 
+/* ── spinner used by WebsiteTransformation ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── WebsiteTransformation device layout ── */
+.wt-phone   { display: block; }
+.wt-tablet  { display: block; }
+.wt-devices { flex-wrap: nowrap; }
+
+@media (max-width: 900px) {
+  .wt-phone  { display: none !important; }
+  .wt-tablet { display: none !important; }
+  .wt-devices { justify-content: center !important; }
+}
+
 @media (max-width: 520px) {
   /* 4-col → 1-col on very small screens */
   .resp-grid-4 { grid-template-columns: 1fr !important; }

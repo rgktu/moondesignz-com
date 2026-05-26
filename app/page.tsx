@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import SiteFooter from "./components/SiteFooter";
 import CookieNotice from "./CookieNotice";
+import WebsiteTransformation from "./components/WebsiteTransformation";
 
 /* ─────────────────────────────────────────────
    Falling keyword data  (icon + label + color)
@@ -378,6 +379,11 @@ export default function Home() {
             <p style={{ fontSize: 12, color: "#aaa", margin: 0 }}>100 % kostenlos und unverbindlich</p>
           </div>
         </section>
+
+        {/* ═══════════════════════════════════════
+            WEBSITE TRANSFORMATION
+        ═══════════════════════════════════════ */}
+        <WebsiteTransformation />
 
         {/* ═══════════════════════════════════════
             PROBLEMS
