@@ -31,6 +31,22 @@ interface IndustryProfile {
   trust: string[];
 }
 
+/** Personalized profile built from real site data + profile defaults */
+interface RealProfile {
+  brandName: string;
+  navLinks: string[];
+  heroCta: string;
+  heroHeadline: string[];  // pre-split lines
+  heroSub: string;
+  services: string[];
+  trust: string[];
+  phone: string;
+  location: string;
+  colors: Colors;
+  label: string;
+  direction: string;
+}
+
 interface SiteData {
   success: boolean;
   domain: string;
@@ -39,10 +55,19 @@ interface SiteData {
   h1?: string;
   bodyText?: string;
   error?: string;
+  // Enriched fields from enhanced API route
+  brandName?: string;
+  allHeadings?: string[];
+  navLinks?: string[];
+  ctaTexts?: string[];
+  phoneNumber?: string;
+  themeColor?: string;
+  schemaType?: string;
+  location?: string;
 }
 
 /* ═══════════════════════════════════════════════════════
-   INDUSTRY PROFILES
+   INDUSTRY PROFILES  (fallbacks — real data takes priority)
 ═══════════════════════════════════════════════════════ */
 const PROFILES: Record<IndustryKey, IndustryProfile> = {
   restaurant: {
@@ -98,7 +123,7 @@ const PROFILES: Record<IndustryKey, IndustryProfile> = {
   },
 
   handwerk: {
-    label: "Handwerk & Bau",
+    label: "Handwerk & Service",
     direction: "Lokal, zuverlässig, vertrauensbildend",
     problems: [
       "Keine sofortige Kontaktmöglichkeit – Kunden rufen die Konkurrenz an",
@@ -333,32 +358,183 @@ const PROFILES: Record<IndustryKey, IndustryProfile> = {
 };
 
 /* ═══════════════════════════════════════════════════════
-   KEYWORD DETECTION
+   KEYWORD DETECTION  (enriched with schema.org + more kws)
 ═══════════════════════════════════════════════════════ */
+const SCHEMA_MAP: Record<string, IndustryKey> = {
+  Restaurant: "restaurant", FoodEstablishment: "restaurant", Bakery: "restaurant",
+  Cafe: "restaurant", BarOrPub: "restaurant", FastFoodRestaurant: "restaurant",
+  CafeOrCoffeeShop: "restaurant", IceCreamShop: "restaurant",
+  RealEstateAgent: "immobilien", RealEstateListing: "immobilien",
+  HomeAndConstructionBusiness: "handwerk", Plumber: "handwerk",
+  Electrician: "handwerk", GeneralContractor: "handwerk", Locksmith: "handwerk",
+  HVACBusiness: "handwerk", RoofingContractor: "handwerk", AutoRepair: "handwerk",
+  AutomotiveBusiness: "handwerk",
+  ExerciseGym: "fitness", SportsActivityLocation: "fitness", SportsClub: "fitness",
+  BeautySalon: "beauty", DaySpa: "beauty", HairSalon: "beauty", NailSalon: "beauty",
+  HealthAndBeautyBusiness: "beauty",
+  Attorney: "kanzlei", LegalService: "kanzlei", Notary: "kanzlei",
+  AccountingService: "kanzlei",
+  Physician: "medizin", MedicalClinic: "medizin", Hospital: "medizin",
+  Dentist: "medizin", MedicalBusiness: "medizin", Pharmacy: "medizin",
+  Physiotherapist: "medizin", Optician: "medizin",
+  Store: "ecommerce", OnlineStore: "ecommerce",
+};
+
 const KEYWORDS: Record<IndustryKey, string[]> = {
-  restaurant: ["restaurant","café","cafe","bistro","speisekarte","essen","küche","food","gastro","pizzeria","steakhouse","sushi","menu","gastronomie","wirtshaus","grill","wein","brunch","dinner","mittagstisch","reservierung","lokal","kneipe"],
-  immobilien: ["immobilien","makler","wohnung","haus","apartment","miete","kauf","property","neubau","grundstück","eigentum","mietobjekt","kaufobjekt","expose","quadratmeter","mieten","kaufen"],
-  handwerk: ["handwerk","maler","elektriker","klempner","dachdecker","tischler","montage","reparatur","installation","heizung","sanitär","zimmermann","fliesenleger","meister","betrieb","renovierung","umbau","bau","schlüsseldienst"],
-  fitness: ["fitness","sport","training","gym","personal trainer","crossfit","yoga","pilates","kraft","bootcamp","aerobic","ausdauer","mitgliedschaft","studio","muskeln","muskelaufbau"],
-  beauty: ["beauty","kosmetik","friseur","salon","nails","massage","spa","wellness","haare","wimpern","permanent","make-up","schönheit","pflege","gesichtsbehandlung","pediküre","maniküre"],
-  kanzlei: ["rechtsanwalt","kanzlei","anwalt","recht","law","legal","steuerberater","notar","fachanwalt","rechtsbeistand","jurist","mandant","klage","vertrag"],
-  medizin: ["arzt","praxis","klinik","zahnarzt","therapie","physiotherapie","heilpraktiker","medizin","behandlung","patient","krankenhaus","chirurgie","hausarzt","facharzt","rezept","vorsorge"],
-  ecommerce: ["shop","kaufen","produkt","warenkorb","bestellen","store","versand","kollektion","sale","rabatt","preis","angebot","lieferung","artikel"],
-  creative: ["agentur","design","portfolio","kreativ","fotograf","videograf","artdirector","grafiker","branding","illustration","photography","film","werbeagentur","media"],
-  coaching: ["coach","coaching","beratung","consulting","seminar","speaker","mentor","entwicklung","persönlichkeit","karriere","lebensberatung","business coaching","mastermind"],
-  corporate: ["solutions","gmbh","ag","unternehmensberatung","holding","group","services","b2b","enterprise","management","strategie","consulting"],
+  restaurant: ["restaurant","café","cafe","bistro","speisekarte","essen","küche","food","gastro","pizzeria","steakhouse","sushi","menu","gastronomie","wirtshaus","grill","wein","brunch","dinner","mittagstisch","reservierung","lokal","kneipe","bäckerei","konditorei","catering","takeaway","delivery","lieferservice"],
+  immobilien: ["immobilien","makler","wohnung","haus","apartment","miete","kauf","property","neubau","grundstück","eigentum","mietobjekt","kaufobjekt","expose","quadratmeter","mieten","kaufen","vermietung","vermieten","baufinanzierung","immobilienberatung"],
+  handwerk: ["handwerk","maler","elektriker","klempner","dachdecker","tischler","montage","reparatur","installation","heizung","sanitär","zimmermann","fliesenleger","meister","betrieb","renovierung","umbau","bau","schlüsseldienst","kfz","autowerkstatt","werkstatt","fahrzeug","reifenwechsel","inspektion","karosserie","lackierung","wartung","serviceintervall","mechaniker","autoreparatur","klimaanlage","hauptuntersuchung","hu","au"],
+  fitness: ["fitness","sport","training","gym","personal trainer","crossfit","yoga","pilates","kraft","bootcamp","aerobic","ausdauer","mitgliedschaft","studio","muskeln","muskelaufbau","kampfsport","boxen","schwimmen","klettern","laufen","marathon","triathlon"],
+  beauty: ["beauty","kosmetik","friseur","salon","nails","massage","spa","wellness","haare","wimpern","permanent","make-up","schönheit","pflege","gesichtsbehandlung","pediküre","maniküre","sugaring","waxing","microblading","lashes","hautpflege"],
+  kanzlei: ["rechtsanwalt","kanzlei","anwalt","recht","law","legal","steuerberater","notar","fachanwalt","rechtsbeistand","jurist","mandant","klage","vertrag","steuern","buchführung","jahresabschluss","steuerberatung","wirtschaftsprüfer","insolvenz"],
+  medizin: ["arzt","praxis","klinik","zahnarzt","therapie","physiotherapie","heilpraktiker","medizin","behandlung","patient","krankenhaus","chirurgie","hausarzt","facharzt","rezept","vorsorge","orthopädie","pädiatrie","gynäkologie","dermatologie","neurologie","kardiologie","ernährungsberatung","ergotherapie","logopädie","apotheke","optiker"],
+  ecommerce: ["shop","kaufen","produkt","warenkorb","bestellen","store","versand","kollektion","sale","rabatt","preis","angebot","lieferung","artikel","onlineshop","mode","kleidung","schuhe","elektronik","möbel","spielzeug","kosmetikshop","boutique"],
+  creative: ["agentur","design","portfolio","kreativ","fotograf","videograf","artdirector","grafiker","branding","illustration","photography","film","werbeagentur","media","content creator","influencer","webdesign","ui","ux","motion","animation"],
+  coaching: ["coach","coaching","beratung","consulting","seminar","speaker","mentor","entwicklung","persönlichkeit","karriere","lebensberatung","business coaching","mastermind","online kurs","e-learning","webinar","ausbildung","zertifizierung","hypnose","nlp"],
+  corporate: ["solutions","gmbh","ag","unternehmensberatung","holding","group","services","b2b","enterprise","management","strategie","consulting","softwareentwicklung","it-dienstleistungen","logistik","pharma","industrie","engineering"],
 };
 
 function detectIndustry(data: SiteData): IndustryKey {
-  const haystack = [data.domain, data.title ?? "", data.description ?? "", data.bodyText ?? ""].join(" ").toLowerCase();
+  // Schema.org type has highest confidence
+  if (data.schemaType && SCHEMA_MAP[data.schemaType]) {
+    return SCHEMA_MAP[data.schemaType];
+  }
+
+  const haystack = [
+    data.domain,
+    data.title ?? "",
+    data.description ?? "",
+    data.bodyText ?? "",
+    (data.allHeadings ?? []).join(" "),
+    (data.navLinks ?? []).join(" "),
+  ].join(" ").toLowerCase();
+
   const scores: Partial<Record<IndustryKey, number>> = {};
   for (const [ind, kws] of Object.entries(KEYWORDS) as [IndustryKey, string[]][]) {
     let s = 0;
-    for (const kw of kws) if (haystack.includes(kw)) s += kw.length > 6 ? 3 : 1;
+    for (const kw of kws) {
+      if (haystack.includes(kw)) s += kw.length > 6 ? 3 : 1;
+    }
     if (s > 0) scores[ind] = s;
   }
   const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
   return (sorted[0]?.[0] as IndustryKey) ?? "corporate";
+}
+
+/* ═══════════════════════════════════════════════════════
+   PERSONALIZATION ENGINE
+═══════════════════════════════════════════════════════ */
+const SERVICE_STOPWORDS = /^(kontakt|über|about|home|willkommen|welcome|impressum|datenschutz|agb|faq|news|blog|team|galerie|gallery|referenzen|portfolio|karriere|jobs|presse|partner|bewertung|erfahrung|startseite|navigation|footer|copyright|sitemap|cookie|akzeptieren|ablehnen|mehr erfahren|read more|hier klicken|anmelden|login|logout|suche|search|sprache|language|öffnungszeiten|opening hours|anfahrt|wegbeschreibung|kontaktformular|schreib uns|schreiben sie|direkt kontakt|menü|menu|home|lesen sie|lesen|alle|unsere|ihr|ihre)$/i;
+
+function extractServicesFromHeadings(headings: string[]): string[] {
+  return headings
+    .filter(h => !SERVICE_STOPWORDS.test(h.trim()))
+    .filter(h => h.length >= 4 && h.length <= 52)
+    .filter(h => !/^\d/.test(h))
+    .filter(h => !/(https?|www\.|\.de|\.com)/i.test(h))
+    .slice(0, 4);
+}
+
+function applyThemeColor(colors: Colors, themeColor: string): Colors {
+  if (!themeColor || !/^#[0-9a-fA-F]{6}$/.test(themeColor)) return colors;
+  // Check saturation — skip near-white, near-black, and gray tones
+  const r = parseInt(themeColor.slice(1, 3), 16);
+  const g = parseInt(themeColor.slice(3, 5), 16);
+  const b = parseInt(themeColor.slice(5, 7), 16);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  const saturation = max - min;
+  const lightness = (max + min) / 2;
+  if (saturation < 35 || lightness > 220 || lightness < 20) return colors;
+  return {
+    ...colors,
+    accent: themeColor,
+    accentSoft: themeColor + "18",
+    cardBorder: themeColor + "28",
+  };
+}
+
+function buildRealProfile(data: SiteData, industry: IndustryKey): RealProfile {
+  const base = PROFILES[industry];
+
+  // Brand name: API-extracted > domain-based
+  const rawBrand = (data.brandName || "").trim();
+  const brandName = rawBrand.length >= 2 && rawBrand.length <= 60
+    ? rawBrand
+    : extractBrand(data.domain);
+
+  // Nav links: use real if ≥ 3 clean ones
+  const realNav = (data.navLinks ?? []).filter(l =>
+    l.length >= 2 && l.length <= 26 &&
+    !/^(javascript|http|#|\s)/i.test(l) &&
+    !/(impressum|datenschutz|agb|cookie)/i.test(l)
+  );
+  const navLinks = realNav.length >= 3 ? realNav.slice(0, 6) : base.navLinks;
+
+  // CTA text: first real button text that isn't cookie/close noise
+  const cleanCta = (data.ctaTexts ?? []).find(t =>
+    t.length >= 4 && t.length <= 34 &&
+    !/(cookie|akzeptier|schließ|close|ablehnen|agree|×|alle|ablehnen|nein)/i.test(t)
+  );
+  const heroCta = cleanCta || base.heroCta;
+
+  // Services from real headings
+  const realServices = extractServicesFromHeadings(data.allHeadings ?? []);
+  const services = realServices.length >= 2 ? realServices : base.services;
+
+  // Hero sub: use real meta description if it's useful
+  const realDesc = (data.description ?? "").trim();
+  const heroSub = realDesc.length >= 30 && realDesc.length <= 180
+    ? realDesc
+    : base.heroSub;
+
+  // Hero headline always uses real brand name
+  const heroHeadline = base.heroHeadline(brandName).split("\n");
+
+  // Colors: apply theme-color override if meaningful
+  const colors = applyThemeColor(base.colors, data.themeColor ?? "");
+
+  return {
+    brandName,
+    navLinks,
+    heroCta,
+    heroHeadline,
+    heroSub,
+    services,
+    trust: base.trust,
+    phone: data.phoneNumber ?? "",
+    location: data.location ?? "",
+    colors,
+    label: base.label,
+    direction: base.direction,
+  };
+}
+
+function detectSpecificProblems(data: SiteData, industry: IndustryKey): [string, string] {
+  const base = PROFILES[industry];
+  const variant = hashStr(data.domain) % 3;
+
+  // Detect actual problems from missing signals
+  const hasPhone = !!(data.phoneNumber);
+  const hasCta = (data.ctaTexts ?? []).filter(t =>
+    !/(cookie|akzeptier|schließ|close|ablehnen)/i.test(t)
+  ).length > 0;
+  const hasNav = (data.navLinks ?? []).length >= 3;
+  const hasDesc = (data.description ?? "").length > 20;
+
+  const localIndustries: IndustryKey[] = ["handwerk", "restaurant", "medizin", "beauty", "kanzlei"];
+
+  let problem = base.problems[variant];
+  if (!hasPhone && localIndustries.includes(industry)) {
+    problem = "Keine Telefonnummer prominent sichtbar – Kunden wählen stattdessen die Konkurrenz";
+  } else if (!hasCta) {
+    problem = "Kein klarer Handlungsaufruf – Besucher wissen nicht, was sie als Nächstes tun sollen";
+  } else if (!hasNav) {
+    problem = "Unklare Navigation – Besucher finden sich auf der Seite nicht zurecht";
+  } else if (!hasDesc) {
+    problem = "Keine Meta-Beschreibung – schlechte Auffindbarkeit in Google-Suchergebnissen";
+  }
+
+  return [problem, base.potentials[variant]];
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -378,13 +554,29 @@ function extractDomain(url: string): string {
 }
 
 function extractBrand(domain: string): string {
-  const n = domain.split(".")[0];
-  return n.charAt(0).toUpperCase() + n.slice(1);
+  const raw = domain.split(".")[0].replace(/[-_]/g, " ");
+  return raw.split(" ").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 }
 
 function isValidUrl(url: string): boolean {
   const clean = url.trim().replace(/^https?:\/\//, "").replace(/^www\./, "");
   return /^[\w-]+(\.[\w-]+)+/.test(clean);
+}
+
+function locBadge(industry: IndustryKey, loc: string): string {
+  const city = loc || "Frankfurt";
+  switch (industry) {
+    case "restaurant":   return `Täglich geöffnet · ${city}`;
+    case "kanzlei":      return `Kanzlei · ${city}`;
+    case "handwerk":     return `Meisterbetrieb · ${city} & Umgebung`;
+    case "medizin":      return `Kassen- & Privatpatienten · ${city}`;
+    case "immobilien":   return `Ihr Makler in ${city} & Region`;
+    case "fitness":      return `${city} – dein Studio`;
+    case "beauty":       return `Beauty & Wellness · ${city}`;
+    case "coaching":     return `Persönliches Coaching · ${city}`;
+    case "corporate":    return `Ihr Partner für nachhaltiges Wachstum · ${city}`;
+    default:             return city;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -439,69 +631,48 @@ function PhoneFrame({ cW, cH, children }: { cW: number; cH: number; children: Re
 }
 
 /* ═══════════════════════════════════════════════════════
-   MOCKUP TEMPLATES  (1440 × 900, full-size)
+   MOCKUP TEMPLATES  (1440 × 900 — personalized)
 ═══════════════════════════════════════════════════════ */
 
-/* ── shared nav row ── */
-function MockupNav({ c, brand, cta }: { c: Colors; brand: string; cta: string; navLinks: string[] }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "24px 72px", background: c.navBg, borderBottom: `1px solid ${c.divider}`, position: "relative", zIndex: 10 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-        <div style={{ width: 32, height: 32, borderRadius: 8, background: c.accent }} />
-        <span style={{ color: c.heroText, fontWeight: 800, fontSize: 18, letterSpacing: -0.5 }}>{brand}</span>
-      </div>
-      <div style={{ display: "flex", gap: 32 }}>
-        {["Leistungen", "Über uns", "Portfolio", "Kontakt"].map(l => (
-          <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>
-        ))}
-      </div>
-      <div style={{ background: c.accent, color: "#fff", borderRadius: 100, padding: "10px 22px", fontSize: 14, fontWeight: 700 }}>{cta}</div>
-    </div>
-  );
-}
-
 /* ── THEME A: Dark Luxury (restaurant, kanzlei) ── */
-function DarkLuxuryMockup({ industry, brand, profile }: { industry: IndustryKey; brand: string; profile: IndustryProfile }) {
-  const c = profile.colors;
+function DarkLuxuryMockup({ industry, rp }: { industry: IndustryKey; rp: RealProfile }) {
+  const c = rp.colors;
   const isRestaurant = industry === "restaurant";
-  const lines = profile.heroHeadline(brand).split("\n");
+  const badge = locBadge(industry, rp.location);
 
   return (
     <div style={{ width: 1440, height: 900, background: c.pageBg, fontFamily: "-apple-system,sans-serif", overflow: "hidden", position: "relative", userSelect: "none" }}>
       <div style={{ position: "absolute", top: -120, left: "50%", transform: "translateX(-50%)", width: 800, height: 600, background: `radial-gradient(ellipse, ${c.accent}18 0%, transparent 65%)`, pointerEvents: "none" }} />
 
-      {/* Nav */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "24px 72px", borderBottom: `1px solid ${c.divider}`, position: "relative", zIndex: 10 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ width: 32, height: 32, borderRadius: 8, background: `linear-gradient(135deg, ${c.accent}, ${c.accent}99)`, boxShadow: `0 4px 14px ${c.accent}44` }} />
-          <span style={{ color: c.heroText, fontWeight: 800, fontSize: 18 }}>{brand}</span>
+          <span style={{ color: c.heroText, fontWeight: 800, fontSize: 18 }}>{rp.brandName}</span>
         </div>
-        <div style={{ display: "flex", gap: 32 }}>
-          {profile.navLinks.map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
+        <div style={{ display: "flex", gap: 28 }}>
+          {rp.navLinks.slice(0, 4).map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
         </div>
-        <div style={{ background: c.accent, color: "#fff", borderRadius: 100, padding: "11px 26px", fontSize: 14, fontWeight: 700, boxShadow: `0 4px 18px ${c.accent}44` }}>{profile.heroCta}</div>
+        <div style={{ background: c.accent, color: "#fff", borderRadius: 100, padding: "11px 26px", fontSize: 14, fontWeight: 700, boxShadow: `0 4px 18px ${c.accent}44` }}>{rp.heroCta}</div>
       </div>
 
-      {/* Hero */}
       <div style={{ display: "flex", gap: 56, padding: "60px 72px 44px", position: "relative", zIndex: 5 }}>
         <div style={{ flex: 1 }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 7, marginBottom: 22, background: c.accentSoft, border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "7px 16px" }}>
             <div style={{ width: 6, height: 6, borderRadius: "50%", background: c.accent }} />
-            <span style={{ color: c.accent, fontSize: 12, fontWeight: 600 }}>{isRestaurant ? "Täglich geöffnet · Frankfurt" : "Kanzlei · Frankfurt am Main"}</span>
+            <span style={{ color: c.accent, fontSize: 12, fontWeight: 600 }}>{badge}</span>
           </div>
           <div style={{ fontSize: 58, fontWeight: 900, letterSpacing: -3, lineHeight: 1.04, marginBottom: 20 }}>
-            {lines.map((l, i) => (
+            {rp.heroHeadline.map((l, i) => (
               <div key={i} style={{ color: i === 1 ? c.accent : c.heroText }}>{l}</div>
             ))}
           </div>
-          <div style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.7, maxWidth: 400, marginBottom: 32 }}>{profile.heroSub}</div>
+          <div style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.7, maxWidth: 400, marginBottom: 32 }}>{rp.heroSub}</div>
           <div style={{ display: "flex", gap: 12, marginBottom: 44 }}>
-            <div style={{ background: c.accent, borderRadius: 100, padding: "13px 28px", color: "#fff", fontSize: 15, fontWeight: 700, boxShadow: `0 8px 24px ${c.accent}44` }}>{profile.heroCta}</div>
+            <div style={{ background: c.accent, borderRadius: 100, padding: "13px 28px", color: "#fff", fontSize: 15, fontWeight: 700, boxShadow: `0 8px 24px ${c.accent}44` }}>{rp.heroCta}</div>
             <div style={{ border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "13px 28px", color: c.bodyText, fontSize: 15 }}>Mehr erfahren</div>
           </div>
-          {/* Trust badges */}
           <div style={{ display: "flex", gap: 20 }}>
-            {profile.trust.map(t => (
+            {rp.trust.map(t => (
               <div key={t} style={{ display: "flex", alignItems: "center", gap: 7, background: c.cardBg, border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "7px 14px" }}>
                 <div style={{ width: 5, height: 5, borderRadius: "50%", background: c.accent }} />
                 <span style={{ color: c.bodyText, fontSize: 12, fontWeight: 500 }}>{t}</span>
@@ -510,7 +681,6 @@ function DarkLuxuryMockup({ industry, brand, profile }: { industry: IndustryKey;
           </div>
         </div>
 
-        {/* Right card */}
         {isRestaurant ? (
           <div style={{ width: 340, flexShrink: 0, background: c.cardBg, border: `1px solid ${c.cardBorder}`, borderRadius: 20, padding: 28 }}>
             <p style={{ color: c.bodyText, fontSize: 12, fontWeight: 600, marginBottom: 16, letterSpacing: 0.5, textTransform: "uppercase" }}>Tisch reservieren</p>
@@ -525,20 +695,19 @@ function DarkLuxuryMockup({ industry, brand, profile }: { industry: IndustryKey;
         ) : (
           <div style={{ width: 340, flexShrink: 0, background: c.cardBg, border: `1px solid ${c.cardBorder}`, borderRadius: 20, padding: 28 }}>
             <p style={{ color: c.bodyText, fontSize: 12, fontWeight: 600, marginBottom: 16, letterSpacing: 0.5, textTransform: "uppercase" }}>Rechtsgebiete</p>
-            {profile.services.map(s => (
+            {rp.services.map(s => (
               <div key={s} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 0", borderBottom: `1px solid ${c.divider}` }}>
                 <span style={{ color: c.heroText, fontSize: 14, fontWeight: 500 }}>{s}</span>
                 <span style={{ color: c.accent, fontSize: 12 }}>→</span>
               </div>
             ))}
-            <div style={{ background: c.accent, borderRadius: 10, padding: "13px", color: "#fff", fontSize: 14, fontWeight: 700, textAlign: "center", marginTop: 16 }}>{profile.heroCta}</div>
+            <div style={{ background: c.accent, borderRadius: 10, padding: "13px", color: "#fff", fontSize: 14, fontWeight: 700, textAlign: "center", marginTop: 16 }}>{rp.heroCta}</div>
           </div>
         )}
       </div>
 
-      {/* Service cards */}
-      <div style={{ display: "grid", gridTemplateColumns: `repeat(${profile.services.length},1fr)`, gap: 14, padding: "0 72px", position: "relative", zIndex: 5 }}>
-        {profile.services.map((s, i) => (
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(${rp.services.length},1fr)`, gap: 14, padding: "0 72px", position: "relative", zIndex: 5 }}>
+        {rp.services.map((s, i) => (
           <div key={s} style={{ background: c.cardBg, border: `1px solid ${c.cardBorder}`, borderRadius: 14, padding: "20px 22px" }}>
             <div style={{ width: 36, height: 36, borderRadius: 10, background: i === 0 ? c.accent : `${c.accent}22`, marginBottom: 12 }} />
             <div style={{ color: c.heroText, fontWeight: 700, fontSize: 15, marginBottom: 6 }}>{s}</div>
@@ -551,56 +720,54 @@ function DarkLuxuryMockup({ industry, brand, profile }: { industry: IndustryKey;
 }
 
 /* ── THEME B: Dark Bold (handwerk, fitness) ── */
-function DarkBoldMockup({ industry, brand, profile }: { industry: IndustryKey; brand: string; profile: IndustryProfile }) {
-  const c = profile.colors;
+function DarkBoldMockup({ industry, rp }: { industry: IndustryKey; rp: RealProfile }) {
+  const c = rp.colors;
   const isFitness = industry === "fitness";
-  const lines = profile.heroHeadline(brand).split("\n");
+  const badge = locBadge(industry, rp.location);
+  const phoneDisplay = rp.phone || (isFitness ? rp.heroCta : "Kostenlos anfragen");
 
   return (
     <div style={{ width: 1440, height: 900, background: c.pageBg, fontFamily: "-apple-system,sans-serif", overflow: "hidden", position: "relative", userSelect: "none" }}>
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 400, background: `linear-gradient(180deg, ${c.accent}0c 0%, transparent 100%)`, pointerEvents: "none" }} />
 
-      {/* Nav */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "22px 72px", borderBottom: `1px solid ${c.divider}`, position: "relative", zIndex: 10 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ width: 32, height: 32, borderRadius: 7, background: c.accent }} />
-          <span style={{ color: c.heroText, fontWeight: 900, fontSize: 18, letterSpacing: isFitness ? 1 : -0.5, textTransform: isFitness ? "uppercase" : "none" }}>{brand}</span>
+          <span style={{ color: c.heroText, fontWeight: 900, fontSize: 18, letterSpacing: isFitness ? 1 : -0.5, textTransform: isFitness ? "uppercase" : "none" }}>{rp.brandName}</span>
         </div>
-        <div style={{ display: "flex", gap: 32 }}>
-          {profile.navLinks.map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
+        <div style={{ display: "flex", gap: 28 }}>
+          {rp.navLinks.slice(0, 4).map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
         </div>
         {isFitness ? (
-          <div style={{ background: c.accent, color: "#000", borderRadius: 100, padding: "11px 26px", fontSize: 14, fontWeight: 800, textTransform: "uppercase", letterSpacing: 0.5 }}>{profile.heroCta}</div>
+          <div style={{ background: c.accent, color: "#000", borderRadius: 100, padding: "11px 26px", fontSize: 14, fontWeight: 800, textTransform: "uppercase", letterSpacing: 0.5 }}>{rp.heroCta}</div>
         ) : (
           <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
-            <span style={{ color: c.accent, fontWeight: 800, fontSize: 14 }}>📞 069 / 123 456</span>
-            <div style={{ background: c.accent, color: "#fff", borderRadius: 100, padding: "11px 22px", fontSize: 14, fontWeight: 700 }}>{profile.heroCta}</div>
+            {rp.phone && <span style={{ color: c.accent, fontWeight: 800, fontSize: 14 }}>📞 {phoneDisplay}</span>}
+            <div style={{ background: c.accent, color: "#fff", borderRadius: 100, padding: "11px 22px", fontSize: 14, fontWeight: 700 }}>{rp.heroCta}</div>
           </div>
         )}
       </div>
 
-      {/* Hero */}
       <div style={{ padding: "64px 72px 40px", position: "relative", zIndex: 5, display: "flex", gap: 60, alignItems: "center" }}>
         <div style={{ flex: 1 }}>
           {!isFitness && (
             <div style={{ display: "inline-flex", alignItems: "center", gap: 7, marginBottom: 20, background: c.accentSoft, border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "7px 16px" }}>
               <div style={{ width: 6, height: 6, borderRadius: "50%", background: c.accent }} />
-              <span style={{ color: c.accent, fontSize: 12, fontWeight: 600 }}>Meisterbetrieb · Frankfurt & Umgebung</span>
+              <span style={{ color: c.accent, fontSize: 12, fontWeight: 600 }}>{badge}</span>
             </div>
           )}
           <div style={{ fontSize: isFitness ? 80 : 58, fontWeight: 900, letterSpacing: isFitness ? -2 : -2.5, lineHeight: 1.0, marginBottom: 22, textTransform: isFitness ? "uppercase" : "none" }}>
-            {lines.map((l, i) => (
+            {rp.heroHeadline.map((l, i) => (
               <div key={i} style={{ color: i === 2 ? c.accent : c.heroText }}>{l}</div>
             ))}
           </div>
-          <div style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.65, maxWidth: 440, marginBottom: 32 }}>{profile.heroSub}</div>
+          <div style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.65, maxWidth: 440, marginBottom: 32 }}>{rp.heroSub}</div>
           <div style={{ display: "flex", gap: 12, marginBottom: 40 }}>
-            <div style={{ background: c.accent, borderRadius: 100, padding: "14px 32px", color: isFitness ? "#000" : "#fff", fontSize: 15, fontWeight: 800 }}>{profile.heroCta}</div>
+            <div style={{ background: c.accent, borderRadius: 100, padding: "14px 32px", color: isFitness ? "#000" : "#fff", fontSize: 15, fontWeight: 800 }}>{rp.heroCta}</div>
             <div style={{ border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "14px 28px", color: c.bodyText, fontSize: 15 }}>Mehr erfahren</div>
           </div>
-          {/* Trust / stats */}
           <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
-            {profile.trust.map(t => (
+            {rp.trust.map(t => (
               <div key={t} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 14px", background: c.cardBg, border: `1px solid ${c.cardBorder}`, borderRadius: 10 }}>
                 <span style={{ color: c.accent, fontSize: 14, fontWeight: 700 }}>✓</span>
                 <span style={{ color: c.bodyText, fontSize: 12, fontWeight: 500 }}>{t}</span>
@@ -609,7 +776,6 @@ function DarkBoldMockup({ industry, brand, profile }: { industry: IndustryKey; b
           </div>
         </div>
 
-        {/* Right: stats / class schedule */}
         <div style={{ width: 360, flexShrink: 0 }}>
           {isFitness ? (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
@@ -622,7 +788,7 @@ function DarkBoldMockup({ industry, brand, profile }: { industry: IndustryKey; b
             </div>
           ) : (
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-              {profile.services.map((s, i) => (
+              {rp.services.map((s, i) => (
                 <div key={s} style={{ background: c.cardBg, border: `1px solid ${c.cardBorder}`, borderRadius: 14, padding: "18px 20px" }}>
                   <div style={{ width: 34, height: 34, borderRadius: 9, background: i === 0 ? c.accent : `${c.accent}22`, marginBottom: 10 }} />
                   <div style={{ color: c.heroText, fontWeight: 700, fontSize: 14 }}>{s}</div>
@@ -633,57 +799,60 @@ function DarkBoldMockup({ industry, brand, profile }: { industry: IndustryKey; b
         </div>
       </div>
 
-      {/* Bottom strip */}
       <div style={{ margin: "0 72px", padding: "18px 24px", background: c.cardBg, borderRadius: 14, border: `1px solid ${c.cardBorder}`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <span style={{ color: c.bodyText, fontSize: 14 }}>{isFitness ? "Jetzt Mitglied werden – kein Jahresvertrag, jederzeit kündbar." : "Kostenloser Vor-Ort-Termin – wir kommen zu Ihnen."}</span>
-        <div style={{ background: c.accent, borderRadius: 100, padding: "10px 22px", color: isFitness ? "#000" : "#fff", fontSize: 14, fontWeight: 700 }}>{profile.heroCta} →</div>
+        <span style={{ color: c.bodyText, fontSize: 14 }}>
+          {isFitness ? "Jetzt Mitglied werden – kein Jahresvertrag, jederzeit kündbar." : "Kostenloser Vor-Ort-Termin – wir kommen zu Ihnen."}
+        </span>
+        <div style={{ background: c.accent, borderRadius: 100, padding: "10px 22px", color: isFitness ? "#000" : "#fff", fontSize: 14, fontWeight: 700 }}>{rp.heroCta} →</div>
       </div>
     </div>
   );
 }
 
 /* ── THEME C: Light Professional (immobilien, medizin, corporate) ── */
-function LightProfessionalMockup({ industry, brand, profile }: { industry: IndustryKey; brand: string; profile: IndustryProfile }) {
-  const c = profile.colors;
+function LightProfessionalMockup({ industry, rp }: { industry: IndustryKey; rp: RealProfile }) {
+  const c = rp.colors;
   const isMedizin = industry === "medizin";
   const isImmobilien = industry === "immobilien";
-  const lines = profile.heroHeadline(brand).split("\n");
+  const badge = locBadge(industry, rp.location);
+
+  const formFields: [string, string][] = isMedizin
+    ? [["Name", "Max Mustermann"], ["Datum", "Heute wählen"], ["Anliegen", "Allgemein"]]
+    : isImmobilien
+      ? [["Ort / PLZ", rp.location || "Frankfurt"], ["Art", "Kaufen"], ["Budget", "bis 500.000 €"]]
+      : [["Name", "Ihr Name"], ["E-Mail", "ihre@email.de"], ["Thema", "Kurz beschreiben…"]];
 
   return (
     <div style={{ width: 1440, height: 900, background: c.pageBg, fontFamily: "-apple-system,sans-serif", overflow: "hidden", position: "relative", userSelect: "none" }}>
-      {/* Nav */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "22px 72px", background: c.navBg, borderBottom: `1px solid ${c.divider}`, boxShadow: "0 1px 8px rgba(0,0,0,0.05)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ width: 32, height: 32, borderRadius: 8, background: c.accent }} />
-          <span style={{ color: c.heroText, fontWeight: 800, fontSize: 18 }}>{brand}</span>
+          <span style={{ color: c.heroText, fontWeight: 800, fontSize: 18 }}>{rp.brandName}</span>
         </div>
-        <div style={{ display: "flex", gap: 32 }}>
-          {profile.navLinks.map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
+        <div style={{ display: "flex", gap: 28 }}>
+          {rp.navLinks.slice(0, 4).map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
         </div>
-        <div style={{ background: c.accent, color: "#fff", borderRadius: 100, padding: "11px 24px", fontSize: 14, fontWeight: 700 }}>{profile.heroCta}</div>
+        <div style={{ background: c.accent, color: "#fff", borderRadius: 100, padding: "11px 24px", fontSize: 14, fontWeight: 700 }}>{rp.heroCta}</div>
       </div>
 
-      {/* Hero */}
       <div style={{ background: `linear-gradient(135deg, ${c.accentSoft} 0%, ${c.pageBg} 60%)`, padding: "60px 72px 44px", display: "flex", gap: 60, alignItems: "center" }}>
         <div style={{ flex: 1 }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 7, marginBottom: 20, background: `${c.accent}15`, border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "7px 16px" }}>
             <div style={{ width: 6, height: 6, borderRadius: "50%", background: c.accent }} />
-            <span style={{ color: c.accent, fontSize: 12, fontWeight: 600 }}>
-              {isMedizin ? "Kassen- & Privatpatienten · Frankfurt" : isImmobilien ? "Ihr Makler in Frankfurt & Rhein-Main" : "Ihr Partner für nachhaltiges Wachstum"}
-            </span>
+            <span style={{ color: c.accent, fontSize: 12, fontWeight: 600 }}>{badge}</span>
           </div>
           <div style={{ fontSize: 56, fontWeight: 900, letterSpacing: -2.5, lineHeight: 1.05, marginBottom: 20 }}>
-            {lines.map((l, i) => (
+            {rp.heroHeadline.map((l, i) => (
               <div key={i} style={{ color: i === 1 ? c.accent : c.heroText }}>{l}</div>
             ))}
           </div>
-          <div style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.7, maxWidth: 400, marginBottom: 32 }}>{profile.heroSub}</div>
+          <div style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.7, maxWidth: 400, marginBottom: 32 }}>{rp.heroSub}</div>
           <div style={{ display: "flex", gap: 12, marginBottom: 36 }}>
-            <div style={{ background: c.accent, borderRadius: 100, padding: "13px 28px", color: "#fff", fontSize: 15, fontWeight: 700, boxShadow: `0 8px 22px ${c.accent}33` }}>{profile.heroCta}</div>
+            <div style={{ background: c.accent, borderRadius: 100, padding: "13px 28px", color: "#fff", fontSize: 15, fontWeight: 700, boxShadow: `0 8px 22px ${c.accent}33` }}>{rp.heroCta}</div>
             <div style={{ border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "13px 26px", color: c.bodyText, fontSize: 15 }}>Mehr erfahren</div>
           </div>
           <div style={{ display: "flex", gap: 24 }}>
-            {profile.trust.map(t => (
+            {rp.trust.map(t => (
               <div key={t} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ color: c.accent, fontWeight: 700, fontSize: 13 }}>✓</span>
                 <span style={{ color: c.subtleText, fontSize: 13 }}>{t}</span>
@@ -692,26 +861,22 @@ function LightProfessionalMockup({ industry, brand, profile }: { industry: Indus
           </div>
         </div>
 
-        {/* Right: booking/search card */}
         <div style={{ width: 380, flexShrink: 0, background: "#fff", borderRadius: 20, padding: 28, boxShadow: "0 8px 40px rgba(0,0,0,0.1)", border: `1px solid ${c.cardBorder}` }}>
           <p style={{ color: c.heroText, fontWeight: 700, fontSize: 16, marginBottom: 18 }}>
             {isMedizin ? "Termin online buchen" : isImmobilien ? "Objekt suchen" : "Erstgespräch vereinbaren"}
           </p>
-          {(isMedizin ? [["Name", "Max Mustermann"], ["Datum", "Heute wählen"], ["Anliegen", "Allgemein"]] :
-            isImmobilien ? [["Ort / PLZ", "Frankfurt"], ["Art", "Kaufen"], ["Budget", "bis 500.000 €"]] :
-            [["Name", "Ihr Name"], ["E-Mail", "ihre@email.de"], ["Thema", "Kurz beschreiben…"]]).map(([l, p]) => (
+          {formFields.map(([l, p]) => (
             <div key={l} style={{ marginBottom: 12 }}>
               <div style={{ color: c.subtleText, fontSize: 11, fontWeight: 600, marginBottom: 5, textTransform: "uppercase", letterSpacing: 0.5 }}>{l}</div>
               <div style={{ background: c.pageBg, border: `1px solid ${c.cardBorder}`, borderRadius: 10, padding: "11px 14px", color: c.subtleText, fontSize: 14 }}>{p}</div>
             </div>
           ))}
-          <div style={{ background: c.accent, borderRadius: 10, padding: "14px", color: "#fff", fontSize: 14, fontWeight: 700, textAlign: "center", marginTop: 6 }}>{profile.heroCta} →</div>
+          <div style={{ background: c.accent, borderRadius: 10, padding: "14px", color: "#fff", fontSize: 14, fontWeight: 700, textAlign: "center", marginTop: 6 }}>{rp.heroCta} →</div>
         </div>
       </div>
 
-      {/* Cards strip */}
-      <div style={{ display: "grid", gridTemplateColumns: `repeat(${profile.services.length},1fr)`, gap: 14, padding: "22px 72px 0", borderTop: `1px solid ${c.divider}` }}>
-        {profile.services.map((s, i) => (
+      <div style={{ display: "grid", gridTemplateColumns: `repeat(${rp.services.length},1fr)`, gap: 14, padding: "22px 72px 0", borderTop: `1px solid ${c.divider}` }}>
+        {rp.services.map((s, i) => (
           <div key={s} style={{ background: "#fff", border: `1px solid ${c.cardBorder}`, borderRadius: 16, padding: "20px 22px", boxShadow: "0 2px 12px rgba(0,0,0,0.05)" }}>
             <div style={{ width: 36, height: 36, borderRadius: 10, background: i === 0 ? c.accent : c.accentSoft, marginBottom: 12 }} />
             <div style={{ color: c.heroText, fontWeight: 700, fontSize: 15, marginBottom: 5 }}>{s}</div>
@@ -724,46 +889,41 @@ function LightProfessionalMockup({ industry, brand, profile }: { industry: Indus
 }
 
 /* ── THEME D: Light Warm (beauty, coaching) ── */
-function LightWarmMockup({ industry, brand, profile }: { industry: IndustryKey; brand: string; profile: IndustryProfile }) {
-  const c = profile.colors;
+function LightWarmMockup({ industry, rp }: { industry: IndustryKey; rp: RealProfile }) {
+  const c = rp.colors;
   const isBeauty = industry === "beauty";
-  const lines = profile.heroHeadline(brand).split("\n");
+  const badge = locBadge(industry, rp.location);
 
   return (
     <div style={{ width: 1440, height: 900, background: c.pageBg, fontFamily: "-apple-system,sans-serif", overflow: "hidden", position: "relative", userSelect: "none" }}>
-      {/* Subtle soft gradient bg */}
       <div style={{ position: "absolute", top: -100, right: -100, width: 600, height: 600, background: `radial-gradient(ellipse, ${c.accent}18 0%, transparent 70%)`, pointerEvents: "none" }} />
 
-      {/* Nav */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "24px 72px", background: c.navBg, borderBottom: `1px solid ${c.divider}`, position: "relative", zIndex: 10 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ width: 32, height: 32, borderRadius: "50%", background: `linear-gradient(135deg, ${c.accent}, ${c.accent}99)` }} />
-          <span style={{ color: c.heroText, fontWeight: 800, fontSize: 18, letterSpacing: -0.3 }}>{brand}</span>
+          <span style={{ color: c.heroText, fontWeight: 800, fontSize: 18, letterSpacing: -0.3 }}>{rp.brandName}</span>
         </div>
-        <div style={{ display: "flex", gap: 32 }}>
-          {profile.navLinks.map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
+        <div style={{ display: "flex", gap: 28 }}>
+          {rp.navLinks.slice(0, 4).map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
         </div>
-        <div style={{ background: c.accent, color: "#fff", borderRadius: 100, padding: "11px 24px", fontSize: 14, fontWeight: 700 }}>{profile.heroCta}</div>
+        <div style={{ background: c.accent, color: "#fff", borderRadius: 100, padding: "11px 24px", fontSize: 14, fontWeight: 700 }}>{rp.heroCta}</div>
       </div>
 
-      {/* Hero */}
       <div style={{ display: "flex", gap: 64, padding: "64px 72px 44px", alignItems: "center", position: "relative", zIndex: 5 }}>
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 10, fontWeight: 700, color: c.accent, letterSpacing: 2, textTransform: "uppercase", marginBottom: 18 }}>
-            {isBeauty ? "Schönheit & Pflege · Frankfurt" : "Persönliches Coaching · Online & Vor Ort"}
-          </div>
+          <div style={{ fontSize: 10, fontWeight: 700, color: c.accent, letterSpacing: 2, textTransform: "uppercase", marginBottom: 18 }}>{badge}</div>
           <div style={{ fontSize: 62, fontWeight: 900, letterSpacing: -3, lineHeight: 1.02, marginBottom: 20 }}>
-            {lines.map((l, i) => (
+            {rp.heroHeadline.map((l, i) => (
               <div key={i} style={{ color: i === 1 ? c.accent : c.heroText }}>{l}</div>
             ))}
           </div>
-          <div style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.72, maxWidth: 400, marginBottom: 32 }}>{profile.heroSub}</div>
+          <div style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.72, maxWidth: 400, marginBottom: 32 }}>{rp.heroSub}</div>
           <div style={{ display: "flex", gap: 12, marginBottom: 40 }}>
-            <div style={{ background: c.accent, borderRadius: 100, padding: "14px 30px", color: "#fff", fontSize: 15, fontWeight: 700, boxShadow: `0 8px 22px ${c.accent}33` }}>{profile.heroCta}</div>
+            <div style={{ background: c.accent, borderRadius: 100, padding: "14px 30px", color: "#fff", fontSize: 15, fontWeight: 700, boxShadow: `0 8px 22px ${c.accent}33` }}>{rp.heroCta}</div>
             <div style={{ border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "14px 26px", color: c.bodyText, fontSize: 15 }}>Leistungen ansehen</div>
           </div>
           <div style={{ display: "flex", gap: 28 }}>
-            {profile.trust.map(t => (
+            {rp.trust.map(t => (
               <div key={t} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                 <span style={{ color: c.accent, fontWeight: 700, fontSize: 12 }}>★</span>
                 <span style={{ color: c.subtleText, fontSize: 12 }}>{t}</span>
@@ -772,13 +932,12 @@ function LightWarmMockup({ industry, brand, profile }: { industry: IndustryKey; 
           </div>
         </div>
 
-        {/* Right: service menu card */}
-        <div style={{ width: 360, flexShrink: 0, background: "#fff", borderRadius: 20, padding: "28px 28px", boxShadow: `0 12px 48px rgba(0,0,0,0.08)`, border: `1px solid ${c.divider}` }}>
+        <div style={{ width: 360, flexShrink: 0, background: "#fff", borderRadius: 20, padding: "28px", boxShadow: `0 12px 48px rgba(0,0,0,0.08)`, border: `1px solid ${c.divider}` }}>
           <p style={{ color: c.subtleText, fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 18 }}>
             {isBeauty ? "Unsere Behandlungen" : "Mein Angebot"}
           </p>
-          {profile.services.map((s, i) => (
-            <div key={s} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "13px 0", borderBottom: i < profile.services.length - 1 ? `1px solid ${c.divider}` : "none" }}>
+          {rp.services.map((s, i) => (
+            <div key={s} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "13px 0", borderBottom: i < rp.services.length - 1 ? `1px solid ${c.divider}` : "none" }}>
               <div>
                 <div style={{ color: c.heroText, fontWeight: 600, fontSize: 14 }}>{s}</div>
                 <div style={{ color: c.subtleText, fontSize: 12, marginTop: 2 }}>ab 60 min</div>
@@ -786,13 +945,12 @@ function LightWarmMockup({ industry, brand, profile }: { industry: IndustryKey; 
               <div style={{ color: c.accent, fontWeight: 700, fontSize: 14 }}>ab 49 €</div>
             </div>
           ))}
-          <div style={{ background: c.accent, borderRadius: 10, padding: "13px", color: "#fff", fontSize: 14, fontWeight: 700, textAlign: "center", marginTop: 16 }}>{profile.heroCta} →</div>
+          <div style={{ background: c.accent, borderRadius: 10, padding: "13px", color: "#fff", fontSize: 14, fontWeight: 700, textAlign: "center", marginTop: 16 }}>{rp.heroCta} →</div>
         </div>
       </div>
 
-      {/* Trust strip */}
       <div style={{ margin: "0 72px", padding: "18px 24px", background: "#fff", borderRadius: 14, border: `1px solid ${c.divider}`, display: "flex", justifyContent: "space-around", alignItems: "center", boxShadow: "0 2px 12px rgba(0,0,0,0.04)" }}>
-        {profile.trust.map(t => (
+        {rp.trust.map(t => (
           <div key={t} style={{ textAlign: "center" }}>
             <div style={{ color: c.accent, fontWeight: 800, fontSize: 18 }}>✓</div>
             <div style={{ color: c.heroText, fontSize: 12, fontWeight: 600, marginTop: 4 }}>{t}</div>
@@ -804,41 +962,38 @@ function LightWarmMockup({ industry, brand, profile }: { industry: IndustryKey; 
 }
 
 /* ── THEME E: Editorial (creative) ── */
-function EditorialMockup({ brand, profile }: { brand: string; profile: IndustryProfile }) {
-  const c = profile.colors;
-  const lines = profile.heroHeadline(brand).split("\n");
+function EditorialMockup({ rp }: { rp: RealProfile }) {
+  const c = rp.colors;
 
   return (
     <div style={{ width: 1440, height: 900, background: c.pageBg, fontFamily: "-apple-system,sans-serif", overflow: "hidden", position: "relative", userSelect: "none" }}>
       <div style={{ position: "absolute", top: -80, left: "30%", width: 500, height: 500, background: `radial-gradient(ellipse, ${c.accent}18 0%, transparent 70%)`, pointerEvents: "none" }} />
 
-      {/* Nav */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "24px 72px", borderBottom: `1px solid ${c.divider}`, position: "relative", zIndex: 10 }}>
-        <span style={{ color: c.heroText, fontWeight: 900, fontSize: 20, letterSpacing: -0.5 }}>{brand}</span>
+        <span style={{ color: c.heroText, fontWeight: 900, fontSize: 20, letterSpacing: -0.5 }}>{rp.brandName}</span>
         <div style={{ display: "flex", gap: 36 }}>
-          {profile.navLinks.map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
+          {rp.navLinks.slice(0, 4).map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
         </div>
-        <div style={{ background: c.accent, color: "#000", borderRadius: 100, padding: "11px 26px", fontSize: 14, fontWeight: 800 }}>{profile.heroCta}</div>
+        <div style={{ background: c.accent, color: "#000", borderRadius: 100, padding: "11px 26px", fontSize: 14, fontWeight: 800 }}>{rp.heroCta}</div>
       </div>
 
-      {/* Hero – bold editorial */}
       <div style={{ padding: "60px 72px 40px", position: "relative", zIndex: 5 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 40 }}>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: 92, fontWeight: 900, letterSpacing: -5, lineHeight: 0.95, marginBottom: 28 }}>
-              {lines.map((l, i) => (
+              {rp.heroHeadline.map((l, i) => (
                 <div key={i} style={{ color: i === 1 ? c.accent : c.heroText }}>{l}</div>
               ))}
             </div>
             <div style={{ display: "flex", gap: 12 }}>
-              <div style={{ background: c.accent, borderRadius: 100, padding: "14px 30px", color: "#000", fontSize: 15, fontWeight: 800 }}>{profile.heroCta}</div>
+              <div style={{ background: c.accent, borderRadius: 100, padding: "14px 30px", color: "#000", fontSize: 15, fontWeight: 800 }}>{rp.heroCta}</div>
               <div style={{ border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "14px 26px", color: c.bodyText, fontSize: 15 }}>Our Work</div>
             </div>
           </div>
           <div style={{ width: 380, flexShrink: 0, paddingTop: 10 }}>
-            <div style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.7, marginBottom: 28 }}>{profile.heroSub}</div>
+            <div style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.7, marginBottom: 28 }}>{rp.heroSub}</div>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              {profile.trust.map(t => (
+              {rp.trust.map(t => (
                 <div key={t} style={{ background: c.cardBg, border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "7px 16px", color: c.bodyText, fontSize: 12 }}>{t}</div>
               ))}
             </div>
@@ -846,10 +1001,9 @@ function EditorialMockup({ brand, profile }: { brand: string; profile: IndustryP
         </div>
       </div>
 
-      {/* Portfolio grid */}
       <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", gap: 12, padding: "0 72px" }}>
-        {[["#1a0a22", "Brand Identity"], ["#0a1a22", "Web Design"], ["#220a14", "Motion & Film"]].map(([bg, label], i) => (
-          <div key={label} style={{ background: bg, borderRadius: 16, height: i === 0 ? 220 : 104, display: "flex", alignItems: "flex-end", padding: "16px 20px", border: `1px solid ${c.cardBorder}`, overflow: "hidden", position: "relative" }}>
+        {(rp.services.length >= 3 ? rp.services : ["Brand Identity", "Web Design", "Motion & Film"]).slice(0, 3).map((label, i) => (
+          <div key={label} style={{ background: ["#1a0a22", "#0a1a22", "#220a14"][i] ?? "#111", borderRadius: 16, height: i === 0 ? 220 : 104, display: "flex", alignItems: "flex-end", padding: "16px 20px", border: `1px solid ${c.cardBorder}`, overflow: "hidden", position: "relative" }}>
             <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, background: `linear-gradient(135deg, ${c.accent}22, transparent)` }} />
             <span style={{ color: "#fff", fontSize: 14, fontWeight: 700, position: "relative", zIndex: 1 }}>{label} →</span>
           </div>
@@ -860,20 +1014,18 @@ function EditorialMockup({ brand, profile }: { brand: string; profile: IndustryP
 }
 
 /* ── THEME F: Ecommerce ── */
-function EcommerceMockup({ brand, profile }: { brand: string; profile: IndustryProfile }) {
-  const c = profile.colors;
-  const lines = profile.heroHeadline(brand).split("\n");
+function EcommerceMockup({ rp }: { rp: RealProfile }) {
+  const c = rp.colors;
 
   return (
     <div style={{ width: 1440, height: 900, background: c.pageBg, fontFamily: "-apple-system,sans-serif", overflow: "hidden", position: "relative", userSelect: "none" }}>
-      {/* Nav */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px 72px", background: "#fff", borderBottom: `1px solid ${c.divider}`, boxShadow: "0 1px 6px rgba(0,0,0,0.05)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ width: 28, height: 28, borderRadius: 7, background: c.accent }} />
-          <span style={{ color: c.heroText, fontWeight: 800, fontSize: 17 }}>{brand}</span>
+          <span style={{ color: c.heroText, fontWeight: 800, fontSize: 17 }}>{rp.brandName}</span>
         </div>
         <div style={{ display: "flex", gap: 28 }}>
-          {profile.navLinks.map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
+          {rp.navLinks.slice(0, 4).map(l => <span key={l} style={{ color: c.subtleText, fontSize: 14 }}>{l}</span>)}
         </div>
         <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
           <div style={{ background: c.accentSoft, borderRadius: 100, padding: "8px 18px", color: c.heroText, fontSize: 13, fontWeight: 600 }}>🔍 Suchen</div>
@@ -881,29 +1033,28 @@ function EcommerceMockup({ brand, profile }: { brand: string; profile: IndustryP
         </div>
       </div>
 
-      {/* Hero banner */}
       <div style={{ background: `linear-gradient(135deg, #f9fafb 0%, ${c.accentSoft} 100%)`, padding: "44px 72px", display: "flex", gap: 48, alignItems: "center" }}>
         <div style={{ flex: 1 }}>
           <div style={{ background: "#ef4444", color: "#fff", display: "inline-block", borderRadius: 100, padding: "5px 14px", fontSize: 12, fontWeight: 700, marginBottom: 16 }}>SALE – bis zu 40 % sparen</div>
           <div style={{ fontSize: 52, fontWeight: 900, letterSpacing: -2.5, lineHeight: 1.05, marginBottom: 16 }}>
-            {lines.map((l, i) => <div key={i} style={{ color: c.heroText }}>{l}</div>)}
+            {rp.heroHeadline.map((l, i) => <div key={i} style={{ color: c.heroText }}>{l}</div>)}
           </div>
-          <div style={{ color: c.bodyText, fontSize: 16, marginBottom: 24 }}>{profile.heroSub}</div>
+          <div style={{ color: c.bodyText, fontSize: 16, marginBottom: 24 }}>{rp.heroSub}</div>
           <div style={{ display: "flex", gap: 12 }}>
-            <div style={{ background: c.accent, borderRadius: 100, padding: "12px 28px", color: "#fff", fontSize: 15, fontWeight: 700 }}>Jetzt shoppen →</div>
+            <div style={{ background: c.accent, borderRadius: 100, padding: "12px 28px", color: "#fff", fontSize: 15, fontWeight: 700 }}>{rp.heroCta} →</div>
             <div style={{ border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "12px 24px", color: c.bodyText, fontSize: 15 }}>Bestseller</div>
           </div>
           <div style={{ display: "flex", gap: 20, marginTop: 20 }}>
-            {profile.trust.map(t => <span key={t} style={{ color: c.subtleText, fontSize: 12 }}>✓ {t}</span>)}
+            {rp.trust.map(t => <span key={t} style={{ color: c.subtleText, fontSize: 12 }}>✓ {t}</span>)}
           </div>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, width: 380, flexShrink: 0 }}>
-          {profile.services.map((s, i) => (
-            <div key={s} style={{ background: "#fff", border: `1px solid ${c.cardBorder}`, borderRadius: 14, padding: "16px 16px" }}>
+          {rp.services.map((s, i) => (
+            <div key={s} style={{ background: "#fff", border: `1px solid ${c.cardBorder}`, borderRadius: 14, padding: "16px" }}>
               <div style={{ height: 70, background: `linear-gradient(135deg, ${c.accentSoft}, ${c.cardBorder})`, borderRadius: 10, marginBottom: 10 }} />
               <div style={{ color: c.heroText, fontSize: 12, fontWeight: 700 }}>{s}</div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 6 }}>
-                <span style={{ color: c.heroText, fontWeight: 800, fontSize: 14 }}>{i === 0 ? "39,90 €" : i === 1 ? "24,90 €" : i === 2 ? "ab 9,90 €" : "49,90 €"}</span>
+                <span style={{ color: c.heroText, fontWeight: 800, fontSize: 14 }}>{["39,90 €", "24,90 €", "ab 9,90 €", "49,90 €"][i] ?? "ab 19,90 €"}</span>
                 <div style={{ background: c.accent, borderRadius: 100, padding: "4px 10px", color: "#fff", fontSize: 11, fontWeight: 700 }}>+</div>
               </div>
             </div>
@@ -914,53 +1065,53 @@ function EcommerceMockup({ brand, profile }: { brand: string; profile: IndustryP
   );
 }
 
-/* ── Mobile mockup (390 × 844) – adapts to any industry colors ── */
-function MobileMockup({ industry, brand, profile }: { industry: IndustryKey; brand: string; profile: IndustryProfile }) {
-  const c = profile.colors;
-  const isDark = ["restaurant","handwerk","fitness","kanzlei","creative"].includes(industry);
-  const lines = profile.heroHeadline(brand).split("\n");
+/* ── Mobile mockup (390 × 844) ── */
+function MobileMockup({ industry, rp }: { industry: IndustryKey; rp: RealProfile }) {
+  const c = rp.colors;
+  const isDark = ["restaurant", "handwerk", "fitness", "kanzlei", "creative"].includes(industry);
 
   return (
     <div style={{ width: 390, height: 844, background: c.pageBg, fontFamily: "-apple-system,sans-serif", overflow: "hidden", position: "relative", userSelect: "none" }}>
       <div style={{ position: "absolute", top: -60, left: "50%", transform: "translateX(-50%)", width: 320, height: 320, background: `radial-gradient(ellipse, ${c.accent}20 0%, transparent 70%)`, pointerEvents: "none" }} />
 
-      {/* Nav */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "62px 22px 18px", borderBottom: `1px solid ${c.divider}`, position: "relative", zIndex: 10 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <div style={{ width: 26, height: 26, borderRadius: 7, background: c.accent }} />
-          <span style={{ color: c.heroText, fontWeight: 800, fontSize: 15 }}>{brand}</span>
+          <span style={{ color: c.heroText, fontWeight: 800, fontSize: 15 }}>{rp.brandName}</span>
         </div>
         <div style={{ width: 32, height: 32, borderRadius: 8, background: isDark ? "rgba(255,255,255,0.07)" : "#f4f4f4", display: "flex", alignItems: "center", justifyContent: "center" }}>
           <span style={{ color: c.subtleText, fontSize: 14 }}>☰</span>
         </div>
       </div>
 
-      {/* Hero */}
       <div style={{ padding: "32px 22px 22px", position: "relative", zIndex: 5 }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 16, background: isDark ? `${c.accent}12` : c.accentSoft, border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "5px 12px" }}>
           <div style={{ width: 5, height: 5, borderRadius: "50%", background: c.accent }} />
-          <span style={{ color: c.accent, fontSize: 11, fontWeight: 600 }}>{profile.label}</span>
+          <span style={{ color: c.accent, fontSize: 11, fontWeight: 600 }}>{rp.label}</span>
         </div>
         <div style={{ fontSize: 32, fontWeight: 900, letterSpacing: -2, lineHeight: 1.06, marginBottom: 14 }}>
-          {lines.map((l, i) => (
+          {rp.heroHeadline.map((l, i) => (
             <div key={i} style={{ color: i === 1 ? c.accent : c.heroText }}>{l}</div>
           ))}
         </div>
-        <div style={{ color: c.bodyText, fontSize: 14, lineHeight: 1.65, marginBottom: 22 }}>{profile.heroSub}</div>
-        <div style={{ background: c.accent, borderRadius: 100, padding: "13px 22px", color: isDark && industry === "fitness" ? "#000" : "#fff", fontSize: 15, fontWeight: 700, textAlign: "center", boxShadow: `0 6px 18px ${c.accent}38`, marginBottom: 16 }}>{profile.heroCta} →</div>
-        {/* Stats row */}
+        <div style={{ color: c.bodyText, fontSize: 14, lineHeight: 1.65, marginBottom: 22 }}>{rp.heroSub}</div>
+        <div style={{
+          background: c.accent, borderRadius: 100, padding: "13px 22px",
+          color: isDark && industry === "fitness" ? "#000" : "#fff",
+          fontSize: 15, fontWeight: 700, textAlign: "center",
+          boxShadow: `0 6px 18px ${c.accent}38`, marginBottom: 16,
+        }}>{rp.heroCta} →</div>
         <div style={{ display: "flex", background: isDark ? "rgba(255,255,255,0.04)" : "#fff", borderRadius: 12, overflow: "hidden", border: `1px solid ${c.cardBorder}`, boxShadow: isDark ? "none" : "0 2px 8px rgba(0,0,0,0.05)" }}>
-          {profile.trust.slice(0, 3).map((t, i) => (
+          {rp.trust.slice(0, 3).map((t, i) => (
             <div key={t} style={{ flex: 1, padding: "11px 8px", textAlign: "center", borderRight: i < 2 ? `1px solid ${c.divider}` : "none" }}>
-              <div style={{ color: c.heroText, fontSize: 12, fontWeight: 700 }}>{t.split(" ").slice(0, 2).join(" ")}</div>
+              <div style={{ color: c.heroText, fontSize: 11, fontWeight: 700 }}>{t.split(" ").slice(0, 2).join(" ")}</div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Service list */}
       <div style={{ padding: "0 22px", display: "flex", flexDirection: "column", gap: 8 }}>
-        {profile.services.slice(0, 3).map(s => (
+        {rp.services.slice(0, 3).map(s => (
           <div key={s} style={{ background: isDark ? c.cardBg : "#fff", border: `1px solid ${c.cardBorder}`, borderRadius: 12, padding: "13px 16px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ width: 28, height: 28, borderRadius: 8, background: `${c.accent}22` }} />
@@ -975,27 +1126,27 @@ function MobileMockup({ industry, brand, profile }: { industry: IndustryKey; bra
 }
 
 /* ── Dispatch mockup by industry ── */
-function MockupDesktop({ industry, brand, profile }: { industry: IndustryKey; brand: string; profile: IndustryProfile }) {
+function MockupDesktop({ industry, rp }: { industry: IndustryKey; rp: RealProfile }) {
   switch (industry) {
     case "restaurant":
     case "kanzlei":
-      return <DarkLuxuryMockup industry={industry} brand={brand} profile={profile} />;
+      return <DarkLuxuryMockup industry={industry} rp={rp} />;
     case "handwerk":
     case "fitness":
-      return <DarkBoldMockup industry={industry} brand={brand} profile={profile} />;
+      return <DarkBoldMockup industry={industry} rp={rp} />;
     case "immobilien":
     case "medizin":
     case "corporate":
-      return <LightProfessionalMockup industry={industry} brand={brand} profile={profile} />;
+      return <LightProfessionalMockup industry={industry} rp={rp} />;
     case "beauty":
     case "coaching":
-      return <LightWarmMockup industry={industry} brand={brand} profile={profile} />;
+      return <LightWarmMockup industry={industry} rp={rp} />;
     case "creative":
-      return <EditorialMockup brand={brand} profile={profile} />;
+      return <EditorialMockup rp={rp} />;
     case "ecommerce":
-      return <EcommerceMockup brand={brand} profile={profile} />;
+      return <EcommerceMockup rp={rp} />;
     default:
-      return <LightProfessionalMockup industry={industry} brand={brand} profile={profile} />;
+      return <LightProfessionalMockup industry={industry} rp={rp} />;
   }
 }
 
@@ -1004,14 +1155,16 @@ function MockupDesktop({ industry, brand, profile }: { industry: IndustryKey; br
 ═══════════════════════════════════════════════════════ */
 const ANALYSIS_STEPS = [
   "Website wird abgerufen …",
-  "Inhalte und Struktur werden analysiert …",
-  "Branche und Designprobleme werden erkannt …",
-  "Individuelles Redesign wird generiert …",
+  "Inhalte, Struktur und Markenfarben werden analysiert …",
+  "Branche, Schwächen und Potenziale werden erkannt …",
+  "Individuelles Redesign-Konzept wird erstellt …",
 ];
-const STEP_MS = [700, 800, 900, 900];
+const STEP_MS = [700, 900, 900, 900];
 
 const cardShadow = "0 4px 20px rgba(0,0,0,0.06)";
-const h2style: React.CSSProperties = { fontSize: "clamp(26px,4vw,48px)", fontWeight: 800, letterSpacing: -1.5, margin: 0, color: "#0a0a0a" };
+const h2style: React.CSSProperties = {
+  fontSize: "clamp(26px,4vw,48px)", fontWeight: 800, letterSpacing: -1.5, margin: 0, color: "#0a0a0a",
+};
 
 export default function WebsiteTransformation() {
   const [phase, setPhase] = useState<Phase>("idle");
@@ -1022,13 +1175,16 @@ export default function WebsiteTransformation() {
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const [siteData, setSiteData] = useState<SiteData | null>(null);
   const [industry, setIndustry] = useState<IndustryKey>("corporate");
+  const [realProfile, setRealProfile] = useState<RealProfile | null>(null);
+  const [specificProblem, setSpecificProblem] = useState("");
+  const [specificPotential, setSpecificPotential] = useState("");
+
   const [revealInsights, setRevealInsights] = useState(false);
   const [revealPhone, setRevealPhone] = useState(false);
   const [revealDesktop, setRevealDesktop] = useState(false);
   const [revealTablet, setRevealTablet] = useState(false);
   const [revealCTA, setRevealCTA] = useState(false);
 
-  /* responsive desktop scale */
   const [deskScale, setDeskScale] = useState(0.36);
   useEffect(() => {
     const calc = () => {
@@ -1050,13 +1206,6 @@ export default function WebsiteTransformation() {
   const phoneH = Math.round(844 * phoneScale);
 
   const domain = url ? extractDomain(url) : "";
-  const brand = domain ? extractBrand(domain) : "";
-  const profile = PROFILES[industry];
-
-  /* pick problem/potential variant by domain hash */
-  const variant = domain ? hashStr(domain) % 3 : 0;
-  const problem = profile.problems[Math.min(variant, profile.problems.length - 1)];
-  const potential = profile.potentials[Math.min(variant, profile.potentials.length - 1)];
 
   const startAnalysis = useCallback(async () => {
     if (!isValidUrl(inputUrl)) {
@@ -1071,8 +1220,8 @@ export default function WebsiteTransformation() {
     setCurrentStep(0);
     setCompletedSteps([]);
     setSiteData(null);
+    setRealProfile(null);
 
-    /* fetch in parallel with step animations */
     const fetchPromise = fetch("/api/analyze-website", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -1091,8 +1240,15 @@ export default function WebsiteTransformation() {
     const [data] = await Promise.all([fetchPromise, new Promise(r => setTimeout(r, minDuration))]);
 
     const sd: SiteData = { success: data.success ?? false, domain: extractDomain(fullUrl), ...data };
+    const detectedIndustry = detectIndustry(sd);
+    const rp = buildRealProfile(sd, detectedIndustry);
+    const [problem, potential] = detectSpecificProblems(sd, detectedIndustry);
+
     setSiteData(sd);
-    setIndustry(detectIndustry(sd));
+    setIndustry(detectedIndustry);
+    setRealProfile(rp);
+    setSpecificProblem(problem);
+    setSpecificPotential(potential);
     setPhase("result");
   }, [inputUrl]);
 
@@ -1105,16 +1261,17 @@ export default function WebsiteTransformation() {
       const t4 = setTimeout(() => setRevealCTA(true), 1100);
       return () => { clearTimeout(t0); clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); };
     } else {
-      setRevealInsights(false); setRevealPhone(false); setRevealDesktop(false); setRevealTablet(false); setRevealCTA(false);
+      setRevealInsights(false); setRevealPhone(false); setRevealDesktop(false);
+      setRevealTablet(false); setRevealCTA(false);
     }
   }, [phase]);
 
   const reset = () => {
     setPhase("idle"); setInputUrl(""); setUrl(""); setUrlError("");
     setCurrentStep(-1); setCompletedSteps([]); setSiteData(null);
+    setRealProfile(null); setSpecificProblem(""); setSpecificPotential("");
   };
 
-  /* ── shared btn style matching page ── */
   const btnPrimary: React.CSSProperties = {
     background: "#111", color: "#fff", border: "none", borderRadius: 100,
     padding: "13px 26px", fontSize: 14, fontWeight: 600, cursor: "pointer",
@@ -1122,11 +1279,12 @@ export default function WebsiteTransformation() {
     boxShadow: "0 4px 18px rgba(0,0,0,0.18)", transition: "opacity .15s", fontFamily: "inherit",
   };
 
+  const profile = PROFILES[industry];
+
   return (
     <section style={{ padding: "80px 24px 90px", position: "relative" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
 
-        {/* ── Section header (matches page Pill + h2 style) ── */}
         <div data-anim="up" style={{ textAlign: "center", marginBottom: phase === "idle" ? 48 : 36 }}>
           <div style={{ display: "inline-block", background: "#fff", borderRadius: 100, padding: "6px 18px", fontSize: 13, fontWeight: 500, color: "#555", boxShadow: "0 2px 8px rgba(0,0,0,0.06)", marginBottom: 18 }}>
             Website Transformation
@@ -1137,12 +1295,12 @@ export default function WebsiteTransformation() {
           </h2>
           {phase === "idle" && (
             <p style={{ fontSize: 17, color: "#666", lineHeight: 1.65, maxWidth: 480, margin: "16px auto 0" }}>
-              Gib deine URL ein – wir analysieren deine Website, erkennen die Branche und zeigen dir dein individuelles Redesign.
+              Gib deine URL ein – wir analysieren deine Website, erkennen die Branche und zeigen dir ein individuelles Redesign auf Basis deiner echten Inhalte.
             </p>
           )}
         </div>
 
-        {/* ── IDLE: URL input ── */}
+        {/* ── IDLE ── */}
         {phase === "idle" && (
           <div style={{ maxWidth: 680, margin: "0 auto", display: "flex", flexDirection: "column", gap: 10 }}>
             <div style={{
@@ -1175,12 +1333,12 @@ export default function WebsiteTransformation() {
             </div>
             {urlError && <p style={{ color: "#ef4444", fontSize: 13, margin: 0, paddingLeft: 4 }}>{urlError}</p>}
             <p style={{ color: "#bbb", fontSize: 12, textAlign: "center", margin: 0 }}>
-              100 % kostenlos · Keine Anmeldung · Individuelle Designvorschau
+              100 % kostenlos · Keine Anmeldung · Echte Inhalte, individuelles Design
             </p>
           </div>
         )}
 
-        {/* ── ANALYZING: progress steps ── */}
+        {/* ── ANALYZING ── */}
         {phase === "analyzing" && (
           <div style={{ maxWidth: 560, margin: "0 auto" }}>
             <div style={{ background: "#fff", borderRadius: 20, padding: 32, boxShadow: cardShadow }}>
@@ -1220,10 +1378,10 @@ export default function WebsiteTransformation() {
         )}
 
         {/* ── RESULT ── */}
-        {phase === "result" && (
+        {phase === "result" && realProfile && (
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
 
-            {/* Analysis insights (4 white cards) */}
+            {/* Insight cards — data sourced from real analysis */}
             <div className="resp-grid-4" style={{
               width: "100%", display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 14, marginBottom: 44,
               opacity: revealInsights ? 1 : 0,
@@ -1231,12 +1389,12 @@ export default function WebsiteTransformation() {
               transition: "opacity 0.7s ease, transform 0.7s ease",
             }}>
               {[
-                { label: "Erkannte Branche", value: profile.label, icon: "🎯", color: "#6366f1" },
-                { label: "Größtes Problem", value: problem, icon: "⚠️", color: "#ef4444" },
-                { label: "Conversion-Potenzial", value: potential, icon: "📈", color: "#22c55e" },
-                { label: "Designrichtung", value: profile.direction, icon: "✨", color: "#f59e0b" },
+                { label: "Erkannte Branche", value: realProfile.label, icon: "🎯", accent: "#6366f1" },
+                { label: "Größtes Problem", value: specificProblem, icon: "⚠️", accent: "#ef4444" },
+                { label: "Conversion-Potenzial", value: specificPotential, icon: "📈", accent: "#22c55e" },
+                { label: "Designrichtung", value: realProfile.direction, icon: "✨", accent: "#f59e0b" },
               ].map(card => (
-                <div key={card.label} style={{ background: "#fff", borderRadius: 18, padding: "20px 20px", boxShadow: cardShadow }}>
+                <div key={card.label} style={{ background: "#fff", borderRadius: 18, padding: "20px", boxShadow: cardShadow }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
                     <span style={{ fontSize: 15 }}>{card.icon}</span>
                     <span style={{ fontSize: 10, fontWeight: 700, color: "#bbb", letterSpacing: 1.2, textTransform: "uppercase" }}>{card.label}</span>
@@ -1246,16 +1404,20 @@ export default function WebsiteTransformation() {
               ))}
             </div>
 
-            {/* Before/After label */}
+            {/* Before / After label row */}
             <div style={{
               display: "flex", alignItems: "center", gap: 12, marginBottom: 32, flexWrap: "wrap", justifyContent: "center",
               opacity: revealDesktop ? 1 : 0,
               transform: revealDesktop ? "translateY(0)" : "translateY(16px)",
               transition: "opacity 0.6s ease, transform 0.6s ease",
             }}>
-              <span style={{ background: "#fff1f1", border: "1px solid #fecaca", borderRadius: 100, padding: "5px 14px", color: "#ef4444", fontSize: 12, fontWeight: 600 }}>Vorher: {domain}</span>
+              <span style={{ background: "#fff1f1", border: "1px solid #fecaca", borderRadius: 100, padding: "5px 14px", color: "#ef4444", fontSize: 12, fontWeight: 600 }}>
+                Vorher: {domain}
+              </span>
               <span style={{ color: "#ccc", fontSize: 16 }}>→</span>
-              <span style={{ background: "#f0fdf4", border: "1px solid #86efac", borderRadius: 100, padding: "5px 14px", color: "#16a34a", fontSize: 12, fontWeight: 600 }}>Nachher: moondesignz Redesign</span>
+              <span style={{ background: "#f0fdf4", border: "1px solid #86efac", borderRadius: 100, padding: "5px 14px", color: "#16a34a", fontSize: 12, fontWeight: 600 }}>
+                Nachher: {realProfile.brandName} – neu gestaltet
+              </span>
               <button onClick={reset} style={{ background: "#f4f4f4", border: "1px solid rgba(0,0,0,0.08)", borderRadius: 100, padding: "5px 14px", color: "#888", fontSize: 12, cursor: "pointer", fontFamily: "inherit", transition: "color 0.15s" }}
                 onMouseEnter={e => e.currentTarget.style.color = "#111"}
                 onMouseLeave={e => e.currentTarget.style.color = "#888"}>
@@ -1266,7 +1428,6 @@ export default function WebsiteTransformation() {
             {/* Device mockups */}
             <div className="wt-devices" style={{ display: "flex", alignItems: "flex-end", justifyContent: "center", gap: 28 }}>
 
-              {/* Phone – left */}
               <div className="wt-phone" style={{
                 opacity: revealPhone ? 1 : 0,
                 transform: revealPhone ? "translateY(0) rotate(-2deg)" : "translateY(60px) rotate(-2deg)",
@@ -1276,13 +1437,12 @@ export default function WebsiteTransformation() {
               }}>
                 <PhoneFrame cW={phoneW} cH={phoneH}>
                   <Scaled w={390} h={844} scale={phoneScale}>
-                    <MobileMockup industry={industry} brand={brand} profile={profile} />
+                    <MobileMockup industry={industry} rp={realProfile} />
                   </Scaled>
                 </PhoneFrame>
                 <p style={{ color: "#bbb", fontSize: 10, fontWeight: 700, textAlign: "center", marginTop: 10, letterSpacing: 1.2, textTransform: "uppercase" }}>Smartphone</p>
               </div>
 
-              {/* Desktop – center */}
               <div style={{
                 opacity: revealDesktop ? 1 : 0,
                 transform: revealDesktop ? "translateY(0)" : "translateY(80px)",
@@ -1291,13 +1451,12 @@ export default function WebsiteTransformation() {
               }}>
                 <LaptopFrame cW={deskW} cH={deskH}>
                   <Scaled w={1440} h={900} scale={deskScale}>
-                    <MockupDesktop industry={industry} brand={brand} profile={profile} />
+                    <MockupDesktop industry={industry} rp={realProfile} />
                   </Scaled>
                 </LaptopFrame>
                 <p style={{ color: "#bbb", fontSize: 10, fontWeight: 700, textAlign: "center", marginTop: 10, letterSpacing: 1.2, textTransform: "uppercase" }}>Desktop</p>
               </div>
 
-              {/* Tablet – right */}
               <div className="wt-tablet" style={{
                 opacity: revealTablet ? 1 : 0,
                 transform: revealTablet ? "translateY(0) rotate(1.5deg)" : "translateY(60px) rotate(1.5deg)",
@@ -1307,12 +1466,19 @@ export default function WebsiteTransformation() {
               }}>
                 <TabletFrame cW={tabW} cH={tabH}>
                   <Scaled w={1440} h={900} scale={tabScale}>
-                    <MockupDesktop industry={industry} brand={brand} profile={profile} />
+                    <MockupDesktop industry={industry} rp={realProfile} />
                   </Scaled>
                 </TabletFrame>
                 <p style={{ color: "#bbb", fontSize: 10, fontWeight: 700, textAlign: "center", marginTop: 10, letterSpacing: 1.2, textTransform: "uppercase" }}>Tablet</p>
               </div>
             </div>
+
+            {/* Debug info strip (only shown when fetch fails, helps UX) */}
+            {siteData && !siteData.success && (
+              <div style={{ marginTop: 20, padding: "10px 18px", background: "#fffbeb", border: "1px solid #fde68a", borderRadius: 10, fontSize: 12, color: "#92400e" }}>
+                Hinweis: Die Website war nicht vollständig abrufbar ({siteData.error ?? "unbekannter Fehler"}). Das Redesign basiert auf dem Domainnamen.
+              </div>
+            )}
 
             {/* CTA */}
             <div style={{
@@ -1321,7 +1487,7 @@ export default function WebsiteTransformation() {
               transform: revealCTA ? "translateY(0)" : "translateY(28px)",
               transition: "opacity 0.8s ease, transform 0.8s ease",
             }}>
-              <p style={{ color: "#888", fontSize: 14, margin: "0 0 10px" }}>Das könnte dein neuer Online-Auftritt sein.</p>
+              <p style={{ color: "#888", fontSize: 14, margin: "0 0 10px" }}>Das könnte der neue Online-Auftritt von {realProfile.brandName} sein.</p>
               <h3 style={{ fontSize: "clamp(20px,3vw,34px)", fontWeight: 800, letterSpacing: -1, margin: "0 0 28px", color: "#0a0a0a", lineHeight: 1.2 }}>
                 Willst du so eine Website<br />für dein Business?
               </h3>
