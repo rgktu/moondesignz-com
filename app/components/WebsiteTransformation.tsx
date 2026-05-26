@@ -1475,9 +1475,9 @@ export default function WebsiteTransformation() {
           <h2 style={h2style}>
             Wie sieht deine Website<br />
             <span style={{
-              color: "rgba(29, 78, 216, 0.1)",
-              WebkitTextStroke: "1.5px rgba(29, 78, 216, 0.42)",
-              textShadow: "0 0 34px rgba(29, 78, 216, 0.32)",
+              color: "rgba(104, 132, 238, 0.35)",
+              WebkitTextStroke: "1.5px rgba(82, 112, 228, 0.78)",
+              textShadow: "0 0 34px rgba(82, 112, 228, 0.38)",
             }}>in Zukunft aus?</span>
           </h2>
           {phase === "idle" && (
