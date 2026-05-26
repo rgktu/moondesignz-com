@@ -11,6 +11,11 @@ function extractMeta(html: string, name: string): string {
   return (a?.[1] ?? b?.[1] ?? "").trim();
 }
 
+function absolutizeUrl(src: string, origin: string): string {
+  try { return new URL(src, origin).toString(); }
+  catch { return src; }
+}
+
 function decodeEntities(t: string): string {
   return t
     .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
@@ -101,6 +106,76 @@ function extractThemeColor(html: string): string {
   return "";
 }
 
+function extractImages(html: string, origin: string): { src: string; alt: string }[] {
+  const images: { src: string; alt: string }[] = [];
+  const og = extractMeta(html, "og:image") || extractMeta(html, "twitter:image");
+  if (og) images.push({ src: absolutizeUrl(decodeEntities(og), origin), alt: "Hero image" });
+
+  const imgR = /<img[^>]+>/gi;
+  let m;
+  while ((m = imgR.exec(html)) !== null) {
+    const tag = m[0];
+    const src = tag.match(/\s(?:src|data-src|data-lazy-src)=["']([^"']+)["']/i)?.[1] ?? "";
+    if (!src || src.startsWith("data:") || src.endsWith(".svg")) continue;
+    const alt = tag.match(/\salt=["']([^"']{0,120})["']/i)?.[1] ?? "";
+    const width = Number(tag.match(/\swidth=["']?(\d{2,5})/i)?.[1] ?? 0);
+    const height = Number(tag.match(/\sheight=["']?(\d{2,5})/i)?.[1] ?? 0);
+    const looksUseful = width === 0 || height === 0 || width * height > 20_000;
+    if (looksUseful) images.push({ src: absolutizeUrl(decodeEntities(src), origin), alt: decodeEntities(alt).trim() });
+  }
+
+  const seen = new Set<string>();
+  return images.filter(img => {
+    if (seen.has(img.src)) return false;
+    seen.add(img.src);
+    return true;
+  }).slice(0, 10);
+}
+
+function extractColors(html: string): string[] {
+  const colors = new Map<string, number>();
+  const add = (color: string) => {
+    const normalized = color.length === 4
+      ? "#" + color[1] + color[1] + color[2] + color[2] + color[3] + color[3]
+      : color.toLowerCase();
+    const r = parseInt(normalized.slice(1, 3), 16);
+    const g = parseInt(normalized.slice(3, 5), 16);
+    const b = parseInt(normalized.slice(5, 7), 16);
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const lightness = (max + min) / 2;
+    const saturation = max - min;
+    if (lightness < 18 || lightness > 238 || saturation < 18) return;
+    colors.set(normalized, (colors.get(normalized) ?? 0) + 1);
+  };
+
+  html.match(/#[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?\b/g)?.forEach(add);
+  html.match(/rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)/gi)?.forEach(rgb => {
+    const nums = rgb.match(/\d{1,3}/g)?.map(Number) ?? [];
+    if (nums.length === 3) add("#" + nums.map(n => Math.max(0, Math.min(255, n)).toString(16).padStart(2, "0")).join(""));
+  });
+
+  return [...colors.entries()].sort((a, b) => b[1] - a[1]).map(([c]) => c).slice(0, 8);
+}
+
+function extractTextSnippets(html: string): string[] {
+  const snippets: string[] = [];
+  const source = html
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ");
+  const tags = ["p", "li"];
+  for (const tag of tags) {
+    const regex = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "gi");
+    let m;
+    while ((m = regex.exec(source)) !== null) {
+      const text = decodeEntities(m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+      if (text.length >= 35 && text.length <= 170 && !/(cookie|datenschutz|impressum|copyright)/i.test(text)) {
+        snippets.push(text);
+      }
+    }
+  }
+  return [...new Set(snippets)].slice(0, 12);
+}
+
 function extractSchemaType(html: string): string {
   const blocks = html.match(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi);
   if (!blocks) return "";
@@ -182,6 +257,7 @@ export async function POST(req: NextRequest) {
 
     const title = extractTag(html, "title") || extractMeta(html, "og:title");
     const bodyText = extractBodyText(html);
+    const origin = new URL(full).origin;
 
     return NextResponse.json({
       success: true,
@@ -199,6 +275,9 @@ export async function POST(req: NextRequest) {
       themeColor: extractThemeColor(html),
       schemaType: extractSchemaType(html),
       location: extractLocation(html, bodyText),
+      images: extractImages(html, origin),
+      colors: extractColors(html),
+      textSnippets: extractTextSnippets(html),
     });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Fetch-Fehler";

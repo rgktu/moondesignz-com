@@ -1,5 +1,7 @@
 "use client";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
+
+/* eslint-disable @typescript-eslint/no-unused-vars -- old static mockups are kept as visual references while the dynamic generator owns rendering. */
 
 /* ═══════════════════════════════════════════════════════
    TYPES
@@ -45,6 +47,13 @@ interface RealProfile {
   colors: Colors;
   label: string;
   direction: string;
+  confidence: number;
+  confidenceLabel: string;
+  images: { src: string; alt: string }[];
+  palette: string[];
+  snippets: string[];
+  layoutSeed: number;
+  designStyle: "editorial" | "conversion" | "premium" | "local" | "catalog" | "calm";
 }
 
 interface SiteData {
@@ -64,6 +73,9 @@ interface SiteData {
   themeColor?: string;
   schemaType?: string;
   location?: string;
+  images?: { src: string; alt: string }[];
+  colors?: string[];
+  textSnippets?: string[];
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -394,10 +406,10 @@ const KEYWORDS: Record<IndustryKey, string[]> = {
   corporate: ["solutions","gmbh","ag","unternehmensberatung","holding","group","services","b2b","enterprise","management","strategie","consulting","softwareentwicklung","it-dienstleistungen","logistik","pharma","industrie","engineering"],
 };
 
-function detectIndustry(data: SiteData): IndustryKey {
+function getIndustryScores(data: SiteData): Partial<Record<IndustryKey, number>> {
   // Schema.org type has highest confidence
   if (data.schemaType && SCHEMA_MAP[data.schemaType]) {
-    return SCHEMA_MAP[data.schemaType];
+    return { [SCHEMA_MAP[data.schemaType]]: 100 };
   }
 
   const haystack = [
@@ -417,8 +429,25 @@ function detectIndustry(data: SiteData): IndustryKey {
     }
     if (s > 0) scores[ind] = s;
   }
+  return scores;
+}
+
+function detectIndustry(data: SiteData): IndustryKey {
+  const scores = getIndustryScores(data);
   const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
   return (sorted[0]?.[0] as IndustryKey) ?? "corporate";
+}
+
+function industryConfidence(data: SiteData, industry: IndustryKey): number {
+  const scores = getIndustryScores(data);
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const top = Number(scores[industry] ?? 0);
+  const runnerUp = Number(sorted.find(([key]) => key !== industry)?.[1] ?? 0);
+  let confidence = top >= 100 ? 96 : Math.min(92, 38 + top * 5 + Math.max(0, top - runnerUp) * 4);
+  if ((data.title || data.description || data.bodyText) && top >= 4) confidence += 6;
+  if (data.schemaType && SCHEMA_MAP[data.schemaType] === industry) confidence += 8;
+  if (!data.success && top < 5) confidence = 42;
+  return Math.max(30, Math.min(98, Math.round(confidence)));
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -453,8 +482,27 @@ function applyThemeColor(colors: Colors, themeColor: string): Colors {
   };
 }
 
+function readableConfidenceLabel(score: number): string {
+  if (score >= 82) return "hoch";
+  if (score >= 62) return "mittel";
+  return "vorsichtig";
+}
+
+function chooseDesignStyle(industry: IndustryKey, data: SiteData): RealProfile["designStyle"] {
+  if (industry === "restaurant" || industry === "beauty") return "premium";
+  if (industry === "handwerk") return "local";
+  if (industry === "ecommerce" || industry === "immobilien") return "catalog";
+  if (industry === "medizin" || industry === "kanzlei") return "calm";
+  if (industry === "creative") return "editorial";
+  const haystack = `${data.title ?? ""} ${data.description ?? ""} ${data.bodyText ?? ""}`.toLowerCase();
+  if (/(shop|produkt|kollektion|objekt|angebot)/.test(haystack)) return "catalog";
+  if (/(lokal|meister|service|notdienst|termin)/.test(haystack)) return "local";
+  return hashStr(data.domain) % 2 === 0 ? "conversion" : "premium";
+}
+
 function buildRealProfile(data: SiteData, industry: IndustryKey): RealProfile {
   const base = PROFILES[industry];
+  const confidence = industryConfidence(data, industry);
 
   // Brand name: API-extracted > domain-based
   const rawBrand = (data.brandName || "").trim();
@@ -491,7 +539,8 @@ function buildRealProfile(data: SiteData, industry: IndustryKey): RealProfile {
   const heroHeadline = base.heroHeadline(brandName).split("\n");
 
   // Colors: apply theme-color override if meaningful
-  const colors = applyThemeColor(base.colors, data.themeColor ?? "");
+  const bestDetectedColor = (data.colors ?? [])[0] ?? data.themeColor ?? "";
+  const colors = applyThemeColor(base.colors, bestDetectedColor);
 
   return {
     brandName,
@@ -505,7 +554,14 @@ function buildRealProfile(data: SiteData, industry: IndustryKey): RealProfile {
     location: data.location ?? "",
     colors,
     label: base.label,
-    direction: base.direction,
+    direction: confidence < 62 ? `Neutral und branchennah, da die Analyse nur ${readableConfidenceLabel(confidence)} sicher ist` : base.direction,
+    confidence,
+    confidenceLabel: readableConfidenceLabel(confidence),
+    images: data.images ?? [],
+    palette: data.colors ?? [],
+    snippets: data.textSnippets ?? [],
+    layoutSeed: hashStr(`${data.domain}-${industry}-${brandName}`),
+    designStyle: chooseDesignStyle(industry, data),
   };
 }
 
@@ -1125,29 +1181,135 @@ function MobileMockup({ industry, rp }: { industry: IndustryKey; rp: RealProfile
   );
 }
 
+function MockImage({ rp, industry, variant = 0, style }: { rp: RealProfile; industry: IndustryKey; variant?: number; style?: React.CSSProperties }) {
+  const c = rp.colors;
+  const img = rp.images[(variant + rp.layoutSeed) % Math.max(1, rp.images.length)];
+  const topics: Record<IndustryKey, string> = {
+    restaurant: "Food / Ambiente", immobilien: "Objekt / Standort", handwerk: "Projekt / Arbeit",
+    fitness: "Training / Studio", beauty: "Behandlung / Ergebnis", kanzlei: "Kanzlei / Beratung",
+    medizin: "Praxis / Team", ecommerce: "Produkt / Kollektion", creative: "Case Study / Visual",
+    coaching: "Person / Workshop", corporate: "Team / Leistung",
+  };
+  return (
+    <div style={{
+      borderRadius: 18,
+      border: `1px solid ${c.cardBorder}`,
+      overflow: "hidden",
+      position: "relative",
+      background: img
+        ? `linear-gradient(135deg, ${c.accent}22, rgba(0,0,0,0.18)), url("${img.src}") center/cover`
+        : `linear-gradient(135deg, ${c.accent}30, ${c.cardBorder}), linear-gradient(45deg, transparent 45%, ${c.accent}22 45%, ${c.accent}22 55%, transparent 55%)`,
+      ...style,
+    }}>
+      <div style={{ position: "absolute", left: 16, bottom: 16, right: 16, color: "#fff", fontSize: 12, fontWeight: 800, textShadow: "0 2px 14px rgba(0,0,0,0.45)" }}>
+        {img?.alt || topics[industry]}
+      </div>
+    </div>
+  );
+}
+
+function SectionCard({ label, title, c, compact = false }: { label: string; title: string; c: Colors; compact?: boolean }) {
+  return (
+    <div style={{ background: c.cardBg, border: `1px solid ${c.cardBorder}`, borderRadius: 14, padding: compact ? "13px 14px" : "18px 20px" }}>
+      <div style={{ width: compact ? 24 : 34, height: compact ? 24 : 34, borderRadius: 9, background: `${c.accent}24`, marginBottom: compact ? 8 : 12 }} />
+      <div style={{ color: c.heroText, fontWeight: 800, fontSize: compact ? 12 : 15, lineHeight: 1.25 }}>{title}</div>
+      <div style={{ color: c.subtleText, fontSize: compact ? 10 : 12, marginTop: 5 }}>{label}</div>
+    </div>
+  );
+}
+
+function DynamicDesktopMockup({ industry, rp }: { industry: IndustryKey; rp: RealProfile }) {
+  const c = rp.colors;
+  const seed = rp.layoutSeed;
+  const isDark = ["restaurant", "handwerk", "fitness", "kanzlei", "creative"].includes(industry);
+  const split = seed % 3;
+  const imageFirst = split === 1;
+  const editorial = rp.designStyle === "editorial";
+  const catalog = rp.designStyle === "catalog";
+  const calm = rp.designStyle === "calm";
+  const heroTitle = rp.heroHeadline.join(" ");
+  const snippet = rp.snippets[seed % Math.max(1, rp.snippets.length)] || rp.heroSub;
+  const bg = isDark
+    ? `radial-gradient(circle at ${split === 2 ? "80% 10%" : "20% 0%"}, ${c.accent}26, transparent 36%), ${c.pageBg}`
+    : `linear-gradient(135deg, ${c.pageBg}, ${c.accentSoft})`;
+
+  return (
+    <div style={{ width: 1440, height: 900, background: bg, fontFamily: "-apple-system,sans-serif", overflow: "hidden", position: "relative", userSelect: "none" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: editorial ? "flex-start" : "space-between", gap: 36, padding: "24px 72px", borderBottom: `1px solid ${c.divider}`, background: isDark ? "rgba(0,0,0,0.12)" : "rgba(255,255,255,0.68)", backdropFilter: "blur(14px)" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 230 }}>
+          <div style={{ width: 32, height: 32, borderRadius: catalog ? 6 : 10, background: c.accent, boxShadow: `0 8px 24px ${c.accent}38` }} />
+          <span style={{ color: c.heroText, fontWeight: 900, fontSize: editorial ? 22 : 18, letterSpacing: 0 }}>{rp.brandName}</span>
+        </div>
+        <div style={{ display: "flex", gap: editorial ? 42 : 28, marginLeft: editorial ? "auto" : 0 }}>
+          {rp.navLinks.slice(0, 5).map(l => <span key={l} style={{ color: c.bodyText, fontSize: 14, fontWeight: 600 }}>{l}</span>)}
+        </div>
+        <div style={{ background: c.accent, color: industry === "fitness" ? "#050505" : "#fff", borderRadius: catalog ? 8 : 100, padding: "11px 24px", fontSize: 14, fontWeight: 800 }}>{rp.heroCta}</div>
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: imageFirst ? "0.95fr 1.05fr" : editorial ? "1.2fr .8fr" : "1fr .92fr", gap: 48, alignItems: "center", padding: "54px 72px 34px" }}>
+        {imageFirst && <MockImage rp={rp} industry={industry} style={{ height: 424 }} />}
+        <div>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: isDark ? `${c.accent}18` : "#fff", border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "7px 15px", color: c.accent, fontSize: 12, fontWeight: 800, marginBottom: 20 }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: c.accent }} />
+            {locBadge(industry, rp.location)}
+          </div>
+          <div style={{ color: c.heroText, fontSize: editorial ? 78 : calm ? 54 : 62, lineHeight: editorial ? 0.96 : 1.04, fontWeight: 950, letterSpacing: 0, maxWidth: 650, marginBottom: 22 }}>
+            {heroTitle}
+          </div>
+          <p style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.7, maxWidth: 510, margin: "0 0 30px" }}>{snippet}</p>
+          <div style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 32 }}>
+            <div style={{ background: c.accent, color: industry === "fitness" ? "#050505" : "#fff", borderRadius: catalog ? 8 : 100, padding: "14px 30px", fontSize: 15, fontWeight: 850 }}>{rp.heroCta}</div>
+            <div style={{ color: c.bodyText, border: `1px solid ${c.cardBorder}`, borderRadius: catalog ? 8 : 100, padding: "14px 24px", fontSize: 15, fontWeight: 700 }}>{rp.phone || "Mehr erfahren"}</div>
+          </div>
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            {rp.trust.slice(0, 3).map(t => <span key={t} style={{ color: c.bodyText, background: c.cardBg, border: `1px solid ${c.cardBorder}`, borderRadius: 100, padding: "8px 13px", fontSize: 12, fontWeight: 700 }}>{t}</span>)}
+          </div>
+        </div>
+        {!imageFirst && (
+          <div style={{ display: "grid", gridTemplateColumns: split === 2 ? "1fr" : "1fr 1fr", gap: 14 }}>
+            <MockImage rp={rp} industry={industry} style={{ height: split === 2 ? 252 : 390, gridColumn: split === 2 ? "auto" : "span 2" }} />
+            {rp.services.slice(0, 2).map((s, i) => <SectionCard key={s} label={i === 0 ? rp.heroCta : "Mehr erfahren"} title={s} c={c} />)}
+          </div>
+        )}
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: catalog ? "1.2fr 1fr 1fr 1fr" : split === 2 ? "1fr 1fr" : "repeat(4,1fr)", gap: 14, padding: "0 72px" }}>
+        {rp.services.slice(0, catalog ? 4 : split === 2 ? 2 : 4).map((s, i) => (
+          <SectionCard key={s} label={["Leistung", "Vorteil", "Ablauf", "Kontakt"][i] ?? "Detail"} title={s} c={c} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DynamicTabletMockup({ industry, rp }: { industry: IndustryKey; rp: RealProfile }) {
+  const c = rp.colors;
+  const isDark = ["restaurant", "handwerk", "fitness", "kanzlei", "creative"].includes(industry);
+  return (
+    <div style={{ width: 820, height: 1180, background: c.pageBg, fontFamily: "-apple-system,sans-serif", overflow: "hidden", position: "relative", userSelect: "none" }}>
+      <div style={{ padding: "30px 38px", display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: `1px solid ${c.divider}` }}>
+        <span style={{ color: c.heroText, fontWeight: 900, fontSize: 22 }}>{rp.brandName}</span>
+        <div style={{ background: c.accent, color: industry === "fitness" ? "#050505" : "#fff", borderRadius: 100, padding: "12px 22px", fontSize: 14, fontWeight: 800 }}>{rp.heroCta}</div>
+      </div>
+      <div style={{ padding: "42px 38px 26px" }}>
+        <MockImage rp={rp} industry={industry} style={{ height: 310, marginBottom: 28 }} />
+        <div style={{ color: c.accent, fontSize: 12, fontWeight: 900, marginBottom: 12, textTransform: "uppercase" }}>{rp.label}</div>
+        <div style={{ color: c.heroText, fontSize: 50, lineHeight: 1.02, fontWeight: 950, letterSpacing: 0, marginBottom: 18 }}>{rp.heroHeadline.join(" ")}</div>
+        <p style={{ color: c.bodyText, fontSize: 17, lineHeight: 1.65, margin: "0 0 26px" }}>{rp.heroSub}</p>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          {rp.services.slice(0, 4).map(s => <SectionCard key={s} label="Direkt erreichbar" title={s} c={c} compact />)}
+        </div>
+      </div>
+      <div style={{ margin: "0 38px", padding: "18px 22px", background: isDark ? c.cardBg : "#fff", border: `1px solid ${c.cardBorder}`, borderRadius: 18, display: "flex", justifyContent: "space-between", color: c.bodyText, fontSize: 13, fontWeight: 700 }}>
+        {rp.trust.slice(0, 3).map(t => <span key={t}>{t}</span>)}
+      </div>
+    </div>
+  );
+}
+
 /* ── Dispatch mockup by industry ── */
 function MockupDesktop({ industry, rp }: { industry: IndustryKey; rp: RealProfile }) {
-  switch (industry) {
-    case "restaurant":
-    case "kanzlei":
-      return <DarkLuxuryMockup industry={industry} rp={rp} />;
-    case "handwerk":
-    case "fitness":
-      return <DarkBoldMockup industry={industry} rp={rp} />;
-    case "immobilien":
-    case "medizin":
-    case "corporate":
-      return <LightProfessionalMockup industry={industry} rp={rp} />;
-    case "beauty":
-    case "coaching":
-      return <LightWarmMockup industry={industry} rp={rp} />;
-    case "creative":
-      return <EditorialMockup rp={rp} />;
-    case "ecommerce":
-      return <EcommerceMockup rp={rp} />;
-    default:
-      return <LightProfessionalMockup industry={industry} rp={rp} />;
-  }
+  return <DynamicDesktopMockup industry={industry} rp={rp} />;
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -1184,6 +1346,8 @@ export default function WebsiteTransformation() {
   const [revealDesktop, setRevealDesktop] = useState(false);
   const [revealTablet, setRevealTablet] = useState(false);
   const [revealCTA, setRevealCTA] = useState(false);
+  const [previewDevice, setPreviewDevice] = useState<"desktop" | "tablet" | "mobile" | null>(null);
+  const mockupRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   const [deskScale, setDeskScale] = useState(0.36);
   useEffect(() => {
@@ -1198,9 +1362,9 @@ export default function WebsiteTransformation() {
 
   const deskW = Math.round(1440 * deskScale);
   const deskH = Math.round(900 * deskScale);
-  const tabScale = 0.194;
-  const tabW = Math.round(1440 * tabScale);
-  const tabH = Math.round(900 * tabScale);
+  const tabScale = 0.245;
+  const tabW = Math.round(820 * tabScale);
+  const tabH = Math.round(1180 * tabScale);
   const phoneScale = 0.360;
   const phoneW = Math.round(390 * phoneScale);
   const phoneH = Math.round(844 * phoneScale);
@@ -1221,6 +1385,8 @@ export default function WebsiteTransformation() {
     setCompletedSteps([]);
     setSiteData(null);
     setRealProfile(null);
+    setRevealInsights(false); setRevealPhone(false); setRevealDesktop(false);
+    setRevealTablet(false); setRevealCTA(false);
 
     const fetchPromise = fetch("/api/analyze-website", {
       method: "POST",
@@ -1240,8 +1406,10 @@ export default function WebsiteTransformation() {
     const [data] = await Promise.all([fetchPromise, new Promise(r => setTimeout(r, minDuration))]);
 
     const sd: SiteData = { success: data.success ?? false, domain: extractDomain(fullUrl), ...data };
-    const detectedIndustry = detectIndustry(sd);
-    const rp = buildRealProfile(sd, detectedIndustry);
+    const rawIndustry = detectIndustry(sd);
+    const rawProfile = buildRealProfile(sd, rawIndustry);
+    const detectedIndustry = rawProfile.confidence < 50 ? "corporate" : rawIndustry;
+    const rp = detectedIndustry === rawIndustry ? rawProfile : buildRealProfile(sd, "corporate");
     const [problem, potential] = detectSpecificProblems(sd, detectedIndustry);
 
     setSiteData(sd);
@@ -1260,9 +1428,6 @@ export default function WebsiteTransformation() {
       const t3 = setTimeout(() => setRevealTablet(true), 820);
       const t4 = setTimeout(() => setRevealCTA(true), 1100);
       return () => { clearTimeout(t0); clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); };
-    } else {
-      setRevealInsights(false); setRevealPhone(false); setRevealDesktop(false);
-      setRevealTablet(false); setRevealCTA(false);
     }
   }, [phase]);
 
@@ -1270,6 +1435,24 @@ export default function WebsiteTransformation() {
     setPhase("idle"); setInputUrl(""); setUrl(""); setUrlError("");
     setCurrentStep(-1); setCompletedSteps([]); setSiteData(null);
     setRealProfile(null); setSpecificProblem(""); setSpecificPotential("");
+    setPreviewDevice(null);
+    setRevealInsights(false); setRevealPhone(false); setRevealDesktop(false);
+    setRevealTablet(false); setRevealCTA(false);
+  };
+
+  const downloadMockup = (device: "desktop" | "tablet" | "mobile") => {
+    const node = mockupRefs.current[device];
+    if (!node || !realProfile) return;
+    const width = device === "desktop" ? 1440 : device === "tablet" ? 820 : 390;
+    const height = device === "desktop" ? 900 : device === "tablet" ? 1180 : 844;
+    const html = node.innerHTML.replace(/&nbsp;/g, " ");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml">${html}</div></foreignObject></svg>`;
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${realProfile.brandName.toLowerCase().replace(/[^a-z0-9]+/gi, "-")}-${device}-redesign.svg`;
+    a.click();
+    URL.revokeObjectURL(a.href);
   };
 
   const btnPrimary: React.CSSProperties = {
@@ -1278,8 +1461,6 @@ export default function WebsiteTransformation() {
     display: "inline-flex", alignItems: "center", gap: 7,
     boxShadow: "0 4px 18px rgba(0,0,0,0.18)", transition: "opacity .15s", fontFamily: "inherit",
   };
-
-  const profile = PROFILES[industry];
 
   return (
     <section style={{ padding: "80px 24px 90px", position: "relative" }}>
@@ -1389,7 +1570,7 @@ export default function WebsiteTransformation() {
               transition: "opacity 0.7s ease, transform 0.7s ease",
             }}>
               {[
-                { label: "Erkannte Branche", value: realProfile.label, icon: "🎯", accent: "#6366f1" },
+                { label: "Erkannte Branche", value: `${realProfile.label} · Sicherheit ${realProfile.confidenceLabel}`, icon: "🎯", accent: "#6366f1" },
                 { label: "Größtes Problem", value: specificProblem, icon: "⚠️", accent: "#ef4444" },
                 { label: "Conversion-Potenzial", value: specificPotential, icon: "📈", accent: "#22c55e" },
                 { label: "Designrichtung", value: realProfile.direction, icon: "✨", accent: "#f59e0b" },
@@ -1435,11 +1616,17 @@ export default function WebsiteTransformation() {
                 transformOrigin: "bottom center",
                 display: "flex", flexDirection: "column", alignItems: "center",
               }}>
-                <PhoneFrame cW={phoneW} cH={phoneH}>
-                  <Scaled w={390} h={844} scale={phoneScale}>
-                    <MobileMockup industry={industry} rp={realProfile} />
-                  </Scaled>
-                </PhoneFrame>
+                <button aria-label="Smartphone Mockup öffnen" onClick={() => setPreviewDevice("mobile")} style={{ border: "none", background: "transparent", padding: 0, cursor: "zoom-in", borderRadius: 42, transition: "transform .18s" }}
+                  onMouseEnter={e => e.currentTarget.style.transform = "translateY(-4px)"}
+                  onMouseLeave={e => e.currentTarget.style.transform = "translateY(0)"}>
+                  <PhoneFrame cW={phoneW} cH={phoneH}>
+                    <Scaled w={390} h={844} scale={phoneScale}>
+                      <div ref={el => { mockupRefs.current.mobile = el; }}>
+                        <MobileMockup industry={industry} rp={realProfile} />
+                      </div>
+                    </Scaled>
+                  </PhoneFrame>
+                </button>
                 <p style={{ color: "#bbb", fontSize: 10, fontWeight: 700, textAlign: "center", marginTop: 10, letterSpacing: 1.2, textTransform: "uppercase" }}>Smartphone</p>
               </div>
 
@@ -1449,11 +1636,17 @@ export default function WebsiteTransformation() {
                 transition: "opacity 0.9s cubic-bezier(0.34,1.56,0.64,1), transform 0.9s cubic-bezier(0.34,1.56,0.64,1)",
                 display: "flex", flexDirection: "column", alignItems: "center",
               }}>
-                <LaptopFrame cW={deskW} cH={deskH}>
-                  <Scaled w={1440} h={900} scale={deskScale}>
-                    <MockupDesktop industry={industry} rp={realProfile} />
-                  </Scaled>
-                </LaptopFrame>
+                <button aria-label="Desktop Mockup öffnen" onClick={() => setPreviewDevice("desktop")} style={{ border: "none", background: "transparent", padding: 0, cursor: "zoom-in", borderRadius: 18, transition: "transform .18s" }}
+                  onMouseEnter={e => e.currentTarget.style.transform = "translateY(-5px)"}
+                  onMouseLeave={e => e.currentTarget.style.transform = "translateY(0)"}>
+                  <LaptopFrame cW={deskW} cH={deskH}>
+                    <Scaled w={1440} h={900} scale={deskScale}>
+                      <div ref={el => { mockupRefs.current.desktop = el; }}>
+                        <MockupDesktop industry={industry} rp={realProfile} />
+                      </div>
+                    </Scaled>
+                  </LaptopFrame>
+                </button>
                 <p style={{ color: "#bbb", fontSize: 10, fontWeight: 700, textAlign: "center", marginTop: 10, letterSpacing: 1.2, textTransform: "uppercase" }}>Desktop</p>
               </div>
 
@@ -1464,14 +1657,60 @@ export default function WebsiteTransformation() {
                 transformOrigin: "bottom center",
                 display: "flex", flexDirection: "column", alignItems: "center",
               }}>
-                <TabletFrame cW={tabW} cH={tabH}>
-                  <Scaled w={1440} h={900} scale={tabScale}>
-                    <MockupDesktop industry={industry} rp={realProfile} />
-                  </Scaled>
-                </TabletFrame>
+                <button aria-label="Tablet Mockup öffnen" onClick={() => setPreviewDevice("tablet")} style={{ border: "none", background: "transparent", padding: 0, cursor: "zoom-in", borderRadius: 24, transition: "transform .18s" }}
+                  onMouseEnter={e => e.currentTarget.style.transform = "translateY(-4px)"}
+                  onMouseLeave={e => e.currentTarget.style.transform = "translateY(0)"}>
+                  <TabletFrame cW={tabW} cH={tabH}>
+                    <Scaled w={820} h={1180} scale={tabScale}>
+                      <div ref={el => { mockupRefs.current.tablet = el; }}>
+                        <DynamicTabletMockup industry={industry} rp={realProfile} />
+                      </div>
+                    </Scaled>
+                  </TabletFrame>
+                </button>
                 <p style={{ color: "#bbb", fontSize: 10, fontWeight: 700, textAlign: "center", marginTop: 10, letterSpacing: 1.2, textTransform: "uppercase" }}>Tablet</p>
               </div>
             </div>
+
+            {previewDevice && (
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-label="Redesign Mockup Vorschau"
+                onClick={() => setPreviewDevice(null)}
+                style={{ position: "fixed", inset: 0, zIndex: 120, background: "rgba(10,10,10,0.72)", backdropFilter: "blur(16px)", padding: "22px", display: "flex", alignItems: "center", justifyContent: "center" }}
+              >
+                <div onClick={e => e.stopPropagation()} style={{ width: "min(1180px, 96vw)", maxHeight: "92vh", overflow: "auto", background: "#fff", borderRadius: 24, border: "1px solid rgba(255,255,255,0.22)", boxShadow: "0 30px 90px rgba(0,0,0,0.45)" }}>
+                  <div style={{ position: "sticky", top: 0, zIndex: 2, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "14px 16px", borderBottom: "1px solid #eee", background: "rgba(255,255,255,0.92)", backdropFilter: "blur(12px)" }}>
+                    <div>
+                      <div style={{ color: "#111", fontSize: 13, fontWeight: 800 }}>{realProfile.brandName} Redesign</div>
+                      <div style={{ color: "#888", fontSize: 12 }}>{previewDevice === "desktop" ? "Desktop Mockup" : previewDevice === "tablet" ? "Tablet Mockup" : "Smartphone Mockup"}</div>
+                    </div>
+                    <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
+                      <button onClick={() => downloadMockup(previewDevice)} style={{ background: "#111", color: "#fff", border: "none", borderRadius: 100, padding: "10px 16px", fontSize: 13, fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>Speichern</button>
+                      <button onClick={() => setPreviewDevice(null)} style={{ background: "#f4f4f4", color: "#111", border: "1px solid #e6e6e6", borderRadius: 100, padding: "10px 16px", fontSize: 13, fontWeight: 800, cursor: "pointer", fontFamily: "inherit" }}>Schließen</button>
+                    </div>
+                  </div>
+                  <div style={{ padding: 22, display: "flex", justifyContent: "center", background: "#f4f4f4" }}>
+                    {previewDevice === "desktop" && (
+                      <Scaled w={1440} h={900} scale={typeof window !== "undefined" && window.innerWidth < 900 ? Math.min(0.56, (window.innerWidth - 70) / 1440) : 0.72}>
+                        <MockupDesktop industry={industry} rp={realProfile} />
+                      </Scaled>
+                    )}
+                    {previewDevice === "tablet" && (
+                      <Scaled w={820} h={1180} scale={typeof window !== "undefined" && window.innerWidth < 900 ? Math.min(0.64, (window.innerWidth - 70) / 820) : 0.56}>
+                        <DynamicTabletMockup industry={industry} rp={realProfile} />
+                      </Scaled>
+                    )}
+                    {previewDevice === "mobile" && (
+                      <Scaled w={390} h={844} scale={typeof window !== "undefined" && window.innerWidth < 520 ? Math.min(0.78, (window.innerWidth - 70) / 390) : 0.72}>
+                        <MobileMockup industry={industry} rp={realProfile} />
+                      </Scaled>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Debug info strip (only shown when fetch fails, helps UX) */}
             {siteData && !siteData.success && (
