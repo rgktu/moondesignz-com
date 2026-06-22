@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import SiteFooter from "./components/SiteFooter";
 import CookieNotice from "./CookieNotice";
 import WebsiteTransformation from "./components/WebsiteTransformation";
@@ -23,19 +23,68 @@ const WORDS = [
   { icon: "📈", w: "Umsatz",      color: "#f59e0b", x: 62, delay: 52, dur: 82, sz: 10, xDur: 68, yDur: 76 },
 ];
 
-/* Simple calendar data for May 2026 (May 1 = Friday) */
 const DAYS_HEADER = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-const MAY_2026 = [
-  [null, null, null, null,   1,    2,    3 ],
-  [4,    5,    6,    7,    8,    9,   10 ],
-  [11,   12,   13,   14,   15,   16,   17 ],
-  [18,   19,   20,   21,   22,   23,   24 ],
-  [25,   26,   27,   28,   29,   30,   31 ],
-];
-const TIME_SLOTS = ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00"];
+const MONTH_NAMES = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const TIME_SLOTS = ["17:00", "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"];
+const BOOKING_TIME_ZONE = "Europe/Berlin";
+
+type CalendarMonth = { year: number; monthIndex: number };
+
+function getBerlinDateKey() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: BOOKING_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+function parseDateKey(dateKey: string) {
+  const [year, month, day] = dateKey.split("-").map(Number);
+  return { year, monthIndex: month - 1, day };
+}
+
+function getMonthFromDateKey(dateKey: string): CalendarMonth {
+  const { year, monthIndex } = parseDateKey(dateKey);
+  return { year, monthIndex };
+}
+
+function addMonths(month: CalendarMonth, amount: number): CalendarMonth {
+  const date = new Date(Date.UTC(month.year, month.monthIndex + amount, 1));
+  return { year: date.getUTCFullYear(), monthIndex: date.getUTCMonth() };
+}
+
+function getMonthKey(month: CalendarMonth) {
+  return `${month.year}-${String(month.monthIndex + 1).padStart(2, "0")}`;
+}
+
+function buildCalendarDays(month: CalendarMonth) {
+  const firstDay = new Date(Date.UTC(month.year, month.monthIndex, 1)).getUTCDay();
+  const leadingEmptyDays = (firstDay + 6) % 7;
+  const daysInMonth = new Date(Date.UTC(month.year, month.monthIndex + 1, 0)).getUTCDate();
+  return [
+    ...Array.from({ length: leadingEmptyDays }, () => null),
+    ...Array.from({ length: daysInMonth }, (_, index) => {
+      const day = index + 1;
+      return {
+        day,
+        dateKey: `${month.year}-${String(month.monthIndex + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`,
+      };
+    }),
+  ];
+}
+
+function formatBookingDate(dateKey: string) {
+  const { year, monthIndex, day } = parseDateKey(dateKey);
+  return `${day}. ${MONTH_NAMES[monthIndex]} ${year}`;
+}
 
 export default function Home() {
-  const [selectedDay, setSelectedDay] = useState<number | null>(20);
+  const [todayDate, setTodayDate] = useState(getBerlinDateKey);
+  const [calendarMonth, setCalendarMonth] = useState<CalendarMonth>(() => getMonthFromDateKey(getBerlinDateKey()));
+  const [selectedDate, setSelectedDate] = useState(getBerlinDateKey);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -49,41 +98,46 @@ export default function Home() {
   const [contactState, setContactState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [contactError, setContactError] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const currentMonth = getMonthFromDateKey(todayDate);
+  const calendarMonthForView = getMonthKey(calendarMonth) < getMonthKey(currentMonth) ? currentMonth : calendarMonth;
+  const calendarDays = useMemo(() => buildCalendarDays(calendarMonthForView), [calendarMonthForView.year, calendarMonthForView.monthIndex]);
+  const selectedDateForBooking = selectedDate < todayDate ? todayDate : selectedDate;
+  const currentMonthKey = getMonthKey(currentMonth);
+  const visibleMonthKey = getMonthKey(calendarMonthForView);
+  const canGoToPreviousMonth = visibleMonthKey > currentMonthKey;
 
   useEffect(() => {
-    const getEls = () => Array.from(document.querySelectorAll("[data-anim]"));
-    const syncVisible = () => {
-      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-      getEls().forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        const visible = rect.top < viewportHeight - 60 && rect.bottom > 0;
-        el.classList.toggle("anim-in", visible);
-      });
-    };
-    const revealRestoredPage = () => {
-      getEls().forEach((el) => el.classList.add("anim-in"));
-      requestAnimationFrame(syncVisible);
-      window.setTimeout(syncVisible, 80);
-      window.setTimeout(syncVisible, 260);
-    };
+    const els = Array.from(document.querySelectorAll("[data-anim]"));
     const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) =>
-          e.target.classList.toggle("anim-in", e.isIntersecting)
-        ),
-      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" }
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("anim-in");
+          io.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
     );
-    getEls().forEach((el) => io.observe(el));
-    const frame = requestAnimationFrame(syncVisible);
-    window.addEventListener("pageshow", revealRestoredPage);
-    window.addEventListener("popstate", revealRestoredPage);
-    document.addEventListener("visibilitychange", revealRestoredPage);
+    els.forEach((el) => io.observe(el));
+    requestAnimationFrame(() => {
+      els.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          el.classList.add("anim-in");
+          io.unobserve(el);
+        }
+      });
+    });
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const updateToday = () => setTodayDate(getBerlinDateKey());
+    const timer = window.setInterval(updateToday, 60_000);
+    window.addEventListener("focus", updateToday);
     return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("pageshow", revealRestoredPage);
-      window.removeEventListener("popstate", revealRestoredPage);
-      document.removeEventListener("visibilitychange", revealRestoredPage);
-      io.disconnect();
+      window.clearInterval(timer);
+      window.removeEventListener("focus", updateToday);
     };
   }, []);
 
@@ -94,14 +148,13 @@ export default function Home() {
   const isValidEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim());
 
   const bookAppointment = async () => {
-    if (!selectedDay || !selectedTime || !name || !email || !isValidEmail(email)) return;
+    if (!selectedDateForBooking || selectedDateForBooking < todayDate || !selectedTime || !name || !email || !isValidEmail(email)) return;
     setBookingState("loading");
     try {
-      const day = String(selectedDay).padStart(2, "0");
       const res = await fetch("/api/book", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, date: `2026-05-${day}`, time: selectedTime }),
+        body: JSON.stringify({ name, email, date: selectedDateForBooking, time: selectedTime }),
       });
       const data = await res.json();
       if (data.success) {
@@ -1018,9 +1071,22 @@ export default function Home() {
               </div>
               <div className="resp-booking-calendar" style={{ padding: "28px 28px", borderRight: "1px solid #f0f0f0" }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-                  <button style={{ background: "none", border: "none", cursor: "pointer", fontSize: 18, color: "#888", padding: 4 }}>‹</button>
-                  <p style={{ margin: 0, fontWeight: 700, fontSize: 15 }}>Mai 2026</p>
-                  <button style={{ background: "none", border: "none", cursor: "pointer", fontSize: 18, color: "#888", padding: 4 }}>›</button>
+                  <button
+                    aria-label="Vorheriger Monat"
+                    disabled={!canGoToPreviousMonth}
+                    onClick={() => canGoToPreviousMonth && setCalendarMonth(addMonths(calendarMonthForView, -1))}
+                    style={{ background: "none", border: "none", cursor: canGoToPreviousMonth ? "pointer" : "default", fontSize: 18, color: canGoToPreviousMonth ? "#888" : "#ddd", padding: 4 }}
+                  >
+                    ‹
+                  </button>
+                  <p style={{ margin: 0, fontWeight: 700, fontSize: 15 }}>{MONTH_NAMES[calendarMonthForView.monthIndex]} {calendarMonthForView.year}</p>
+                  <button
+                    aria-label="Nächster Monat"
+                    onClick={() => setCalendarMonth(addMonths(calendarMonthForView, 1))}
+                    style={{ background: "none", border: "none", cursor: "pointer", fontSize: 18, color: "#888", padding: 4 }}
+                  >
+                    ›
+                  </button>
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 2, marginBottom: 8 }}>
                   {DAYS_HEADER.map(d => (
@@ -1028,23 +1094,31 @@ export default function Home() {
                   ))}
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(7,1fr)", gap: 3 }}>
-                  {MAY_2026.flat().map((day, idx) => {
-                    const isPast  = day !== null && day <= 17;
-                    const isToday = day === 17;
-                    const isSel   = day === selectedDay;
-                    const isAvail = day !== null && day > 17;
+                  {calendarDays.map((date, idx) => {
+                    const isPast  = date !== null && date.dateKey < todayDate;
+                    const isToday = date?.dateKey === todayDate;
+                    const isSel   = date?.dateKey === selectedDateForBooking;
+                    const isAvail = date !== null && date.dateKey >= todayDate;
                     return (
-                      <button key={idx} onClick={() => isAvail && setSelectedDay(day)}
+                      <button
+                        key={date?.dateKey ?? `empty-${idx}`}
+                        aria-label={date ? formatBookingDate(date.dateKey) : undefined}
+                        onClick={() => {
+                          if (!isAvail || !date) return;
+                          setSelectedDate(date.dateKey);
+                          setSelectedTime(null);
+                          setBookingState("idle");
+                        }}
                         style={{
                           background: isSel ? "#111" : isToday ? "#f4f4f4" : "transparent",
-                          color: isSel ? "#fff" : isPast && !isToday ? "#ccc" : day === null ? "transparent" : "#111",
+                          color: isSel ? "#fff" : isPast && !isToday ? "#ccc" : date === null ? "transparent" : "#111",
                           border: "none", borderRadius: 8, padding: "7px 0", fontSize: 13,
                           fontWeight: isSel || isAvail ? 600 : 400,
                           cursor: isAvail ? "pointer" : "default", position: "relative", outline: "none",
                         }}
                         onMouseEnter={e => { if (isAvail && !isSel) e.currentTarget.style.background = "#f4f4f4"; }}
-                        onMouseLeave={e => { if (!isSel) e.currentTarget.style.background = "transparent"; }}>
-                        {day ?? ""}
+                        onMouseLeave={e => { if (!isSel) e.currentTarget.style.background = isToday ? "#f4f4f4" : "transparent"; }}>
+                        {date?.day ?? ""}
                         {isAvail && !isSel && (
                           <span style={{ position: "absolute", bottom: 2, left: "50%", transform: "translateX(-50%)", width: 4, height: 4, borderRadius: "50%", background: "#22c55e", display: "block" }} />
                         )}
@@ -1063,11 +1137,11 @@ export default function Home() {
                 ) : (
                   <>
                     <p style={{ margin: "0 0 6px", fontWeight: 700, fontSize: 14 }}>
-                      {selectedDay ? `${selectedDay}. Mai 2026` : "Datum wählen"}
+                      {selectedDateForBooking ? formatBookingDate(selectedDateForBooking) : "Datum wählen"}
                     </p>
                     <p style={{ margin: "0 0 12px", fontSize: 12, color: "#aaa" }}>Verfügbare Zeiten</p>
                     <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
-                      {selectedDay && selectedDay > 17 ? TIME_SLOTS.map(t => {
+                      {selectedDateForBooking && selectedDateForBooking >= todayDate ? TIME_SLOTS.map(t => {
                         const isSel = selectedTime === t;
                         return (
                           <button key={t} onClick={() => setSelectedTime(t)}

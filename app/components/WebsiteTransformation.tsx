@@ -1465,19 +1465,41 @@ export default function WebsiteTransformation() {
   };
 
   return (
-    <section style={{ padding: "80px 24px 90px", position: "relative" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+    <section
+      aria-disabled={TRANSFORMATION_DISABLED}
+      style={{
+        padding: "80px 24px 90px",
+        position: "relative",
+        background: TRANSFORMATION_DISABLED
+          ? "linear-gradient(180deg,rgba(244,244,244,0) 0%,#eeeeee 18%,#e9e9e9 82%,rgba(244,244,244,0) 100%)"
+          : "transparent",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 1100,
+          margin: "0 auto",
+          filter: TRANSFORMATION_DISABLED ? "grayscale(1)" : "none",
+          opacity: TRANSFORMATION_DISABLED ? 0.62 : 1,
+          position: "relative",
+        }}
+      >
 
         <div data-anim="up" style={{ textAlign: "center", marginBottom: phase === "idle" ? 48 : 36 }}>
           <div style={{ display: "inline-block", background: "#fff", borderRadius: 100, padding: "6px 18px", fontSize: 13, fontWeight: 500, color: "#555", boxShadow: "0 2px 8px rgba(0,0,0,0.06)", marginBottom: 18 }}>
             Website Transformation
           </div>
+          {TRANSFORMATION_DISABLED && (
+            <div style={{ display: "inline-flex", marginLeft: 10, background: "#e5e5e5", border: "1px solid #d4d4d4", borderRadius: 100, padding: "6px 14px", fontSize: 12, fontWeight: 800, color: "#666", textTransform: "uppercase", letterSpacing: 0.6 }}>
+              Noch nicht aktiviert
+            </div>
+          )}
           <h2 style={h2style}>
             Wie sieht deine Website<br />
             <span style={{
-              color: "rgba(104, 132, 238, 0.35)",
-              WebkitTextStroke: "1.5px rgba(82, 112, 228, 0.78)",
-              textShadow: "0 0 34px rgba(82, 112, 228, 0.38)",
+              color: TRANSFORMATION_DISABLED ? "rgba(120,120,120,0.22)" : "rgba(104, 132, 238, 0.35)",
+              WebkitTextStroke: TRANSFORMATION_DISABLED ? "1.5px rgba(90,90,90,0.45)" : "1.5px rgba(82, 112, 228, 0.78)",
+              textShadow: TRANSFORMATION_DISABLED ? "none" : "0 0 34px rgba(82, 112, 228, 0.38)",
             }}>in Zukunft aus?</span>
           </h2>
           {phase === "idle" && (
@@ -1489,12 +1511,12 @@ export default function WebsiteTransformation() {
 
         {/* ── IDLE ── */}
         {phase === "idle" && (
-          <div style={{ maxWidth: 680, margin: "0 auto", display: "flex", flexDirection: "column", gap: 10 }}>
+          <div style={{ maxWidth: 680, margin: "0 auto", display: "flex", flexDirection: "column", gap: 10, pointerEvents: TRANSFORMATION_DISABLED ? "none" : "auto" }}>
             <div style={{
-              background: "#fff", borderRadius: 18,
-              border: urlError ? "1.5px solid #ef4444" : "1.5px solid rgba(0,0,0,0.08)",
+              background: TRANSFORMATION_DISABLED ? "#ededed" : "#fff", borderRadius: 18,
+              border: urlError ? "1.5px solid #ef4444" : TRANSFORMATION_DISABLED ? "1.5px dashed rgba(0,0,0,0.22)" : "1.5px solid rgba(0,0,0,0.08)",
               padding: "6px 6px 6px 22px", display: "flex", alignItems: "center", gap: 12,
-              boxShadow: "0 4px 24px rgba(0,0,0,0.07)", transition: "border-color 0.2s, box-shadow 0.2s",
+              boxShadow: TRANSFORMATION_DISABLED ? "inset 0 0 0 1px rgba(255,255,255,0.55)" : "0 4px 24px rgba(0,0,0,0.07)", transition: "border-color 0.2s, box-shadow 0.2s",
             }}
               onFocusCapture={e => { e.currentTarget.style.borderColor = "#6366f1"; e.currentTarget.style.boxShadow = "0 4px 24px rgba(99,102,241,0.15)"; }}
               onBlurCapture={e => { e.currentTarget.style.borderColor = urlError ? "#ef4444" : "rgba(0,0,0,0.08)"; e.currentTarget.style.boxShadow = "0 4px 24px rgba(0,0,0,0.07)"; }}
@@ -1507,15 +1529,15 @@ export default function WebsiteTransformation() {
                 onChange={e => { setInputUrl(e.target.value); setUrlError(""); }}
                 onKeyDown={e => e.key === "Enter" && startAnalysis()}
                 disabled={TRANSFORMATION_DISABLED}
-                style={{ flex: 1, background: "transparent", border: "none", outline: "none", color: "#111", fontSize: 15, fontFamily: "inherit", padding: "11px 0" }}
+                style={{ flex: 1, background: "transparent", border: "none", outline: "none", color: TRANSFORMATION_DISABLED ? "#777" : "#111", fontSize: 15, fontFamily: "inherit", padding: "11px 0", cursor: TRANSFORMATION_DISABLED ? "not-allowed" : "text" }}
                 autoComplete="url"
               />
               <button
                 onClick={startAnalysis}
                 disabled={TRANSFORMATION_DISABLED}
-                style={{ ...btnPrimary, opacity: TRANSFORMATION_DISABLED ? 0.55 : 1, cursor: TRANSFORMATION_DISABLED ? "not-allowed" : "pointer" }}
+                style={{ ...btnPrimary, background: TRANSFORMATION_DISABLED ? "#777" : "#111", boxShadow: TRANSFORMATION_DISABLED ? "none" : btnPrimary.boxShadow, opacity: TRANSFORMATION_DISABLED ? 0.75 : 1, cursor: TRANSFORMATION_DISABLED ? "not-allowed" : "pointer" }}
                 onMouseEnter={e => e.currentTarget.style.opacity = "0.82"}
-                onMouseLeave={e => e.currentTarget.style.opacity = TRANSFORMATION_DISABLED ? "0.55" : "1"}
+                onMouseLeave={e => e.currentTarget.style.opacity = TRANSFORMATION_DISABLED ? "0.75" : "1"}
               >
                 In Bearbeitung
               </button>

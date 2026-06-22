@@ -12,12 +12,27 @@ export default function UeberMich() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const els = document.querySelectorAll("[data-anim]");
+    const els = Array.from(document.querySelectorAll("[data-anim]"));
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.target.classList.toggle("anim-in", e.isIntersecting)),
-      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" }
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("anim-in");
+          io.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
     );
     els.forEach((el) => io.observe(el));
+    requestAnimationFrame(() => {
+      els.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          el.classList.add("anim-in");
+          io.unobserve(el);
+        }
+      });
+    });
     return () => io.disconnect();
   }, []);
 
