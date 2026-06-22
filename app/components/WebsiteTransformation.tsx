@@ -1511,10 +1511,11 @@ export default function WebsiteTransformation() {
 
         {/* ── IDLE ── */}
         {phase === "idle" && (
-          <div style={{ maxWidth: 680, margin: "0 auto", display: "flex", flexDirection: "column", gap: 10, pointerEvents: TRANSFORMATION_DISABLED ? "none" : "auto" }}>
+          <div style={{ maxWidth: 680, width: "100%", margin: "0 auto", display: "flex", flexDirection: "column", gap: 10, pointerEvents: TRANSFORMATION_DISABLED ? "none" : "auto" }}>
             <div style={{
               background: TRANSFORMATION_DISABLED ? "#ededed" : "#fff", borderRadius: 18,
               border: urlError ? "1.5px solid #ef4444" : TRANSFORMATION_DISABLED ? "1.5px dashed rgba(0,0,0,0.22)" : "1.5px solid rgba(0,0,0,0.08)",
+              width: "100%", boxSizing: "border-box",
               padding: "6px 6px 6px 22px", display: "flex", alignItems: "center", gap: 12,
               boxShadow: TRANSFORMATION_DISABLED ? "inset 0 0 0 1px rgba(255,255,255,0.55)" : "0 4px 24px rgba(0,0,0,0.07)", transition: "border-color 0.2s, box-shadow 0.2s",
             }}
@@ -1529,13 +1530,13 @@ export default function WebsiteTransformation() {
                 onChange={e => { setInputUrl(e.target.value); setUrlError(""); }}
                 onKeyDown={e => e.key === "Enter" && startAnalysis()}
                 disabled={TRANSFORMATION_DISABLED}
-                style={{ flex: 1, background: "transparent", border: "none", outline: "none", color: TRANSFORMATION_DISABLED ? "#777" : "#111", fontSize: 15, fontFamily: "inherit", padding: "11px 0", cursor: TRANSFORMATION_DISABLED ? "not-allowed" : "text" }}
+                style={{ flex: "1 1 auto", minWidth: 0, background: "transparent", border: "none", outline: "none", color: TRANSFORMATION_DISABLED ? "#777" : "#111", fontSize: 15, fontFamily: "inherit", padding: "11px 0", cursor: TRANSFORMATION_DISABLED ? "not-allowed" : "text" }}
                 autoComplete="url"
               />
               <button
                 onClick={startAnalysis}
                 disabled={TRANSFORMATION_DISABLED}
-                style={{ ...btnPrimary, background: TRANSFORMATION_DISABLED ? "#777" : "#111", boxShadow: TRANSFORMATION_DISABLED ? "none" : btnPrimary.boxShadow, opacity: TRANSFORMATION_DISABLED ? 0.75 : 1, cursor: TRANSFORMATION_DISABLED ? "not-allowed" : "pointer" }}
+                style={{ ...btnPrimary, flex: "0 0 clamp(118px, 28%, 170px)", minWidth: 0, maxWidth: 170, justifyContent: "center", textAlign: "center", lineHeight: 1.25, padding: "12px 14px", background: TRANSFORMATION_DISABLED ? "#777" : "#111", boxShadow: TRANSFORMATION_DISABLED ? "none" : btnPrimary.boxShadow, opacity: TRANSFORMATION_DISABLED ? 0.75 : 1, cursor: TRANSFORMATION_DISABLED ? "not-allowed" : "pointer" }}
                 onMouseEnter={e => e.currentTarget.style.opacity = "0.82"}
                 onMouseLeave={e => e.currentTarget.style.opacity = TRANSFORMATION_DISABLED ? "0.75" : "1"}
               >
